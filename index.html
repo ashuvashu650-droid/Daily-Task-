@@ -40,9 +40,9 @@
                     <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate leading-tight">Daily Study Checklist</h1>
                     <div class="flex items-center gap-2 mt-0.5 flex-wrap">
                         <span id="header-progress-text" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">0 / 0 completed (0%)</span>
-                        <span id="cloud-status-badge" class="inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                            <span id="cloud-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                            <span id="cloud-status-text">Connecting...</span>
+                        <span id="save-status-badge" class="inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">
+                            <span id="save-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            <span id="save-status-text">Auto-saved</span>
                         </span>
                     </div>
                 </div>
@@ -179,7 +179,7 @@
                 </div>
             </div>
 
-            <!-- Quick Add Task Form -->
+            <!-- Quick Add Task Form (No Mic Button) -->
             <form id="add-task-form" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm space-y-2.5">
                 <div class="flex items-center gap-2">
                     <input id="task-title-input" type="text" required placeholder="What do you want to study today?"
@@ -216,7 +216,7 @@
                 </button>
             </div>
 
-            <!-- Tasks List -->
+            <!-- Tasks List (No Image Checklist card) -->
             <div id="tasks-list" class="space-y-2.5"></div>
         </section>
 
@@ -413,16 +413,12 @@
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-[90vw]"></div>
 
-    <!-- ==================== FIREBASE COMPAT SDKs ==================== -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
-    <!-- ==================== APP SCRIPT ==================== -->
+    <!-- ==================== APP SCRIPT (localStorage Persistence) ==================== -->
     <script>
         (function () {
             'use strict';
 
+            const STORAGE_KEY = 'daily_study_checklist_v2_data';
             const ADD_NEW_VALUE = '__ADD_NEW__';
             const DEFAULT_CATEGORIES = ['UPPSC RO/ARO', 'RRB Station Master'];
 
@@ -447,40 +443,13 @@
                 { text: "अनुशासन वह पुल है जो लक्ष्यों और उपलब्धियों को जोड़ता है।", author: "— जिम रॉन" },
                 { text: "किताबें सबसे अच्छी दोस्त होती हैं, वे कभी धोखा नहीं देतीं।", author: "— अज्ञात" },
                 { text: "जब तक आप खुद पर विश्वास नहीं करते, तब तक आप भगवान पर विश्वास नहीं कर सकते।", author: "— स्वामी विवेकानंद" },
-                { text: "लक्ष्य को पाने के लिए यदि तन, मन और धन लगा दिया जाए, तो सच कहता हूँ दोस्तों, कुंडली के सितारे भी अपनी जगह बदल देते हैं।", author: "— अज्ञात" },
                 { text: "छोटे-छोटे कदम ही आपको बड़ी मंजिल तक ले जाते हैं।", author: "— अज्ञात" },
                 { text: "आलस्य मनुष्य का सबसे बड़ा शत्रु है, और परिश्रम सबसे बड़ा मित्र।", author: "— चाणक्य" },
                 { text: "कठिन समय हमेशा आपको और मजबूत बनाने के लिए आता है।", author: "— अज्ञात" },
-                { text: "जो लोग अपनी सोच नहीं बदल सकते, वे कुछ नहीं बदल सकते।", author: "— जॉर्ज बर्नार्ड शॉ" },
                 { text: "शिक्षा सबसे शक्तिशाली हथियार है जिससे आप दुनिया को बदल सकते हैं।", author: "— नेल्सन मंडेला" },
                 { text: "हार मान लेना सबसे बड़ी असफलता है, कोशिश करते रहना ही असली जीत है।", author: "— अज्ञात" },
-                { text: "अपने लक्ष्य के प्रति ईमानदार रहो, सफलता खुद चलकर आएगी।", author: "— अज्ञात" },
-                { text: "धैर्य, परिश्रम और लगन — ये तीन चाबियाँ सफलता का हर ताला खोल देती हैं।", author: "— अज्ञात" },
-                { text: "मुश्किलें केवल बेहतरीन लोगों के हिस्से में आती हैं, क्योंकि वही उन्हें बेहतरीन तरीके से अंजाम देने की ताकत रखते हैं।", author: "— अज्ञात" },
-                { text: "आज जो दर्द तुम मेहनत में सह रहे हो, कल वही तुम्हारी ताकत बनेगा।", author: "— अज्ञात" }
+                { text: "धैर्य, परिश्रम और लगन — ये तीन चाबियाँ सफलता का हर ताला खोल देती हैं।", author: "— अज्ञात" }
             ];
-
-            const CUSTOM_FIREBASE_CONFIG = {
-                apiKey: "AIzaSyBhPu37argcR7n40KF1k0_OozyXd16IhN8",
-                authDomain: "daily-task-d13b6.firebaseapp.com",
-                projectId: "daily-task-d13b6",
-                storageBucket: "daily-task-d13b6.firebasestorage.app",
-                messagingSenderId: "267829097862",
-                appId: "1:267829097862:web:1826cd2f62f698ebe1e807",
-                measurementId: "G-FQR8XQM53M"
-            };
-
-            const isCustomConfigReady = CUSTOM_FIREBASE_CONFIG.apiKey &&
-                !CUSTOM_FIREBASE_CONFIG.apiKey.startsWith("YAHAN_");
-
-            const appId = typeof __app_id !== 'undefined' ? __app_id : 'daily-study-checklist-default';
-            const firebaseConfig = typeof __firebase_config !== 'undefined'
-                ? JSON.parse(__firebase_config)
-                : (isCustomConfigReady ? CUSTOM_FIREBASE_CONFIG : null);
-            let app = null;
-            let db = null;
-            let auth = null;
-            let currentUser = null;
 
             function getLocalToday() {
                 const now = new Date();
@@ -514,16 +483,17 @@
             // DOM Refs
             const themeToggleBtn = document.getElementById('theme-toggle-btn');
             const headerProgressText = document.getElementById('header-progress-text');
-            const cloudStatusDot = document.getElementById('cloud-status-dot');
-            const cloudStatusText = document.getElementById('cloud-status-text');
+            const saveStatusText = document.getElementById('save-status-text');
 
             const tabDailyBtn = document.getElementById('tab-daily-btn');
             const tabTimerBtn = document.getElementById('tab-timer-btn');
             const panelDaily = document.getElementById('panel-daily');
             const panelTimer = document.getElementById('panel-timer');
+
             const dailyQuoteText = document.getElementById('daily-quote-text');
             const dailyQuoteAuthor = document.getElementById('daily-quote-author');
             const nextQuoteBtn = document.getElementById('next-quote-btn');
+
             const prevDayBtn = document.getElementById('prev-day-btn');
             const nextDayBtn = document.getElementById('next-day-btn');
             const datePicker = document.getElementById('date-picker');
@@ -534,6 +504,7 @@
             const dailyTargetInput = document.getElementById('daily-target-input');
             const dailyHoursInput = document.getElementById('daily-hours-input');
             const dashboardPendingCount = document.getElementById('dashboard-pending-count');
+
             const examNameInput = document.getElementById('exam-name-input');
             const examDateInput = document.getElementById('exam-date-input');
             const examAddBtn = document.getElementById('exam-add-btn');
@@ -548,7 +519,6 @@
             const copyPendingBtn = document.getElementById('copy-pending-btn');
             const tasksList = document.getElementById('tasks-list');
 
-            // Modals Refs
             const categoryModal = document.getElementById('category-modal');
             const categoryModalForm = document.getElementById('category-modal-form');
             const newCategoryInput = document.getElementById('new-category-input');
@@ -565,42 +535,61 @@
             const editModalCancel = document.getElementById('edit-modal-cancel');
             const toastEl = document.getElementById('toast');
 
+            // Local Storage Helpers
+            function saveAll() {
+                try {
+                    const payload = {
+                        categories,
+                        tasksByDate,
+                        dashboardByDate,
+                        examCountdowns,
+                        theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+                    };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                    if (saveStatusText) saveStatusText.textContent = 'Auto-saved';
+                } catch (e) {
+                    if (saveStatusText) saveStatusText.textContent = 'Save error';
+                }
+            }
+
+            function loadAll() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    const data = JSON.parse(raw);
+                    if (Array.isArray(data.categories) && data.categories.length > 0) categories = data.categories;
+                    if (data.tasksByDate && typeof data.tasksByDate === 'object') tasksByDate = data.tasksByDate;
+                    if (data.dashboardByDate && typeof data.dashboardByDate === 'object') dashboardByDate = data.dashboardByDate;
+                    if (Array.isArray(data.examCountdowns)) examCountdowns = data.examCountdowns;
+                    if (data.theme === 'dark' || data.theme === 'light') applyTheme(data.theme);
+                } catch (e) {
+                    console.error('Load error:', e);
+                }
+            }
+
+            function applyTheme(theme) {
+                if (theme === 'dark') document.documentElement.classList.add('dark');
+                else document.documentElement.classList.remove('dark');
+            }
+
+            function toggleTheme() {
+                document.documentElement.classList.toggle('dark');
+                saveAll();
+            }
+
             function getDailyQuoteIndex(dateStr) {
                 const [y, m, d] = dateStr.split('-').map(Number);
                 const start = new Date(y, 0, 0);
                 const current = new Date(y, m - 1, d);
-                const diff = current - start;
-                const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const dayOfYear = Math.floor((current - start) / (1000 * 60 * 60 * 24));
                 return Math.abs(dayOfYear) % HINDI_QUOTES.length;
             }
 
             function renderDailyQuote(index) {
-                if (!dailyQuoteText || !dailyQuoteAuthor) return;
                 const safeIndex = ((index % HINDI_QUOTES.length) + HINDI_QUOTES.length) % HINDI_QUOTES.length;
                 currentQuoteIndex = safeIndex;
                 dailyQuoteText.textContent = `"${HINDI_QUOTES[safeIndex].text}"`;
                 dailyQuoteAuthor.textContent = HINDI_QUOTES[safeIndex].author;
-            }
-
-            if (nextQuoteBtn) {
-                nextQuoteBtn.addEventListener('click', () => {
-                    renderDailyQuote(currentQuoteIndex + 1);
-                });
-            }
-
-            renderDailyQuote(getDailyQuoteIndex(getLocalToday()));
-
-            function setCloudStatus(state, text) {
-                if (!cloudStatusText || !cloudStatusDot) return;
-                cloudStatusText.textContent = text;
-                cloudStatusDot.classList.remove('bg-amber-400', 'bg-emerald-500', 'bg-rose-500', 'animate-pulse');
-                if (state === 'saved') {
-                    cloudStatusDot.classList.add('bg-emerald-500');
-                } else if (state === 'error') {
-                    cloudStatusDot.classList.add('bg-rose-500');
-                } else {
-                    cloudStatusDot.classList.add('bg-amber-400', 'animate-pulse');
-                }
             }
 
             function switchTab(tab) {
@@ -629,66 +618,17 @@
                 toastTimer = setTimeout(() => {
                     toastEl.classList.remove('opacity-100');
                     toastEl.classList.add('opacity-0');
-                }, 2600);
-            }
-
-            function getUserDocRef(docName) {
-                if (!db || !currentUser) return null;
-                return db.collection('artifacts').doc(appId).collection('users').doc(currentUser.uid).collection('studyData').doc(docName);
-            }
-
-            async function saveStateToCloud(docName, payload) {
-                if (!db || !currentUser) return false;
-                setCloudStatus('saving', 'Saving...');
-                try {
-                    await getUserDocRef(docName).set(payload, { merge: true });
-                    setCloudStatus('saved', 'Saved to Cloud');
-                    return true;
-                } catch (e) {
-                    console.error('Cloud save error:', e);
-                    setCloudStatus('error', 'Sync error');
-                    showToast('Could not save to cloud. Check connection.');
-                    return false;
-                }
-            }
-
-            function saveTasks() {
-                return saveStateToCloud('tasks', { byDate: tasksByDate, updatedAt: Date.now() });
-            }
-
-            function saveCategories() {
-                return saveStateToCloud('meta', { categories, updatedAt: Date.now() });
-            }
-
-            function saveTheme(theme) {
-                return saveStateToCloud('meta', { theme, updatedAt: Date.now() });
-            }
-
-            function applyTheme(theme) {
-                if (theme === 'dark') {
-                    document.documentElement.classList.add('dark');
-                } else {
-                    document.documentElement.classList.remove('dark');
-                }
-            }
-
-            function saveDashboard() {
-                return saveStateToCloud('dashboard', { byDate: dashboardByDate, examCountdowns, updatedAt: Date.now() });
+                }, 2400);
             }
 
             function renderExamCountdowns() {
-                if (!examCountdownList) return;
                 examCountdownList.innerHTML = '';
-
-                if (!Array.isArray(examCountdowns) || examCountdowns.length === 0) {
-                    return;
-                }
+                if (!Array.isArray(examCountdowns) || examCountdowns.length === 0) return;
 
                 const today = new Date();
                 today.setHours(0, 0, 0, 0);
 
                 const sorted = [...examCountdowns].sort((a, b) => a.date.localeCompare(b.date));
-
                 sorted.forEach((exam) => {
                     const [y, m, d] = exam.date.split('-').map(Number);
                     const target = new Date(y, m - 1, d);
@@ -697,15 +637,9 @@
 
                     let badgeText = '';
                     let badgeClass = 'bg-gradient-to-r from-rose-500 to-orange-500 text-white';
-                    if (diffDays > 0) {
-                        badgeText = `${diffDays} Day${diffDays === 1 ? '' : 's'} Left`;
-                    } else if (diffDays === 0) {
-                        badgeText = 'Today!';
-                        badgeClass = 'bg-emerald-600 text-white';
-                    } else {
-                        badgeText = 'Completed';
-                        badgeClass = 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
-                    }
+                    if (diffDays > 0) badgeText = `${diffDays} Day${diffDays === 1 ? '' : 's'} Left`;
+                    else if (diffDays === 0) { badgeText = 'Today!'; badgeClass = 'bg-emerald-600 text-white'; }
+                    else { badgeText = 'Completed'; badgeClass = 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'; }
 
                     const card = document.createElement('div');
                     card.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-rose-50/50 dark:bg-rose-950/25 border border-rose-200/60 dark:border-rose-900/50';
@@ -735,7 +669,7 @@
                     delBtn.addEventListener('click', () => {
                         examCountdowns = examCountdowns.filter((e) => e.id !== exam.id);
                         renderExamCountdowns();
-                        saveDashboard();
+                        saveAll();
                         showToast('Exam removed.');
                     });
 
@@ -754,21 +688,12 @@
                     showToast('Please enter both Exam name and date.');
                     return;
                 }
-                examCountdowns.push({
-                    id: 'ex-' + Date.now(),
-                    name,
-                    date
-                });
+                examCountdowns.push({ id: 'ex-' + Date.now(), name, date });
                 examNameInput.value = '';
                 examDateInput.value = '';
                 renderExamCountdowns();
-                saveDashboard();
+                saveAll();
                 showToast(`Added countdown for ${name}!`);
-            }
-
-            function toggleTheme() {
-                const isDark = document.documentElement.classList.toggle('dark');
-                saveTheme(isDark ? 'dark' : 'light');
             }
 
             function populateCategoryDropdown(selectEl, selectedVal) {
@@ -796,6 +721,30 @@
                 return Array.isArray(tasksByDate[dateStr]) ? tasksByDate[dateStr] : [];
             }
 
+            // Reorder tasks safely even when Pending or Completed filter is active
+            function moveTaskInList(taskId, direction, visibleTasks) {
+                const list = getTasksForDate(selectedDate);
+                const visibleIdx = visibleTasks.findIndex((t) => t.id === taskId);
+                if (visibleIdx === -1) return;
+
+                const targetVisibleIdx = visibleIdx + direction;
+                if (targetVisibleIdx < 0 || targetVisibleIdx >= visibleTasks.length) return;
+
+                const targetTaskId = visibleTasks[targetVisibleIdx].id;
+                const realIdxA = list.findIndex((t) => t.id === taskId);
+                const realIdxB = list.findIndex((t) => t.id === targetTaskId);
+                if (realIdxA === -1 || realIdxB === -1) return;
+
+                const temp = list[realIdxA];
+                list[realIdxA] = list[realIdxB];
+                list[realIdxB] = temp;
+
+                tasksByDate[selectedDate] = list;
+                renderTasks();
+                saveAll();
+                showToast('Task order saved!');
+            }
+
             function renderProgress() {
                 const list = getTasksForDate(selectedDate);
                 const total = list.length;
@@ -806,11 +755,11 @@
                 headerProgressText.textContent = summary;
                 dailyProgressLabel.textContent = summary;
                 dailyProgressBar.style.width = `${pct}%`;
-                if (dashboardPendingCount) dashboardPendingCount.textContent = pending;
+                dashboardPendingCount.textContent = pending;
 
                 const dData = dashboardByDate[selectedDate] || {};
-                if (dailyTargetInput) dailyTargetInput.value = dData.target || '';
-                if (dailyHoursInput) dailyHoursInput.value = dData.hours !== undefined ? dData.hours : '';
+                dailyTargetInput.value = dData.target || '';
+                dailyHoursInput.value = dData.hours !== undefined ? dData.hours : '';
                 renderExamCountdowns();
             }
 
@@ -823,10 +772,7 @@
             function copyPendingFromDate(sourceDate) {
                 const today = getLocalToday();
                 const pastPending = getTasksForDate(sourceDate).filter((t) => !t.completed);
-                if (pastPending.length === 0) {
-                    showToast('No pending tasks to copy.');
-                    return;
-                }
+                if (pastPending.length === 0) { showToast('No pending tasks to copy.'); return; }
                 if (!tasksByDate[today]) tasksByDate[today] = [];
                 const existing = new Set(tasksByDate[today].map((t) => t.title.trim().toLowerCase()));
                 let copied = 0;
@@ -838,7 +784,7 @@
                     }
                 });
                 if (copied > 0) {
-                    saveTasks();
+                    saveAll();
                     selectedDate = today;
                     switchTab('daily');
                     renderTasks();
@@ -881,9 +827,9 @@
                     return;
                 }
 
-                filtered.forEach((task) => {
+                filtered.forEach((task, idx) => {
                     const card = document.createElement('div');
-                    card.className = `bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm flex items-start justify-between gap-3 transition ${task.completed ? 'opacity-70' : ''}`;
+                    card.className = `bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm flex items-start justify-between gap-2.5 transition ${task.completed ? 'opacity-70' : ''}`;
 
                     const left = document.createElement('div');
                     left.className = 'flex items-start gap-3 min-w-0 flex-1';
@@ -897,7 +843,7 @@
                             t.id === task.id ? { ...t, completed: !t.completed } : t
                         );
                         renderTasks();
-                        saveTasks();
+                        saveAll();
                     });
 
                     const body = document.createElement('div');
@@ -920,27 +866,48 @@
                     left.appendChild(body);
 
                     const actions = document.createElement('div');
-                    actions.className = 'flex items-center gap-1 shrink-0';
+                    actions.className = 'flex items-center gap-0.5 sm:gap-1 shrink-0';
+
+                    const isFirst = idx === 0;
+                    const isLast = idx === filtered.length - 1;
+
+                    const upBtn = document.createElement('button');
+                    upBtn.type = 'button';
+                    upBtn.title = 'Move Up';
+                    upBtn.disabled = isFirst;
+                    upBtn.className = `p-1.5 sm:p-2 rounded-xl transition ${isFirst ? 'text-slate-200 dark:text-slate-700 cursor-not-allowed' : 'text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50'}`;
+                    upBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>`;
+                    upBtn.addEventListener('click', () => moveTaskInList(task.id, -1, filtered));
+
+                    const downBtn = document.createElement('button');
+                    downBtn.type = 'button';
+                    downBtn.title = 'Move Down';
+                    downBtn.disabled = isLast;
+                    downBtn.className = `p-1.5 sm:p-2 rounded-xl transition ${isLast ? 'text-slate-200 dark:text-slate-700 cursor-not-allowed' : 'text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50'}`;
+                    downBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>`;
+                    downBtn.addEventListener('click', () => moveTaskInList(task.id, 1, filtered));
 
                     const editBtn = document.createElement('button');
                     editBtn.type = 'button';
                     editBtn.title = 'Edit Task';
-                    editBtn.className = 'p-2 rounded-xl text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition';
+                    editBtn.className = 'p-1.5 sm:p-2 rounded-xl text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition';
                     editBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>`;
                     editBtn.addEventListener('click', () => openEditModal(task.id));
 
                     const delBtn = document.createElement('button');
                     delBtn.type = 'button';
                     delBtn.title = 'Delete Task';
-                    delBtn.className = 'p-2 rounded-xl text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition';
+                    delBtn.className = 'p-1.5 sm:p-2 rounded-xl text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition';
                     delBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>`;
                     delBtn.addEventListener('click', () => {
                         tasksByDate[selectedDate] = getTasksForDate(selectedDate).filter((t) => t.id !== task.id);
                         renderTasks();
-                        saveTasks();
+                        saveAll();
                         showToast('Task deleted.');
                     });
 
+                    actions.appendChild(upBtn);
+                    actions.appendChild(downBtn);
                     actions.appendChild(editBtn);
                     actions.appendChild(delBtn);
 
@@ -971,7 +938,7 @@
                 editTaskTitle.value = task.title;
                 if (!categories.includes(task.category)) {
                     categories.push(task.category);
-                    saveCategories();
+                    saveAll();
                     refreshAllCategoryDropdowns();
                 }
                 populateCategoryDropdown(editTaskCategory, task.category);
@@ -980,10 +947,12 @@
                 editModal.classList.remove('hidden');
             }
 
-            // Event Listeners
+            // Events
             themeToggleBtn.addEventListener('click', toggleTheme);
             tabDailyBtn.addEventListener('click', () => switchTab('daily'));
             tabTimerBtn.addEventListener('click', () => switchTab('timer'));
+            nextQuoteBtn.addEventListener('click', () => renderDailyQuote(currentQuoteIndex + 1));
+
             prevDayBtn.addEventListener('click', () => { selectedDate = shiftDate(selectedDate, -1); renderTasks(); });
             nextDayBtn.addEventListener('click', () => { selectedDate = shiftDate(selectedDate, 1); renderTasks(); });
             datePicker.addEventListener('change', (e) => { if (e.target.value) { selectedDate = e.target.value; renderTasks(); } });
@@ -992,19 +961,16 @@
             dailyTargetInput.addEventListener('change', () => {
                 if (!dashboardByDate[selectedDate]) dashboardByDate[selectedDate] = {};
                 dashboardByDate[selectedDate].target = dailyTargetInput.value.trim();
-                saveDashboard();
+                saveAll();
             });
             dailyHoursInput.addEventListener('change', () => {
                 if (!dashboardByDate[selectedDate]) dashboardByDate[selectedDate] = {};
                 dashboardByDate[selectedDate].hours = parseFloat(dailyHoursInput.value) || 0;
-                saveDashboard();
+                saveAll();
             });
             examAddBtn.addEventListener('click', addExamCountdown);
             examNameInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    addExamCountdown();
-                }
+                if (e.key === 'Enter') { e.preventDefault(); addExamCountdown(); }
             });
 
             taskCategorySelect.addEventListener('focus', () => { if (taskCategorySelect.value !== ADD_NEW_VALUE) previousCategoryValue = taskCategorySelect.value; });
@@ -1025,7 +991,7 @@
                 if (!name) return;
                 if (!categories.some((c) => c.toLowerCase() === name.toLowerCase())) {
                     categories.push(name);
-                    saveCategories();
+                    saveAll();
                 }
                 const target = activeCategorySelect;
                 refreshAllCategoryDropdowns(name);
@@ -1052,7 +1018,7 @@
                 });
                 taskTitleInput.value = '';
                 renderTasks();
-                saveTasks();
+                saveAll();
                 showToast('Task added!');
             });
 
@@ -1081,7 +1047,7 @@
                 );
                 editModal.classList.add('hidden');
                 renderTasks();
-                saveTasks();
+                saveAll();
                 showToast('Task updated!');
             });
             editModalClose.addEventListener('click', () => editModal.classList.add('hidden'));
@@ -1090,11 +1056,7 @@
             // ==================== POMODORO TIMER ====================
             const POMO_DURATIONS = { focus: 25 * 60, short: 5 * 60, long: 15 * 60 };
             const POMO_LABELS = { focus: 'Focus Time', short: 'Short Break', long: 'Long Break' };
-            const POMO_RING_COLORS = {
-                focus: 'stroke-rose-500',
-                short: 'stroke-emerald-500',
-                long: 'stroke-indigo-500'
-            };
+            const POMO_RING_COLORS = { focus: 'stroke-rose-500', short: 'stroke-emerald-500', long: 'stroke-indigo-500' };
             const POMO_CIRCUMFERENCE = 2 * Math.PI * 52;
 
             const pomoModeBtns = document.querySelectorAll('.pomo-mode-btn');
@@ -1149,9 +1111,7 @@
                 pomoModeLabel.textContent = POMO_LABELS[pomoMode];
 
                 const progress = pomoTotalSeconds > 0 ? pomoRemainingSeconds / pomoTotalSeconds : 0;
-                const offset = POMO_CIRCUMFERENCE * (1 - progress);
-                pomoRingProgress.style.strokeDashoffset = offset.toFixed(2);
-
+                pomoRingProgress.style.strokeDashoffset = (POMO_CIRCUMFERENCE * (1 - progress)).toFixed(2);
                 pomoRingProgress.classList.remove('stroke-rose-500', 'stroke-emerald-500', 'stroke-indigo-500');
                 pomoRingProgress.classList.add(POMO_RING_COLORS[pomoMode]);
 
@@ -1168,10 +1128,7 @@
             }
 
             function stopPomoTimer() {
-                if (pomoInterval) {
-                    clearInterval(pomoInterval);
-                    pomoInterval = null;
-                }
+                if (pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; }
                 pomoRunning = false;
                 updatePomoUI();
             }
@@ -1181,28 +1138,18 @@
                 pomoMode = newMode;
                 pomoTotalSeconds = POMO_DURATIONS[newMode];
                 pomoRemainingSeconds = pomoTotalSeconds;
-
                 pomoModeBtns.forEach((btn) => {
-                    const isActive = btn.dataset.pomoMode === newMode;
-                    btn.className = isActive
+                    btn.className = btn.dataset.pomoMode === newMode
                         ? 'pomo-mode-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm'
                         : 'pomo-mode-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
                 });
                 updatePomoUI();
             }
 
-            pomoModeBtns.forEach((btn) => {
-                btn.addEventListener('click', () => switchPomoMode(btn.dataset.pomoMode));
-            });
-
+            pomoModeBtns.forEach((btn) => btn.addEventListener('click', () => switchPomoMode(btn.dataset.pomoMode)));
             pomoStartBtn.addEventListener('click', () => {
-                if (pomoRunning) {
-                    stopPomoTimer();
-                    return;
-                }
-                if (pomoRemainingSeconds <= 0) {
-                    pomoRemainingSeconds = pomoTotalSeconds;
-                }
+                if (pomoRunning) { stopPomoTimer(); return; }
+                if (pomoRemainingSeconds <= 0) pomoRemainingSeconds = pomoTotalSeconds;
                 pomoRunning = true;
                 updatePomoUI();
                 pomoInterval = setInterval(() => {
@@ -1211,48 +1158,26 @@
                     if (pomoRemainingSeconds <= 0) {
                         stopPomoTimer();
                         playTimerChime();
-                        if (pomoMode === 'focus') {
-                            pomoCompletedToday++;
-                            showToast('Focus session complete! Take a short break.');
-                        } else {
-                            showToast('Break over! Ready for the next focus session?');
-                        }
+                        if (pomoMode === 'focus') { pomoCompletedToday++; showToast('Focus session complete! Take a short break.'); }
+                        else showToast('Break over! Ready for the next focus session?');
                         updatePomoUI();
                     }
                 }, 1000);
             });
-
-            pomoResetBtn.addEventListener('click', () => {
-                stopPomoTimer();
-                pomoRemainingSeconds = pomoTotalSeconds;
-                updatePomoUI();
-            });
-
+            pomoResetBtn.addEventListener('click', () => { stopPomoTimer(); pomoRemainingSeconds = pomoTotalSeconds; updatePomoUI(); });
             pomoApplyCustomBtn.addEventListener('click', () => {
                 const focusMin = Math.max(1, Math.min(180, parseInt(pomoInputFocus.value, 10) || 25));
                 const shortMin = Math.max(1, Math.min(60, parseInt(pomoInputShort.value, 10) || 5));
                 const longMin = Math.max(1, Math.min(120, parseInt(pomoInputLong.value, 10) || 15));
-
-                pomoInputFocus.value = focusMin;
-                pomoInputShort.value = shortMin;
-                pomoInputLong.value = longMin;
-
-                POMO_DURATIONS.focus = focusMin * 60;
-                POMO_DURATIONS.short = shortMin * 60;
-                POMO_DURATIONS.long = longMin * 60;
-
-                pomoLabelFocus.textContent = focusMin;
-                pomoLabelShort.textContent = shortMin;
-                pomoLabelLong.textContent = longMin;
-
+                pomoInputFocus.value = focusMin; pomoInputShort.value = shortMin; pomoInputLong.value = longMin;
+                POMO_DURATIONS.focus = focusMin * 60; POMO_DURATIONS.short = shortMin * 60; POMO_DURATIONS.long = longMin * 60;
+                pomoLabelFocus.textContent = focusMin; pomoLabelShort.textContent = shortMin; pomoLabelLong.textContent = longMin;
                 stopPomoTimer();
                 pomoTotalSeconds = POMO_DURATIONS[pomoMode];
                 pomoRemainingSeconds = pomoTotalSeconds;
                 updatePomoUI();
                 showToast(`Timer updated: ${focusMin}m Focus, ${shortMin}m Short, ${longMin}m Long`);
             });
-
-            updatePomoUI();
 
             // ==================== STOPWATCH & TOOL SWITCHER ====================
             const toolTabPomo = document.getElementById('tool-tab-pomo');
@@ -1269,10 +1194,7 @@
             const swResetBtn = document.getElementById('sw-reset-btn');
             const swLapsContainer = document.getElementById('sw-laps-container');
 
-            let swSeconds = 0;
-            let swInterval = null;
-            let swRunning = false;
-            let swLaps = [];
+            let swSeconds = 0, swInterval = null, swRunning = false, swLaps = [];
 
             function formatStopwatchTime(totalSec) {
                 const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
@@ -1283,23 +1205,12 @@
 
             function updateSwUI() {
                 swTimeDisplay.textContent = formatStopwatchTime(swSeconds);
-                if (swRunning) {
-                    swStartText.textContent = 'Pause';
-                    swPlayIcon.classList.add('hidden');
-                    swPauseIcon.classList.remove('hidden');
-                } else {
-                    swStartText.textContent = swSeconds > 0 ? 'Resume' : 'Start';
-                    swPlayIcon.classList.remove('hidden');
-                    swPauseIcon.classList.add('hidden');
-                }
+                if (swRunning) { swStartText.textContent = 'Pause'; swPlayIcon.classList.add('hidden'); swPauseIcon.classList.remove('hidden'); }
+                else { swStartText.textContent = swSeconds > 0 ? 'Resume' : 'Start'; swPlayIcon.classList.remove('hidden'); swPauseIcon.classList.add('hidden'); }
             }
 
             function renderSwLaps() {
-                if (swLaps.length === 0) {
-                    swLapsContainer.classList.add('hidden');
-                    swLapsContainer.innerHTML = '';
-                    return;
-                }
+                if (swLaps.length === 0) { swLapsContainer.classList.add('hidden'); swLapsContainer.innerHTML = ''; return; }
                 swLapsContainer.classList.remove('hidden');
                 swLapsContainer.innerHTML = swLaps.map((lapTime, i) => `
                     <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs">
@@ -1310,16 +1221,13 @@
             }
 
             function switchToolTab(tool) {
-                const activeCls = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm';
                 const inactiveCls = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
                 if (tool === 'pomo') {
-                    pomoSection.classList.remove('hidden');
-                    swSection.classList.add('hidden');
-                    toolTabPomo.className = activeCls;
+                    pomoSection.classList.remove('hidden'); swSection.classList.add('hidden');
+                    toolTabPomo.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm';
                     toolTabSw.className = inactiveCls;
                 } else {
-                    pomoSection.classList.add('hidden');
-                    swSection.classList.remove('hidden');
+                    pomoSection.classList.add('hidden'); swSection.classList.remove('hidden');
                     toolTabPomo.className = inactiveCls;
                     toolTabSw.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm';
                 }
@@ -1329,130 +1237,22 @@
             toolTabSw.addEventListener('click', () => switchToolTab('sw'));
 
             swStartBtn.addEventListener('click', () => {
-                if (swRunning) {
-                    clearInterval(swInterval);
-                    swInterval = null;
-                    swRunning = false;
-                } else {
-                    swRunning = true;
-                    swInterval = setInterval(() => {
-                        swSeconds++;
-                        swTimeDisplay.textContent = formatStopwatchTime(swSeconds);
-                    }, 1000);
-                }
+                if (swRunning) { clearInterval(swInterval); swInterval = null; swRunning = false; }
+                else { swRunning = true; swInterval = setInterval(() => { swSeconds++; swTimeDisplay.textContent = formatStopwatchTime(swSeconds); }, 1000); }
                 updateSwUI();
             });
+            swLapBtn.addEventListener('click', () => { if (swSeconds === 0) return showToast('Start the stopwatch first!'); swLaps.unshift(formatStopwatchTime(swSeconds)); renderSwLaps(); });
+            swResetBtn.addEventListener('click', () => { if (swInterval) { clearInterval(swInterval); swInterval = null; } swRunning = false; swSeconds = 0; swLaps = []; updateSwUI(); renderSwLaps(); });
 
-            swLapBtn.addEventListener('click', () => {
-                if (swSeconds === 0) return showToast('Start the stopwatch first!');
-                swLaps.unshift(formatStopwatchTime(swSeconds));
-                renderSwLaps();
-            });
-
-            swResetBtn.addEventListener('click', () => {
-                if (swInterval) {
-                    clearInterval(swInterval);
-                    swInterval = null;
-                }
-                swRunning = false;
-                swSeconds = 0;
-                swLaps = [];
-                updateSwUI();
-                renderSwLaps();
-            });
-
-            // ==================== CLOUD BOOTSTRAP ====================
-            async function bootstrapApp() {
-                if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    applyTheme('dark');
-                }
-                refreshAllCategoryDropdowns(categories[0]);
-                tasksList.innerHTML = `
-                    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 text-center">
-                        <div class="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
-                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Loading your study checklist from cloud...</p>
-                    </div>`;
-
-                if (!firebaseConfig || typeof firebase === 'undefined') {
-                    setCloudStatus('error', 'Offline');
-                    tasksByDate = {};
-                    renderTasks();
-                    switchTab('daily');
-                    return;
-                }
-
-                try {
-                    app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
-                    db = firebase.firestore(app);
-                    auth = firebase.auth(app);
-
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        const cred = await auth.signInWithCustomToken(__initial_auth_token);
-                        currentUser = cred.user;
-                    } else {
-                        const cred = await auth.signInAnonymously();
-                        currentUser = cred.user;
-                    }
-
-                    const [metaSnap, tasksSnap, dashSnap] = await Promise.all([
-                        getUserDocRef('meta').get(),
-                        getUserDocRef('tasks').get(),
-                        getUserDocRef('dashboard').get()
-                    ]);
-
-                    if (dashSnap.exists) {
-                        const dashData = dashSnap.data();
-                        if (dashData.byDate && typeof dashData.byDate === 'object') {
-                            dashboardByDate = dashData.byDate;
-                        }
-                        if (Array.isArray(dashData.examCountdowns)) {
-                            examCountdowns = dashData.examCountdowns;
-                        } else if (dashData.examCountdown && dashData.examCountdown.date) {
-                            examCountdowns = [{
-                                id: 'ex-legacy',
-                                name: dashData.examCountdown.name || 'Exam',
-                                date: dashData.examCountdown.date
-                            }];
-                        }
-                    }
-
-                    if (metaSnap.exists) {
-                        const meta = metaSnap.data();
-                        if (Array.isArray(meta.categories) && meta.categories.length > 0) {
-                            categories = meta.categories;
-                        }
-                        if (meta.theme === 'dark' || meta.theme === 'light') {
-                            applyTheme(meta.theme);
-                        }
-                    } else {
-                        await saveStateToCloud('meta', {
-                            categories: [...DEFAULT_CATEGORIES],
-                            theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
-                            updatedAt: Date.now()
-                        });
-                    }
-
-                    if (tasksSnap.exists && tasksSnap.data().byDate && typeof tasksSnap.data().byDate === 'object') {
-                        tasksByDate = tasksSnap.data().byDate;
-                    } else {
-                        tasksByDate = {};
-                        await saveTasks();
-                    }
-
-                    setCloudStatus('saved', 'Saved to Cloud');
-                } catch (err) {
-                    console.error('Bootstrap error:', err);
-                    const errCode = err?.code || err?.message || 'unknown-error';
-                    setCloudStatus('error', 'Sync error');
-                    showToast(`Cloud error: ${errCode}`);
-                }
-
-                refreshAllCategoryDropdowns(categories[0]);
-                renderTasks();
-                switchTab('daily');
-            }
-
-            bootstrapApp();
+            // Init App
+            if (window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme('dark');
+            loadAll();
+            renderDailyQuote(getDailyQuoteIndex(getLocalToday()));
+            refreshAllCategoryDropdowns(categories[0]);
+            renderTasks();
+            updatePomoUI();
+            updateSwUI();
+            switchTab('daily');
         })();
     </script>
 </body>
