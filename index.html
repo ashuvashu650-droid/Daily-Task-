@@ -40,9 +40,9 @@
                     <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate leading-tight">Daily Study Checklist</h1>
                     <div class="flex items-center gap-2 mt-0.5 flex-wrap">
                         <span id="header-progress-text" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">0 / 0 completed (0%)</span>
-                        <span id="save-status-badge" class="inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">
-                            <span id="save-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                            <span id="save-status-text">Auto-saved</span>
+                        <span id="cloud-status-badge" class="inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                            <span id="cloud-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="cloud-status-text">Connecting...</span>
                         </span>
                     </div>
                 </div>
@@ -254,6 +254,7 @@
                 </div>
 
                 <div id="pomo-body" class="space-y-3.5 pt-1">
+                    <!-- Main Tool Switcher: Pomodoro vs Stopwatch -->
                     <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl">
                         <button id="tool-tab-pomo" type="button"
                             class="py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm">
@@ -265,8 +266,9 @@
                         </button>
                     </div>
 
-                    <!-- POMODORO SECTION -->
+                    <!-- ===== POMODORO SECTION ===== -->
                     <div id="pomo-section" class="space-y-3.5">
+                        <!-- Mode Switcher -->
                         <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl">
                             <button type="button" data-pomo-mode="focus"
                                 class="pomo-mode-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm">
@@ -282,6 +284,7 @@
                             </button>
                         </div>
 
+                        <!-- Custom Duration Settings -->
                         <div class="flex items-center justify-center gap-2 flex-wrap bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 rounded-xl p-2">
                             <label class="flex items-center gap-1 text-[11px] font-medium text-slate-600 dark:text-slate-300">
                                 Focus
@@ -304,6 +307,7 @@
                             </button>
                         </div>
 
+                        <!-- Circular Timer Ring -->
                         <div class="flex flex-col items-center justify-center py-2">
                             <div class="relative w-44 h-44 flex items-center justify-center">
                                 <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
@@ -320,6 +324,7 @@
                             </div>
                         </div>
 
+                        <!-- Controls -->
                         <div class="flex items-center justify-center gap-2.5">
                             <button id="pomo-start-btn" type="button"
                                 class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white text-sm font-semibold shadow-sm transition flex items-center gap-1.5 min-w-[120px] justify-center">
@@ -335,7 +340,7 @@
                         </div>
                     </div>
 
-                    <!-- STOPWATCH SECTION -->
+                    <!-- ===== STOPWATCH SECTION ===== -->
                     <div id="sw-section" class="hidden space-y-3.5">
                         <div class="flex flex-col items-center justify-center py-5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 rounded-2xl">
                             <span id="sw-time-display" class="text-4xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">00:00:00</span>
@@ -371,7 +376,7 @@
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                     <div>
                         <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Revision Flashcards</h2>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Subject &amp; topic wise flashcards with quick notes/link—tap +1 Revision to track count.</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Subject &amp; topic wise flashcards with quick notes/link—tap +1 Revision or -1 to track count.</p>
                     </div>
                     <span id="rev-total-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">0 Cards</span>
                 </div>
@@ -461,7 +466,7 @@
                 <button id="sync-modal-close" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xl font-bold leading-none px-1">&times;</button>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                Your tasks, order, exam countdowns, and revision flashcards are saved per Sync ID in localStorage so previews open cleanly without auth errors.
+                Set your permanent <strong>Sync ID</strong> (default: <code>ashu-study-2026</code>). Data syncs to Firestore when configured and also saves locally in this browser.
             </p>
             <form id="sync-modal-form" class="space-y-3.5">
                 <input id="sync-id-input" type="text" required placeholder="e.g., ashu-study-2026"
@@ -470,7 +475,7 @@
                     <button id="sync-modal-cancel" type="button"
                         class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancel</button>
                     <button type="submit"
-                        class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm">Save &amp; Switch</button>
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm">Save &amp; Sync</button>
                 </div>
             </form>
         </div>
@@ -478,6 +483,11 @@
 
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-[90vw]"></div>
+
+    <!-- ==================== FIREBASE COMPAT SDKs ==================== -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
     <!-- ==================== APP SCRIPT ==================== -->
     <script>
@@ -499,6 +509,27 @@
                 { text: "कोशिश करने वालों की कभी हार नहीं होती।", author: "— हरिवंश राय बच्चन" },
                 { text: "अनुशासन वह पुल है जो लक्ष्यों और उपलब्धियों को जोड़ता है।", author: "— जिम रॉन" }
             ];
+
+            // Optional Firebase config (leave placeholder or supply via environment)
+            const CUSTOM_FIREBASE_CONFIG = {
+                apiKey: "",
+                authDomain: "daily-task-d13b6.firebaseapp.com",
+                projectId: "daily-task-d13b6",
+                storageBucket: "daily-task-d13b6.firebasestorage.app",
+                messagingSenderId: "267829097862",
+                appId: "1:267829097862:web:1826cd2f62f698ebe1e807"
+            };
+
+            const isCustomConfigReady = Boolean(CUSTOM_FIREBASE_CONFIG.apiKey && !CUSTOM_FIREBASE_CONFIG.apiKey.startsWith('YAHAN_'));
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'daily-study-checklist-default';
+            const firebaseConfig = typeof __firebase_config !== 'undefined'
+                ? JSON.parse(__firebase_config)
+                : (isCustomConfigReady ? CUSTOM_FIREBASE_CONFIG : null);
+
+            let app = null;
+            let db = null;
+            let auth = null;
+            let currentUser = null;
 
             function sanitizeSyncId(raw) {
                 return (raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-').slice(0, 64) || DEFAULT_SYNC_ID;
@@ -548,7 +579,8 @@
             // DOM Refs
             const themeToggleBtn = document.getElementById('theme-toggle-btn');
             const headerProgressText = document.getElementById('header-progress-text');
-            const saveStatusText = document.getElementById('save-status-text');
+            const cloudStatusDot = document.getElementById('cloud-status-dot');
+            const cloudStatusText = document.getElementById('cloud-status-text');
             const syncIdBtn = document.getElementById('sync-id-btn');
             const syncIdLabel = document.getElementById('sync-id-label');
             const syncModal = document.getElementById('sync-modal');
@@ -609,29 +641,33 @@
             const editModalCancel = document.getElementById('edit-modal-cancel');
             const toastEl = document.getElementById('toast');
 
+            function setCloudStatus(state, text) {
+                cloudStatusText.textContent = text;
+                cloudStatusDot.classList.remove('bg-amber-400', 'bg-emerald-500', 'bg-rose-500', 'animate-pulse');
+                if (state === 'saved') cloudStatusDot.classList.add('bg-emerald-500');
+                else if (state === 'error') cloudStatusDot.classList.add('bg-rose-500');
+                else cloudStatusDot.classList.add('bg-amber-400', 'animate-pulse');
+            }
+
             function applyTheme(theme) {
                 if (theme === 'dark') document.documentElement.classList.add('dark');
                 else document.documentElement.classList.remove('dark');
             }
 
-            function saveAll() {
+            function saveLocalSnapshot() {
                 try {
-                    const payload = {
+                    localStorage.setItem(getStorageKey(activeSyncId), JSON.stringify({
                         categories,
                         tasksByDate,
                         dashboardByDate,
                         examCountdowns,
                         flashcards,
                         theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
-                    };
-                    localStorage.setItem(getStorageKey(activeSyncId), JSON.stringify(payload));
-                    if (saveStatusText) saveStatusText.textContent = `Saved (${activeSyncId})`;
-                } catch (e) {
-                    if (saveStatusText) saveStatusText.textContent = 'Save error';
-                }
+                    }));
+                } catch (e) {}
             }
 
-            function loadAll() {
+            function loadLocalSnapshot() {
                 categories = [...DEFAULT_CATEGORIES];
                 tasksByDate = {};
                 dashboardByDate = {};
@@ -647,14 +683,45 @@
                     if (Array.isArray(data.examCountdowns)) examCountdowns = data.examCountdowns;
                     if (Array.isArray(data.flashcards)) flashcards = data.flashcards;
                     if (data.theme === 'dark' || data.theme === 'light') applyTheme(data.theme);
+                } catch (e) {}
+            }
+
+            function getUserDocRef(docName) {
+                if (!db || !currentUser) return null;
+                return db.collection('artifacts').doc(appId).collection('users').doc(activeSyncId).collection('studyData').doc(docName);
+            }
+
+            async function saveStateToCloud(docName, payload) {
+                saveLocalSnapshot();
+                if (!db || !currentUser || window.__firestorePermissionDenied) {
+                    setCloudStatus('saved', `Local (${activeSyncId})`);
+                    return true;
+                }
+                setCloudStatus('saving', 'Saving...');
+                try {
+                    await getUserDocRef(docName).set(payload, { merge: true });
+                    setCloudStatus('saved', 'Saved to Cloud');
+                    return true;
                 } catch (e) {
-                    console.error('Load error:', e);
+                    if (e && (e.code === 'permission-denied' || String(e.message || '').includes('Missing or insufficient permissions'))) {
+                        window.__firestorePermissionDenied = true;
+                        console.warn('Firestore permission denied for this Sync ID; switching to local storage mode.');
+                    } else {
+                        console.warn('Cloud save fallback to local:', e?.code || e?.message || e);
+                    }
+                    setCloudStatus('saved', `Local (${activeSyncId})`);
+                    return false;
                 }
             }
 
+            function saveTasks() { return saveStateToCloud('tasks', { byDate: tasksByDate, updatedAt: Date.now() }); }
+            function saveCategories() { return saveStateToCloud('meta', { categories, updatedAt: Date.now() }); }
+            function saveTheme(theme) { return saveStateToCloud('meta', { theme, updatedAt: Date.now() }); }
+            function saveDashboard() { return saveStateToCloud('dashboard', { byDate: dashboardByDate, examCountdowns, updatedAt: Date.now() }); }
+            function saveFlashcards() { return saveStateToCloud('flashcards', { items: flashcards, updatedAt: Date.now() }); }
+
             function updateSyncLabel() {
                 if (syncIdLabel) syncIdLabel.textContent = activeSyncId;
-                if (saveStatusText) saveStatusText.textContent = `Saved (${activeSyncId})`;
             }
 
             function showToast(msg) {
@@ -672,8 +739,7 @@
                 const [y, m, d] = dateStr.split('-').map(Number);
                 const start = new Date(y, 0, 0);
                 const current = new Date(y, m - 1, d);
-                const dayOfYear = Math.floor((current - start) / (1000 * 60 * 60 * 24));
-                return Math.abs(dayOfYear) % HINDI_QUOTES.length;
+                return Math.abs(Math.floor((current - start) / 86400000)) % HINDI_QUOTES.length;
             }
 
             function renderDailyQuote(index) {
@@ -716,7 +782,7 @@
                     const [y, m, d] = exam.date.split('-').map(Number);
                     const target = new Date(y, m - 1, d);
                     target.setHours(0, 0, 0, 0);
-                    const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+                    const diffDays = Math.round((target - today) / 86400000);
                     const badgeText = diffDays > 0 ? `${diffDays} Day${diffDays === 1 ? '' : 's'} Left` : diffDays === 0 ? 'Today!' : 'Completed';
                     const badgeClass = diffDays > 0 ? 'bg-gradient-to-r from-rose-500 to-orange-500 text-white' : diffDays === 0 ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
 
@@ -739,7 +805,7 @@
                     delBtn.addEventListener('click', () => {
                         examCountdowns = examCountdowns.filter((e) => e.id !== exam.id);
                         renderExamCountdowns();
-                        saveAll();
+                        saveDashboard();
                         showToast('Exam removed.');
                     });
 
@@ -759,7 +825,7 @@
                 examNameInput.value = '';
                 examDateInput.value = '';
                 renderExamCountdowns();
-                saveAll();
+                saveDashboard();
                 showToast(`Added countdown for ${name}!`);
             }
 
@@ -799,7 +865,7 @@
                 [list[realIdxA], list[realIdxB]] = [list[realIdxB], list[realIdxA]];
                 tasksByDate[selectedDate] = list;
                 renderTasks();
-                saveAll();
+                saveTasks();
             }
 
             function renderProgress() {
@@ -840,7 +906,7 @@
                     }
                 });
                 if (copied > 0) {
-                    saveAll();
+                    saveTasks();
                     selectedDate = today;
                     switchTab('daily');
                     renderTasks();
@@ -890,7 +956,7 @@
                     checkbox.addEventListener('change', () => {
                         tasksByDate[selectedDate] = getTasksForDate(selectedDate).map((t) => t.id === task.id ? { ...t, completed: !t.completed } : t);
                         renderTasks();
-                        saveAll();
+                        saveTasks();
                     });
 
                     const body = document.createElement('div');
@@ -937,7 +1003,7 @@
                     delBtn.addEventListener('click', () => {
                         tasksByDate[selectedDate] = getTasksForDate(selectedDate).filter((t) => t.id !== task.id);
                         renderTasks();
-                        saveAll();
+                        saveTasks();
                         showToast('Task deleted.');
                     });
 
@@ -963,7 +1029,7 @@
                 if (!task) return;
                 editTaskId.value = task.id;
                 editTaskTitle.value = task.title;
-                if (!categories.includes(task.category)) { categories.push(task.category); saveAll(); refreshAllCategoryDropdowns(); }
+                if (!categories.includes(task.category)) { categories.push(task.category); saveCategories(); refreshAllCategoryDropdowns(); }
                 populateCategoryDropdown(editTaskCategory, task.category);
                 editTaskPriority.value = task.priority;
                 previousCategoryValue = task.category;
@@ -1027,12 +1093,13 @@
                     const el = document.createElement('div');
                     el.className = 'bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3';
 
+                    const revCount = Math.max(0, Number(card.revisionCount) || 0);
                     const top = document.createElement('div');
                     top.className = 'space-y-1.5';
                     top.innerHTML = `
                         <div class="flex items-center justify-between gap-2">
                             <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">${card.subject}</span>
-                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800">${card.revisionCount || 0}x Revised</span>
+                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800">${revCount}x Revised</span>
                         </div>
                         <h3 class="text-sm font-bold text-slate-900 dark:text-white break-words">${card.topic}</h3>
                     `;
@@ -1049,16 +1116,33 @@
                     const leftBtns = document.createElement('div');
                     leftBtns.className = 'flex items-center gap-1.5 flex-wrap';
 
+                    const minusBtn = document.createElement('button');
+                    minusBtn.type = 'button';
+                    minusBtn.disabled = revCount <= 0;
+                    minusBtn.title = 'Decrease revision count by 1';
+                    minusBtn.className = revCount <= 0
+                        ? 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed transition'
+                        : 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white transition shadow-sm';
+                    minusBtn.textContent = '-1';
+                    minusBtn.addEventListener('click', () => {
+                        flashcards = flashcards.map((c) => c.id === card.id ? { ...c, revisionCount: Math.max(0, (Number(c.revisionCount) || 0) - 1) } : c);
+                        renderFlashcards();
+                        saveFlashcards();
+                        showToast(`Revision updated: ${card.topic}`);
+                    });
+
                     const revBtn = document.createElement('button');
                     revBtn.type = 'button';
                     revBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm';
                     revBtn.textContent = '+1 Revision';
                     revBtn.addEventListener('click', () => {
-                        flashcards = flashcards.map((c) => c.id === card.id ? { ...c, revisionCount: (c.revisionCount || 0) + 1, lastRevised: getLocalToday() } : c);
+                        flashcards = flashcards.map((c) => c.id === card.id ? { ...c, revisionCount: (Number(c.revisionCount) || 0) + 1, lastRevised: getLocalToday() } : c);
                         renderFlashcards();
-                        saveAll();
+                        saveFlashcards();
                         showToast(`Revised: ${card.topic}`);
                     });
+
+                    leftBtns.appendChild(minusBtn);
                     leftBtns.appendChild(revBtn);
 
                     if (card.link) {
@@ -1079,7 +1163,7 @@
                     delBtn.addEventListener('click', () => {
                         flashcards = flashcards.filter((c) => c.id !== card.id);
                         renderFlashcards();
-                        saveAll();
+                        saveFlashcards();
                         showToast('Flashcard deleted.');
                     });
 
@@ -1103,12 +1187,15 @@
                 revLinkInput.value = '';
                 revNoteInput.value = '';
                 renderFlashcards();
-                saveAll();
+                saveFlashcards();
                 showToast('Flashcard added!');
             });
 
             // Event Listeners
-            themeToggleBtn.addEventListener('click', () => { document.documentElement.classList.toggle('dark'); saveAll(); });
+            themeToggleBtn.addEventListener('click', () => {
+                const isDark = document.documentElement.classList.toggle('dark');
+                saveTheme(isDark ? 'dark' : 'light');
+            });
             tabDailyBtn.addEventListener('click', () => switchTab('daily'));
             tabTimerBtn.addEventListener('click', () => switchTab('timer'));
             tabRevisionBtn.addEventListener('click', () => switchTab('revision'));
@@ -1118,8 +1205,8 @@
             datePicker.addEventListener('change', (e) => { if (e.target.value) { selectedDate = e.target.value; renderTasks(); } });
             todayBtn.addEventListener('click', () => { selectedDate = getLocalToday(); renderTasks(); });
 
-            dailyTargetInput.addEventListener('change', () => { if (!dashboardByDate[selectedDate]) dashboardByDate[selectedDate] = {}; dashboardByDate[selectedDate].target = dailyTargetInput.value.trim(); saveAll(); });
-            dailyHoursInput.addEventListener('change', () => { if (!dashboardByDate[selectedDate]) dashboardByDate[selectedDate] = {}; dashboardByDate[selectedDate].hours = parseFloat(dailyHoursInput.value) || 0; saveAll(); });
+            dailyTargetInput.addEventListener('change', () => { if (!dashboardByDate[selectedDate]) dashboardByDate[selectedDate] = {}; dashboardByDate[selectedDate].target = dailyTargetInput.value.trim(); saveDashboard(); });
+            dailyHoursInput.addEventListener('change', () => { if (!dashboardByDate[selectedDate]) dashboardByDate[selectedDate] = {}; dashboardByDate[selectedDate].hours = parseFloat(dailyHoursInput.value) || 0; saveDashboard(); });
             examAddBtn.addEventListener('click', addExamCountdown);
             examNameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addExamCountdown(); } });
 
@@ -1132,7 +1219,7 @@
                 e.preventDefault();
                 const name = newCategoryInput.value.trim();
                 if (!name) return;
-                if (!categories.some((c) => c.toLowerCase() === name.toLowerCase())) { categories.push(name); saveAll(); }
+                if (!categories.some((c) => c.toLowerCase() === name.toLowerCase())) { categories.push(name); saveCategories(); }
                 const target = activeCategorySelect;
                 refreshAllCategoryDropdowns(name);
                 if (target) target.value = name;
@@ -1152,7 +1239,7 @@
                 tasksByDate[selectedDate].unshift({ id: 't-' + Date.now(), title, category: cat, priority: taskPrioritySelect.value, completed: false });
                 taskTitleInput.value = '';
                 renderTasks();
-                saveAll();
+                saveTasks();
                 showToast('Task added!');
             });
 
@@ -1179,7 +1266,7 @@
                 tasksByDate[selectedDate] = getTasksForDate(selectedDate).map((t) => t.id === id ? { ...t, title, category: cat, priority: editTaskPriority.value } : t);
                 editModal.classList.add('hidden');
                 renderTasks();
-                saveAll();
+                saveTasks();
                 showToast('Task updated!');
             });
             editModalClose.addEventListener('click', () => editModal.classList.add('hidden'));
@@ -1188,16 +1275,13 @@
             syncIdBtn.addEventListener('click', () => { syncIdInput.value = activeSyncId; syncModal.classList.remove('hidden'); setTimeout(() => syncIdInput.focus(), 50); });
             syncModalClose.addEventListener('click', () => syncModal.classList.add('hidden'));
             syncModalCancel.addEventListener('click', () => syncModal.classList.add('hidden'));
-            syncModalForm.addEventListener('submit', (e) => {
+            syncModalForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 activeSyncId = sanitizeSyncId(syncIdInput.value);
                 try { localStorage.setItem(SYNC_KEY_STORAGE, activeSyncId); } catch (err) {}
                 updateSyncLabel();
                 syncModal.classList.add('hidden');
-                loadAll();
-                refreshAllCategoryDropdowns(categories[0]);
-                renderTasks();
-                renderFlashcards();
+                await bootstrapApp();
                 showToast(`Switched to Sync ID: ${activeSyncId}`);
             });
 
@@ -1227,6 +1311,26 @@
 
             let pomoMode = 'focus', pomoTotalSeconds = POMO_DURATIONS.focus, pomoRemainingSeconds = POMO_DURATIONS.focus, pomoInterval = null, pomoRunning = false, pomoCompletedToday = 0;
 
+            function playTimerChime() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    const ctx = new AudioCtx();
+                    [523.25, 659.25, 783.99].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.value = freq;
+                        gain.gain.setValueAtTime(0.12, ctx.currentTime + idx * 0.18);
+                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.18 + 0.45);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(ctx.currentTime + idx * 0.18);
+                        osc.stop(ctx.currentTime + idx * 0.18 + 0.45);
+                    });
+                } catch (e) {}
+            }
+
             function updatePomoUI() {
                 pomoTimeDisplay.textContent = `${String(Math.floor(pomoRemainingSeconds / 60)).padStart(2, '0')}:${String(pomoRemainingSeconds % 60).padStart(2, '0')}`;
                 pomoModeLabel.textContent = POMO_LABELS[pomoMode];
@@ -1251,7 +1355,7 @@
                 pomoRunning = true; updatePomoUI();
                 pomoInterval = setInterval(() => {
                     pomoRemainingSeconds--; updatePomoUI();
-                    if (pomoRemainingSeconds <= 0) { stopPomoTimer(); if (pomoMode === 'focus') { pomoCompletedToday++; showToast('Focus session complete!'); } else showToast('Break over!'); updatePomoUI(); }
+                    if (pomoRemainingSeconds <= 0) { stopPomoTimer(); playTimerChime(); if (pomoMode === 'focus') { pomoCompletedToday++; showToast('Focus session complete!'); } else showToast('Break over!'); updatePomoUI(); }
                 }, 1000);
             });
             pomoResetBtn.addEventListener('click', () => { stopPomoTimer(); pomoRemainingSeconds = pomoTotalSeconds; updatePomoUI(); });
@@ -1278,17 +1382,75 @@
             swLapBtn.addEventListener('click', () => { if (!swSeconds) return showToast('Start the stopwatch first!'); swLaps.unshift(fmtSw(swSeconds)); renderSwLaps(); });
             swResetBtn.addEventListener('click', () => { if (swInterval) { clearInterval(swInterval); swInterval = null; } swRunning = false; swSeconds = 0; swLaps = []; updateSwUI(); renderSwLaps(); });
 
-            // Init
-            if (window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme('dark');
-            loadAll();
-            updateSyncLabel();
+            async function bootstrapApp() {
+                if (window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme('dark');
+                loadLocalSnapshot();
+                updateSyncLabel();
+                refreshAllCategoryDropdowns(categories[0]);
+                renderTasks();
+                renderFlashcards();
+                updatePomoUI();
+                updateSwUI();
+
+                if (!firebaseConfig || typeof firebase === 'undefined') {
+                    setCloudStatus('saved', `Local (${activeSyncId})`);
+                    switchTab('daily');
+                    return;
+                }
+
+                try {
+                    app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+                    db = firebase.firestore(app);
+                    auth = firebase.auth(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        const cred = await auth.signInWithCustomToken(__initial_auth_token);
+                        currentUser = cred.user;
+                    } else {
+                        const cred = await auth.signInAnonymously();
+                        currentUser = cred.user;
+                    }
+
+                    const [metaSnap, tasksSnap, dashSnap, revSnap] = await Promise.all([
+                        getUserDocRef('meta').get(),
+                        getUserDocRef('tasks').get(),
+                        getUserDocRef('dashboard').get(),
+                        getUserDocRef('flashcards').get()
+                    ]);
+
+                    if (revSnap.exists && Array.isArray(revSnap.data().items)) flashcards = revSnap.data().items;
+                    if (dashSnap.exists) {
+                        const d = dashSnap.data();
+                        if (d.byDate && typeof d.byDate === 'object') dashboardByDate = d.byDate;
+                        if (Array.isArray(d.examCountdowns)) examCountdowns = d.examCountdowns;
+                    }
+                    if (metaSnap.exists) {
+                        const m = metaSnap.data();
+                        if (Array.isArray(m.categories) && m.categories.length > 0) categories = m.categories;
+                        if (m.theme === 'dark' || m.theme === 'light') applyTheme(m.theme);
+                    }
+                    if (tasksSnap.exists && tasksSnap.data().byDate && typeof tasksSnap.data().byDate === 'object') {
+                        tasksByDate = tasksSnap.data().byDate;
+                    }
+
+                    saveLocalSnapshot();
+                    setCloudStatus('saved', 'Saved to Cloud');
+                } catch (err) {
+                    if (err && (err.code === 'permission-denied' || String(err.message || '').includes('Missing or insufficient permissions'))) {
+                        window.__firestorePermissionDenied = true;
+                    }
+                    console.warn('Firestore fallback to local storage:', err?.code || err?.message || err);
+                    setCloudStatus('saved', `Local (${activeSyncId})`);
+                }
+
+                refreshAllCategoryDropdowns(categories[0]);
+                renderTasks();
+                renderFlashcards();
+                switchTab('daily');
+            }
+
             renderDailyQuote(getDailyQuoteIndex(getLocalToday()));
-            refreshAllCategoryDropdowns(categories[0]);
-            renderTasks();
-            renderFlashcards();
-            updatePomoUI();
-            updateSwUI();
-            switchTab('daily');
+            bootstrapApp();
         })();
     </script>
 </body>
