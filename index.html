@@ -506,6 +506,50 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL: EDIT TIME TABLE SLOT ==================== -->
+    <div id="edit-tt-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Edit Time Slot</h3>
+                <button id="edit-tt-modal-close" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xl font-bold leading-none px-1">&times;</button>
+            </div>
+            <form id="edit-tt-form" class="space-y-3">
+                <input id="edit-tt-id" type="hidden">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="edit-tt-start" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Start Time</label>
+                        <input id="edit-tt-start" type="time" required
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label for="edit-tt-end" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">End Time</label>
+                        <input id="edit-tt-end" type="time" required
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+                <select id="edit-tt-day"
+                    class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="Daily">Daily (Every Day)</option>
+                    <option value="Mon">Monday</option>
+                    <option value="Tue">Tuesday</option>
+                    <option value="Wed">Wednesday</option>
+                    <option value="Thu">Thursday</option>
+                    <option value="Fri">Friday</option>
+                    <option value="Sat">Saturday</option>
+                    <option value="Sun">Sunday</option>
+                </select>
+                <input id="edit-tt-subject" type="text" required placeholder="Subject / Slot name"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <div class="flex justify-end gap-2 pt-2">
+                    <button id="edit-tt-modal-cancel" type="button"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancel</button>
+                    <button type="submit"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ==================== MODAL: SYNC ID ==================== -->
     <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
@@ -1243,6 +1287,27 @@
             const ttTotalCount = document.getElementById('tt-total-count');
             const timetableList = document.getElementById('timetable-list');
 
+            const editTtModal = document.getElementById('edit-tt-modal');
+            const editTtForm = document.getElementById('edit-tt-form');
+            const editTtId = document.getElementById('edit-tt-id');
+            const editTtStart = document.getElementById('edit-tt-start');
+            const editTtEnd = document.getElementById('edit-tt-end');
+            const editTtDay = document.getElementById('edit-tt-day');
+            const editTtSubject = document.getElementById('edit-tt-subject');
+            const editTtModalClose = document.getElementById('edit-tt-modal-close');
+            const editTtModalCancel = document.getElementById('edit-tt-modal-cancel');
+
+            function openEditTtModal(slotId) {
+                const slot = timetableSlots.find((s) => s.id === slotId);
+                if (!slot) return;
+                editTtId.value = slot.id;
+                editTtStart.value = slot.startTime || '';
+                editTtEnd.value = slot.endTime || '';
+                editTtDay.value = slot.day || 'Daily';
+                editTtSubject.value = slot.subject || '';
+                editTtModal.classList.remove('hidden');
+            }
+
             function formatTime12h(timeStr) {
                 if (!timeStr) return '';
                 const [hStr, mStr] = timeStr.split(':');
@@ -1283,10 +1348,10 @@
 
                 visible.forEach((slot) => {
                     const card = document.createElement('div');
-                    card.className = `bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-3 transition ${slot.done ? 'opacity-70' : ''}`;
+                    card.className = `bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2.5 sm:gap-3 transition ${slot.done ? 'opacity-70' : ''}`;
 
                     const left = document.createElement('div');
-                    left.className = 'flex items-center gap-3 min-w-0 flex-1';
+                    left.className = 'flex items-center gap-2.5 shrink-0';
 
                     const checkbox = document.createElement('input');
                     checkbox.type = 'checkbox';
@@ -1298,23 +1363,34 @@
                         saveTimetable();
                     });
 
-                    const info = document.createElement('div');
-                    info.className = 'min-w-0 flex-1';
-                    info.innerHTML = `
-                        <div class="flex items-center gap-1.5 flex-wrap mb-1">
-                            <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800 tabular-nums">${formatTime12h(slot.startTime)} – ${formatTime12h(slot.endTime)}</span>
-                            <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800">${slot.day}</span>
-                        </div>
-                        <p class="text-sm font-semibold break-words ${slot.done ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}">${slot.subject}</p>
+                    const timeMeta = document.createElement('div');
+                    timeMeta.className = 'flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-1.5 shrink-0';
+                    timeMeta.innerHTML = `
+                        <span class="px-2 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800 tabular-nums whitespace-nowrap">${formatTime12h(slot.startTime)} – ${formatTime12h(slot.endTime)}</span>
+                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800 w-fit whitespace-nowrap">${slot.day}</span>
                     `;
 
                     left.appendChild(checkbox);
-                    left.appendChild(info);
+                    left.appendChild(timeMeta);
+
+                    const subjectCenter = document.createElement('p');
+                    subjectCenter.className = `flex-1 min-w-0 text-center text-xs sm:text-sm font-semibold break-words px-1 ${slot.done ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}`;
+                    subjectCenter.textContent = slot.subject;
+
+                    const actions = document.createElement('div');
+                    actions.className = 'flex items-center gap-0.5 sm:gap-1 shrink-0';
+
+                    const editBtn = document.createElement('button');
+                    editBtn.type = 'button';
+                    editBtn.title = 'Edit Slot';
+                    editBtn.className = 'p-1.5 sm:p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition';
+                    editBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>`;
+                    editBtn.addEventListener('click', () => openEditTtModal(slot.id));
 
                     const delBtn = document.createElement('button');
                     delBtn.type = 'button';
                     delBtn.title = 'Delete Slot';
-                    delBtn.className = 'p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition shrink-0';
+                    delBtn.className = 'p-1.5 sm:p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition';
                     delBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>`;
                     delBtn.addEventListener('click', () => {
                         timetableSlots = timetableSlots.filter((s) => s.id !== slot.id);
@@ -1323,11 +1399,35 @@
                         showToast('Time slot removed.');
                     });
 
+                    actions.appendChild(editBtn);
+                    actions.appendChild(delBtn);
+
                     card.appendChild(left);
-                    card.appendChild(delBtn);
+                    card.appendChild(subjectCenter);
+                    card.appendChild(actions);
                     timetableList.appendChild(card);
                 });
             }
+
+            editTtForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = editTtId.value;
+                const startTime = editTtStart.value;
+                const endTime = editTtEnd.value;
+                const day = editTtDay.value;
+                const subject = editTtSubject.value.trim();
+                if (!startTime || !endTime || !subject) return;
+
+                timetableSlots = timetableSlots.map((s) =>
+                    s.id === id ? { ...s, startTime, endTime, day, subject } : s
+                );
+                editTtModal.classList.add('hidden');
+                renderTimetable();
+                saveTimetable();
+                showToast('Time slot updated!');
+            });
+            editTtModalClose.addEventListener('click', () => editTtModal.classList.add('hidden'));
+            editTtModalCancel.addEventListener('click', () => editTtModal.classList.add('hidden'));
 
             addTimetableForm.addEventListener('submit', (e) => {
                 e.preventDefault();
