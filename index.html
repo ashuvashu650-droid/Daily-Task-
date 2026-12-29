@@ -47,15 +47,22 @@
                     </div>
                 </div>
             </div>
-            <button id="theme-toggle-btn" type="button" title="Toggle Dark/Light Mode"
-                class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition shrink-0">
-                <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-                </svg>
-                <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                </svg>
-            </button>
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="sync-id-btn" type="button" title="Change Sync ID"
+                    class="px-2.5 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-1.5 text-xs font-semibold transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+                    <span class="hidden sm:inline" id="sync-id-label">Sync ID</span>
+                </button>
+                <button id="theme-toggle-btn" type="button" title="Toggle Dark/Light Mode"
+                    class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition">
+                    <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                    <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -131,7 +138,7 @@
                         <div id="daily-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
                     </div>
                 </div>
-                <!-- Dashboard Quick Stats: Aaj ka Target, Daily Study Hours, Pending Tasks -->
+                <!-- Dashboard Quick Stats -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                     <div class="p-2.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60">
                         <label for="daily-target-input" class="block text-[10px] font-bold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">आज का टारगेट (Target)</label>
@@ -179,7 +186,7 @@
                 </div>
             </div>
 
-            <!-- Quick Add Task Form (No Mic Button) -->
+            <!-- Quick Add Task Form -->
             <form id="add-task-form" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm space-y-2.5">
                 <div class="flex items-center gap-2">
                     <input id="task-title-input" type="text" required placeholder="What do you want to study today?"
@@ -216,7 +223,7 @@
                 </button>
             </div>
 
-            <!-- Tasks List (No Image Checklist card) -->
+            <!-- Tasks List -->
             <div id="tasks-list" class="space-y-2.5"></div>
         </section>
 
@@ -240,7 +247,6 @@
                 </div>
 
                 <div id="pomo-body" class="space-y-3.5 pt-1">
-                    <!-- Main Tool Switcher: Pomodoro vs Stopwatch -->
                     <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl">
                         <button id="tool-tab-pomo" type="button"
                             class="py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm">
@@ -252,9 +258,8 @@
                         </button>
                     </div>
 
-                    <!-- ===== POMODORO SECTION ===== -->
+                    <!-- POMODORO SECTION -->
                     <div id="pomo-section" class="space-y-3.5">
-                        <!-- Mode Switcher -->
                         <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl">
                             <button type="button" data-pomo-mode="focus"
                                 class="pomo-mode-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm">
@@ -270,7 +275,6 @@
                             </button>
                         </div>
 
-                        <!-- Custom Duration Settings -->
                         <div class="flex items-center justify-center gap-2 flex-wrap bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 rounded-xl p-2">
                             <label class="flex items-center gap-1 text-[11px] font-medium text-slate-600 dark:text-slate-300">
                                 Focus
@@ -293,7 +297,6 @@
                             </button>
                         </div>
 
-                        <!-- Circular Timer Ring -->
                         <div class="flex flex-col items-center justify-center py-2">
                             <div class="relative w-44 h-44 flex items-center justify-center">
                                 <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
@@ -310,7 +313,6 @@
                             </div>
                         </div>
 
-                        <!-- Controls -->
                         <div class="flex items-center justify-center gap-2.5">
                             <button id="pomo-start-btn" type="button"
                                 class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white text-sm font-semibold shadow-sm transition flex items-center gap-1.5 min-w-[120px] justify-center">
@@ -326,7 +328,7 @@
                         </div>
                     </div>
 
-                    <!-- ===== STOPWATCH SECTION ===== -->
+                    <!-- STOPWATCH SECTION -->
                     <div id="sw-section" class="hidden space-y-3.5">
                         <div class="flex flex-col items-center justify-center py-5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 rounded-2xl">
                             <span id="sw-time-display" class="text-4xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">00:00:00</span>
@@ -388,7 +390,6 @@
                 <input id="edit-task-id" type="hidden">
                 <input id="edit-task-title" type="text" required placeholder="Task title"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <select id="edit-task-category"
                         class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
@@ -399,7 +400,6 @@
                         <option value="Low">Low Priority</option>
                     </select>
                 </div>
-
                 <div class="flex justify-end gap-2 pt-2">
                     <button id="edit-modal-cancel" type="button"
                         class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancel</button>
@@ -410,15 +410,39 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL: SYNC ID ==================== -->
+    <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Permanent Sync ID</h3>
+                <button id="sync-modal-close" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xl font-bold leading-none px-1">&times;</button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                Your checklist data is stored per Sync ID in this browser so previews load without external auth errors.
+            </p>
+            <form id="sync-modal-form" class="space-y-3.5">
+                <input id="sync-id-input" type="text" required placeholder="e.g., ashu-study-2026"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <div class="flex justify-end gap-2">
+                    <button id="sync-modal-cancel" type="button"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancel</button>
+                    <button type="submit"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm">Save &amp; Switch</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-[90vw]"></div>
 
-    <!-- ==================== APP SCRIPT (localStorage Persistence) ==================== -->
+    <!-- ==================== APP SCRIPT ==================== -->
     <script>
         (function () {
             'use strict';
 
-            const STORAGE_KEY = 'daily_study_checklist_v2_data';
+            const SYNC_KEY_STORAGE = 'dsc_permanent_sync_id';
+            const DEFAULT_SYNC_ID = 'ashu-study-2026';
             const ADD_NEW_VALUE = '__ADD_NEW__';
             const DEFAULT_CATEGORIES = ['UPPSC RO/ARO', 'RRB Station Master'];
 
@@ -429,27 +453,17 @@
                 { text: "जो अपने कदमों की काबिलियत पर विश्वास रखते हैं, वही अक्सर मंजिल पर पहुँचते हैं।", author: "— अज्ञात" },
                 { text: "सपने वो नहीं जो आप नींद में देखें, सपने वो हैं जो आपको नींद ही न आने दें।", author: "— डॉ. ए. पी. जे. अब्दुल कलाम" },
                 { text: "कल के लिए सबसे अच्छी तैयारी यही है कि आज अच्छा करो।", author: "— एच. जैक्सन ब्राउन" },
-                { text: "मंज़िल उन्हीं को मिलती है जिनके सपनों में जान होती है, पंख से कुछ नहीं होता हौसलों से उड़ान होती है।", author: "— अज्ञात" },
-                { text: "अगर तुम सूरज की तरह चमकना चाहते हो, तो पहले सूरज की तरह जलना सीखो।", author: "— डॉ. ए. पी. जे. अब्दुल कलाम" },
                 { text: "कोशिश करने वालों की कभी हार नहीं होती।", author: "— हरिवंश राय बच्चन" },
-                { text: "समय और शिक्षा का सही उपयोग ही व्यक्ति को सफल बनाता है।", author: "— अज्ञात" },
-                { text: "जिंदगी में रिस्क लेने से कभी डरो मत, या तो जीत मिलेगी या सीख।", author: "— अज्ञात" },
-                { text: "आज की मेहनत ही कल की सफलता की नींव है।", author: "— अज्ञात" },
-                { text: "जीत निश्चित हो तो कायर भी लड़ सकते हैं, बहादुर वो हैं जो हार निश्चित होने पर भी मैदान नहीं छोड़ते।", author: "— अज्ञात" },
-                { text: "पढ़ाई कभी बेकार नहीं जाती, वह एक दिन जरूर आपका भविष्य संवारती है।", author: "— अज्ञात" },
-                { text: "खुद को इतना कमजोर मत होने दो कि तुम्हें किसी के एहसान की जरूरत हो।", author: "— अज्ञात" },
-                { text: "रास्ते कभी खत्म नहीं होते, बस लोग हिम्मत हार जाते हैं।", author: "— अज्ञात" },
-                { text: "हर सुबह एक नया अवसर है, कल जो हुआ उसे भूलकर आज बेहतर करने की कोशिश करो।", author: "— अज्ञात" },
-                { text: "अनुशासन वह पुल है जो लक्ष्यों और उपलब्धियों को जोड़ता है।", author: "— जिम रॉन" },
-                { text: "किताबें सबसे अच्छी दोस्त होती हैं, वे कभी धोखा नहीं देतीं।", author: "— अज्ञात" },
-                { text: "जब तक आप खुद पर विश्वास नहीं करते, तब तक आप भगवान पर विश्वास नहीं कर सकते।", author: "— स्वामी विवेकानंद" },
-                { text: "छोटे-छोटे कदम ही आपको बड़ी मंजिल तक ले जाते हैं।", author: "— अज्ञात" },
-                { text: "आलस्य मनुष्य का सबसे बड़ा शत्रु है, और परिश्रम सबसे बड़ा मित्र।", author: "— चाणक्य" },
-                { text: "कठिन समय हमेशा आपको और मजबूत बनाने के लिए आता है।", author: "— अज्ञात" },
-                { text: "शिक्षा सबसे शक्तिशाली हथियार है जिससे आप दुनिया को बदल सकते हैं।", author: "— नेल्सन मंडेला" },
-                { text: "हार मान लेना सबसे बड़ी असफलता है, कोशिश करते रहना ही असली जीत है।", author: "— अज्ञात" },
-                { text: "धैर्य, परिश्रम और लगन — ये तीन चाबियाँ सफलता का हर ताला खोल देती हैं।", author: "— अज्ञात" }
+                { text: "अनुशासन वह पुल है जो लक्ष्यों और उपलब्धियों को जोड़ता है।", author: "— जिम रॉन" }
             ];
+
+            function sanitizeSyncId(raw) {
+                return (raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-').slice(0, 64) || DEFAULT_SYNC_ID;
+            }
+
+            function getStorageKey(syncId) {
+                return `dsc_data_${sanitizeSyncId(syncId)}`;
+            }
 
             function getLocalToday() {
                 const now = new Date();
@@ -468,7 +482,13 @@
                 return new Date(y, m - 1, d).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
             }
 
-            // State
+            let activeSyncId = DEFAULT_SYNC_ID;
+            try {
+                const saved = localStorage.getItem(SYNC_KEY_STORAGE);
+                if (saved) activeSyncId = sanitizeSyncId(saved);
+                else localStorage.setItem(SYNC_KEY_STORAGE, DEFAULT_SYNC_ID);
+            } catch (e) {}
+
             let selectedDate = getLocalToday();
             let activeFilter = 'all';
             let categories = [...DEFAULT_CATEGORIES];
@@ -484,6 +504,13 @@
             const themeToggleBtn = document.getElementById('theme-toggle-btn');
             const headerProgressText = document.getElementById('header-progress-text');
             const saveStatusText = document.getElementById('save-status-text');
+            const syncIdBtn = document.getElementById('sync-id-btn');
+            const syncIdLabel = document.getElementById('sync-id-label');
+            const syncModal = document.getElementById('sync-modal');
+            const syncModalForm = document.getElementById('sync-modal-form');
+            const syncIdInput = document.getElementById('sync-id-input');
+            const syncModalClose = document.getElementById('sync-modal-close');
+            const syncModalCancel = document.getElementById('sync-modal-cancel');
 
             const tabDailyBtn = document.getElementById('tab-daily-btn');
             const tabTimerBtn = document.getElementById('tab-timer-btn');
@@ -535,7 +562,11 @@
             const editModalCancel = document.getElementById('edit-modal-cancel');
             const toastEl = document.getElementById('toast');
 
-            // Local Storage Helpers
+            function applyTheme(theme) {
+                if (theme === 'dark') document.documentElement.classList.add('dark');
+                else document.documentElement.classList.remove('dark');
+            }
+
             function saveAll() {
                 try {
                     const payload = {
@@ -545,16 +576,20 @@
                         examCountdowns,
                         theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
                     };
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-                    if (saveStatusText) saveStatusText.textContent = 'Auto-saved';
+                    localStorage.setItem(getStorageKey(activeSyncId), JSON.stringify(payload));
+                    if (saveStatusText) saveStatusText.textContent = `Saved (${activeSyncId})`;
                 } catch (e) {
                     if (saveStatusText) saveStatusText.textContent = 'Save error';
                 }
             }
 
             function loadAll() {
+                categories = [...DEFAULT_CATEGORIES];
+                tasksByDate = {};
+                dashboardByDate = {};
+                examCountdowns = [];
                 try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
+                    const raw = localStorage.getItem(getStorageKey(activeSyncId));
                     if (!raw) return;
                     const data = JSON.parse(raw);
                     if (Array.isArray(data.categories) && data.categories.length > 0) categories = data.categories;
@@ -567,14 +602,20 @@
                 }
             }
 
-            function applyTheme(theme) {
-                if (theme === 'dark') document.documentElement.classList.add('dark');
-                else document.documentElement.classList.remove('dark');
+            function updateSyncLabel() {
+                if (syncIdLabel) syncIdLabel.textContent = activeSyncId;
+                if (saveStatusText) saveStatusText.textContent = `Saved (${activeSyncId})`;
             }
 
-            function toggleTheme() {
-                document.documentElement.classList.toggle('dark');
-                saveAll();
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.classList.remove('opacity-0');
+                toastEl.classList.add('opacity-100');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.remove('opacity-100');
+                    toastEl.classList.add('opacity-0');
+                }, 2400);
             }
 
             function getDailyQuoteIndex(dateStr) {
@@ -595,65 +636,33 @@
             function switchTab(tab) {
                 const inactive = 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
                 const active = 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm';
-
                 panelDaily.classList.add('hidden');
                 panelTimer.classList.add('hidden');
                 tabDailyBtn.className = inactive;
                 tabTimerBtn.className = inactive;
-
-                if (tab === 'daily') {
-                    panelDaily.classList.remove('hidden');
-                    tabDailyBtn.className = active;
-                } else {
-                    panelTimer.classList.remove('hidden');
-                    tabTimerBtn.className = active;
-                }
-            }
-
-            function showToast(msg) {
-                toastEl.textContent = msg;
-                toastEl.classList.remove('opacity-0');
-                toastEl.classList.add('opacity-100');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toastEl.classList.remove('opacity-100');
-                    toastEl.classList.add('opacity-0');
-                }, 2400);
+                if (tab === 'daily') { panelDaily.classList.remove('hidden'); tabDailyBtn.className = active; }
+                else { panelTimer.classList.remove('hidden'); tabTimerBtn.className = active; }
             }
 
             function renderExamCountdowns() {
                 examCountdownList.innerHTML = '';
                 if (!Array.isArray(examCountdowns) || examCountdowns.length === 0) return;
-
                 const today = new Date();
                 today.setHours(0, 0, 0, 0);
-
                 const sorted = [...examCountdowns].sort((a, b) => a.date.localeCompare(b.date));
                 sorted.forEach((exam) => {
                     const [y, m, d] = exam.date.split('-').map(Number);
                     const target = new Date(y, m - 1, d);
                     target.setHours(0, 0, 0, 0);
                     const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
-
-                    let badgeText = '';
-                    let badgeClass = 'bg-gradient-to-r from-rose-500 to-orange-500 text-white';
-                    if (diffDays > 0) badgeText = `${diffDays} Day${diffDays === 1 ? '' : 's'} Left`;
-                    else if (diffDays === 0) { badgeText = 'Today!'; badgeClass = 'bg-emerald-600 text-white'; }
-                    else { badgeText = 'Completed'; badgeClass = 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'; }
+                    let badgeText = diffDays > 0 ? `${diffDays} Day${diffDays === 1 ? '' : 's'} Left` : diffDays === 0 ? 'Today!' : 'Completed';
+                    let badgeClass = diffDays > 0 ? 'bg-gradient-to-r from-rose-500 to-orange-500 text-white' : diffDays === 0 ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
 
                     const card = document.createElement('div');
                     card.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-rose-50/50 dark:bg-rose-950/25 border border-rose-200/60 dark:border-rose-900/50';
-
                     const info = document.createElement('div');
                     info.className = 'min-w-0 flex-1';
-                    const nameEl = document.createElement('p');
-                    nameEl.className = 'text-xs font-bold text-slate-800 dark:text-slate-100 truncate';
-                    nameEl.textContent = exam.name;
-                    const dateEl = document.createElement('p');
-                    dateEl.className = 'text-[10px] font-medium text-slate-500 dark:text-slate-400';
-                    dateEl.textContent = formatReadableDate(exam.date);
-                    info.appendChild(nameEl);
-                    info.appendChild(dateEl);
+                    info.innerHTML = `<p class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${exam.name}</p><p class="text-[10px] font-medium text-slate-500 dark:text-slate-400">${formatReadableDate(exam.date)}</p>`;
 
                     const right = document.createElement('div');
                     right.className = 'flex items-center gap-1.5 shrink-0';
@@ -663,8 +672,7 @@
 
                     const delBtn = document.createElement('button');
                     delBtn.type = 'button';
-                    delBtn.title = 'Remove Exam';
-                    delBtn.className = 'w-6 h-6 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 flex items-center justify-center text-sm font-bold leading-none transition';
+                    delBtn.className = 'w-6 h-6 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-100 dark:hover:bg-rose-900/50 flex items-center justify-center text-sm font-bold leading-none transition';
                     delBtn.innerHTML = '&times;';
                     delBtn.addEventListener('click', () => {
                         examCountdowns = examCountdowns.filter((e) => e.id !== exam.id);
@@ -684,10 +692,7 @@
             function addExamCountdown() {
                 const name = examNameInput.value.trim();
                 const date = examDateInput.value;
-                if (!name || !date) {
-                    showToast('Please enter both Exam name and date.');
-                    return;
-                }
+                if (!name || !date) { showToast('Please enter both Exam name and date.'); return; }
                 examCountdowns.push({ id: 'ex-' + Date.now(), name, date });
                 examNameInput.value = '';
                 examDateInput.value = '';
@@ -708,7 +713,6 @@
                 addOpt.value = ADD_NEW_VALUE;
                 addOpt.textContent = '+ Add New Category...';
                 selectEl.appendChild(addOpt);
-
                 selectEl.value = (selectedVal && categories.includes(selectedVal)) ? selectedVal : categories[0];
             }
 
@@ -721,28 +725,19 @@
                 return Array.isArray(tasksByDate[dateStr]) ? tasksByDate[dateStr] : [];
             }
 
-            // Reorder tasks safely even when Pending or Completed filter is active
             function moveTaskInList(taskId, direction, visibleTasks) {
                 const list = getTasksForDate(selectedDate);
                 const visibleIdx = visibleTasks.findIndex((t) => t.id === taskId);
                 if (visibleIdx === -1) return;
-
                 const targetVisibleIdx = visibleIdx + direction;
                 if (targetVisibleIdx < 0 || targetVisibleIdx >= visibleTasks.length) return;
-
-                const targetTaskId = visibleTasks[targetVisibleIdx].id;
                 const realIdxA = list.findIndex((t) => t.id === taskId);
-                const realIdxB = list.findIndex((t) => t.id === targetTaskId);
+                const realIdxB = list.findIndex((t) => t.id === visibleTasks[targetVisibleIdx].id);
                 if (realIdxA === -1 || realIdxB === -1) return;
-
-                const temp = list[realIdxA];
-                list[realIdxA] = list[realIdxB];
-                list[realIdxB] = temp;
-
+                [list[realIdxA], list[realIdxB]] = [list[realIdxB], list[realIdxA]];
                 tasksByDate[selectedDate] = list;
                 renderTasks();
                 saveAll();
-                showToast('Task order saved!');
             }
 
             function renderProgress() {
@@ -756,7 +751,6 @@
                 dailyProgressLabel.textContent = summary;
                 dailyProgressBar.style.width = `${pct}%`;
                 dashboardPendingCount.textContent = pending;
-
                 const dData = dashboardByDate[selectedDate] || {};
                 dailyTargetInput.value = dData.target || '';
                 dailyHoursInput.value = dData.hours !== undefined ? dData.hours : '';
@@ -797,7 +791,6 @@
             function renderTasks() {
                 datePicker.value = selectedDate;
                 renderProgress();
-
                 const today = getLocalToday();
                 const allTasks = getTasksForDate(selectedDate);
                 const pendingCount = allTasks.filter((t) => !t.completed).length;
@@ -817,13 +810,8 @@
                 });
 
                 tasksList.innerHTML = '';
-
                 if (filtered.length === 0) {
-                    tasksList.innerHTML = `
-                        <div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-6 text-center">
-                            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No tasks found for this filter.</p>
-                            <p class="text-xs text-slate-400 mt-1">Use the form above to add a study task.</p>
-                        </div>`;
+                    tasksList.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-6 text-center"><p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No tasks found for this filter.</p><p class="text-xs text-slate-400 mt-1">Use the form above to add a study task.</p></div>`;
                     return;
                 }
 
@@ -833,35 +821,20 @@
 
                     const left = document.createElement('div');
                     left.className = 'flex items-start gap-3 min-w-0 flex-1';
-
                     const checkbox = document.createElement('input');
                     checkbox.type = 'checkbox';
                     checkbox.checked = task.completed;
                     checkbox.className = 'mt-0.5 w-5 h-5 rounded-md accent-emerald-600 cursor-pointer shrink-0';
                     checkbox.addEventListener('change', () => {
-                        tasksByDate[selectedDate] = getTasksForDate(selectedDate).map((t) =>
-                            t.id === task.id ? { ...t, completed: !t.completed } : t
-                        );
+                        tasksByDate[selectedDate] = getTasksForDate(selectedDate).map((t) => t.id === task.id ? { ...t, completed: !t.completed } : t);
                         renderTasks();
                         saveAll();
                     });
 
                     const body = document.createElement('div');
                     body.className = 'min-w-0 flex-1';
+                    body.innerHTML = `<p class="text-sm font-medium break-words ${task.completed ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}">${task.title}</p><div class="flex flex-wrap items-center gap-1.5 mt-1.5"><span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">${task.category}</span><span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-semibold border ${getPriorityBadgeClasses(task.priority)}">${task.priority}</span></div>`;
 
-                    const title = document.createElement('p');
-                    title.textContent = task.title;
-                    title.className = `text-sm font-medium break-words ${task.completed ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}`;
-
-                    const badges = document.createElement('div');
-                    badges.className = 'flex flex-wrap items-center gap-1.5 mt-1.5';
-                    badges.innerHTML = `
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">${task.category}</span>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-semibold border ${getPriorityBadgeClasses(task.priority)}">${task.priority}</span>
-                    `;
-
-                    body.appendChild(title);
-                    body.appendChild(badges);
                     left.appendChild(checkbox);
                     left.appendChild(body);
 
@@ -873,31 +846,31 @@
 
                     const upBtn = document.createElement('button');
                     upBtn.type = 'button';
-                    upBtn.title = 'Move Up';
                     upBtn.disabled = isFirst;
-                    upBtn.className = `p-1.5 sm:p-2 rounded-xl transition ${isFirst ? 'text-slate-200 dark:text-slate-700 cursor-not-allowed' : 'text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50'}`;
+                    upBtn.title = 'Move Up';
+                    upBtn.className = `p-1.5 sm:p-2 rounded-xl transition ${isFirst ? 'text-slate-200 dark:text-slate-700 cursor-not-allowed' : 'text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50'}`;
                     upBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>`;
                     upBtn.addEventListener('click', () => moveTaskInList(task.id, -1, filtered));
 
                     const downBtn = document.createElement('button');
                     downBtn.type = 'button';
-                    downBtn.title = 'Move Down';
                     downBtn.disabled = isLast;
-                    downBtn.className = `p-1.5 sm:p-2 rounded-xl transition ${isLast ? 'text-slate-200 dark:text-slate-700 cursor-not-allowed' : 'text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50'}`;
+                    downBtn.title = 'Move Down';
+                    downBtn.className = `p-1.5 sm:p-2 rounded-xl transition ${isLast ? 'text-slate-200 dark:text-slate-700 cursor-not-allowed' : 'text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50'}`;
                     downBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>`;
                     downBtn.addEventListener('click', () => moveTaskInList(task.id, 1, filtered));
 
                     const editBtn = document.createElement('button');
                     editBtn.type = 'button';
                     editBtn.title = 'Edit Task';
-                    editBtn.className = 'p-1.5 sm:p-2 rounded-xl text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition';
+                    editBtn.className = 'p-1.5 sm:p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition';
                     editBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>`;
                     editBtn.addEventListener('click', () => openEditModal(task.id));
 
                     const delBtn = document.createElement('button');
                     delBtn.type = 'button';
                     delBtn.title = 'Delete Task';
-                    delBtn.className = 'p-1.5 sm:p-2 rounded-xl text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition';
+                    delBtn.className = 'p-1.5 sm:p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition';
                     delBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>`;
                     delBtn.addEventListener('click', () => {
                         tasksByDate[selectedDate] = getTasksForDate(selectedDate).filter((t) => t.id !== task.id);
@@ -917,82 +890,49 @@
                 });
             }
 
-            function openCategoryModal() {
-                newCategoryInput.value = '';
-                categoryModal.classList.remove('hidden');
-                setTimeout(() => newCategoryInput.focus(), 50);
-            }
-
+            function openCategoryModal() { newCategoryInput.value = ''; categoryModal.classList.remove('hidden'); setTimeout(() => newCategoryInput.focus(), 50); }
             function closeCategoryModal(cancelled = true) {
                 categoryModal.classList.add('hidden');
-                if (cancelled && activeCategorySelect) {
-                    activeCategorySelect.value = categories.includes(previousCategoryValue) ? previousCategoryValue : categories[0];
-                }
+                if (cancelled && activeCategorySelect) activeCategorySelect.value = categories.includes(previousCategoryValue) ? previousCategoryValue : categories[0];
                 activeCategorySelect = null;
             }
-
             function openEditModal(id) {
                 const task = getTasksForDate(selectedDate).find((t) => t.id === id);
                 if (!task) return;
                 editTaskId.value = task.id;
                 editTaskTitle.value = task.title;
-                if (!categories.includes(task.category)) {
-                    categories.push(task.category);
-                    saveAll();
-                    refreshAllCategoryDropdowns();
-                }
+                if (!categories.includes(task.category)) { categories.push(task.category); saveAll(); refreshAllCategoryDropdowns(); }
                 populateCategoryDropdown(editTaskCategory, task.category);
                 editTaskPriority.value = task.priority;
                 previousCategoryValue = task.category;
                 editModal.classList.remove('hidden');
             }
 
-            // Events
-            themeToggleBtn.addEventListener('click', toggleTheme);
+            // Event Listeners
+            themeToggleBtn.addEventListener('click', () => { document.documentElement.classList.toggle('dark'); saveAll(); });
             tabDailyBtn.addEventListener('click', () => switchTab('daily'));
             tabTimerBtn.addEventListener('click', () => switchTab('timer'));
             nextQuoteBtn.addEventListener('click', () => renderDailyQuote(currentQuoteIndex + 1));
-
             prevDayBtn.addEventListener('click', () => { selectedDate = shiftDate(selectedDate, -1); renderTasks(); });
             nextDayBtn.addEventListener('click', () => { selectedDate = shiftDate(selectedDate, 1); renderTasks(); });
             datePicker.addEventListener('change', (e) => { if (e.target.value) { selectedDate = e.target.value; renderTasks(); } });
             todayBtn.addEventListener('click', () => { selectedDate = getLocalToday(); renderTasks(); });
 
-            dailyTargetInput.addEventListener('change', () => {
-                if (!dashboardByDate[selectedDate]) dashboardByDate[selectedDate] = {};
-                dashboardByDate[selectedDate].target = dailyTargetInput.value.trim();
-                saveAll();
-            });
-            dailyHoursInput.addEventListener('change', () => {
-                if (!dashboardByDate[selectedDate]) dashboardByDate[selectedDate] = {};
-                dashboardByDate[selectedDate].hours = parseFloat(dailyHoursInput.value) || 0;
-                saveAll();
-            });
+            dailyTargetInput.addEventListener('change', () => { if (!dashboardByDate[selectedDate]) dashboardByDate[selectedDate] = {}; dashboardByDate[selectedDate].target = dailyTargetInput.value.trim(); saveAll(); });
+            dailyHoursInput.addEventListener('change', () => { if (!dashboardByDate[selectedDate]) dashboardByDate[selectedDate] = {}; dashboardByDate[selectedDate].hours = parseFloat(dailyHoursInput.value) || 0; saveAll(); });
             examAddBtn.addEventListener('click', addExamCountdown);
-            examNameInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') { e.preventDefault(); addExamCountdown(); }
-            });
+            examNameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addExamCountdown(); } });
 
             taskCategorySelect.addEventListener('focus', () => { if (taskCategorySelect.value !== ADD_NEW_VALUE) previousCategoryValue = taskCategorySelect.value; });
-            taskCategorySelect.addEventListener('change', () => {
-                if (taskCategorySelect.value === ADD_NEW_VALUE) { activeCategorySelect = taskCategorySelect; openCategoryModal(); }
-                else previousCategoryValue = taskCategorySelect.value;
-            });
-
+            taskCategorySelect.addEventListener('change', () => { if (taskCategorySelect.value === ADD_NEW_VALUE) { activeCategorySelect = taskCategorySelect; openCategoryModal(); } else previousCategoryValue = taskCategorySelect.value; });
             editTaskCategory.addEventListener('focus', () => { if (editTaskCategory.value !== ADD_NEW_VALUE) previousCategoryValue = editTaskCategory.value; });
-            editTaskCategory.addEventListener('change', () => {
-                if (editTaskCategory.value === ADD_NEW_VALUE) { activeCategorySelect = editTaskCategory; openCategoryModal(); }
-                else previousCategoryValue = editTaskCategory.value;
-            });
+            editTaskCategory.addEventListener('change', () => { if (editTaskCategory.value === ADD_NEW_VALUE) { activeCategorySelect = editTaskCategory; openCategoryModal(); } else previousCategoryValue = editTaskCategory.value; });
 
             categoryModalForm.addEventListener('submit', (e) => {
                 e.preventDefault();
                 const name = newCategoryInput.value.trim();
                 if (!name) return;
-                if (!categories.some((c) => c.toLowerCase() === name.toLowerCase())) {
-                    categories.push(name);
-                    saveAll();
-                }
+                if (!categories.some((c) => c.toLowerCase() === name.toLowerCase())) { categories.push(name); saveAll(); }
                 const target = activeCategorySelect;
                 refreshAllCategoryDropdowns(name);
                 if (target) target.value = name;
@@ -1009,13 +949,7 @@
                 if (!title) return;
                 const cat = taskCategorySelect.value === ADD_NEW_VALUE ? categories[0] : taskCategorySelect.value;
                 if (!tasksByDate[selectedDate]) tasksByDate[selectedDate] = [];
-                tasksByDate[selectedDate].unshift({
-                    id: 't-' + Date.now(),
-                    title,
-                    category: cat,
-                    priority: taskPrioritySelect.value,
-                    completed: false
-                });
+                tasksByDate[selectedDate].unshift({ id: 't-' + Date.now(), title, category: cat, priority: taskPrioritySelect.value, completed: false });
                 taskTitleInput.value = '';
                 renderTasks();
                 saveAll();
@@ -1042,9 +976,7 @@
                 const title = editTaskTitle.value.trim();
                 if (!title) return;
                 const cat = editTaskCategory.value === ADD_NEW_VALUE ? categories[0] : editTaskCategory.value;
-                tasksByDate[selectedDate] = getTasksForDate(selectedDate).map((t) =>
-                    t.id === id ? { ...t, title, category: cat, priority: editTaskPriority.value } : t
-                );
+                tasksByDate[selectedDate] = getTasksForDate(selectedDate).map((t) => t.id === id ? { ...t, title, category: cat, priority: editTaskPriority.value } : t);
                 editModal.classList.add('hidden');
                 renderTasks();
                 saveAll();
@@ -1053,7 +985,22 @@
             editModalClose.addEventListener('click', () => editModal.classList.add('hidden'));
             editModalCancel.addEventListener('click', () => editModal.classList.add('hidden'));
 
-            // ==================== POMODORO TIMER ====================
+            syncIdBtn.addEventListener('click', () => { syncIdInput.value = activeSyncId; syncModal.classList.remove('hidden'); setTimeout(() => syncIdInput.focus(), 50); });
+            syncModalClose.addEventListener('click', () => syncModal.classList.add('hidden'));
+            syncModalCancel.addEventListener('click', () => syncModal.classList.add('hidden'));
+            syncModalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                activeSyncId = sanitizeSyncId(syncIdInput.value);
+                try { localStorage.setItem(SYNC_KEY_STORAGE, activeSyncId); } catch (err) {}
+                updateSyncLabel();
+                syncModal.classList.add('hidden');
+                loadAll();
+                refreshAllCategoryDropdowns(categories[0]);
+                renderTasks();
+                showToast(`Switched to Sync ID: ${activeSyncId}`);
+            });
+
+            // Pomodoro & Stopwatch
             const POMO_DURATIONS = { focus: 25 * 60, short: 5 * 60, long: 15 * 60 };
             const POMO_LABELS = { focus: 'Focus Time', short: 'Short Break', long: 'Long Break' };
             const POMO_RING_COLORS = { focus: 'stroke-rose-500', short: 'stroke-emerald-500', long: 'stroke-indigo-500' };
@@ -1077,176 +1024,63 @@
             const pomoLabelLong = document.getElementById('pomo-label-long');
             const pomoApplyCustomBtn = document.getElementById('pomo-apply-custom-btn');
 
-            let pomoMode = 'focus';
-            let pomoTotalSeconds = POMO_DURATIONS.focus;
-            let pomoRemainingSeconds = POMO_DURATIONS.focus;
-            let pomoInterval = null;
-            let pomoRunning = false;
-            let pomoCompletedToday = 0;
-
-            function playTimerChime() {
-                try {
-                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    if (!AudioCtx) return;
-                    const ctx = new AudioCtx();
-                    [523.25, 659.25, 783.99].forEach((freq, idx) => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = 'sine';
-                        osc.frequency.value = freq;
-                        gain.gain.setValueAtTime(0.12, ctx.currentTime + idx * 0.18);
-                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.18 + 0.45);
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
-                        osc.start(ctx.currentTime + idx * 0.18);
-                        osc.stop(ctx.currentTime + idx * 0.18 + 0.45);
-                    });
-                } catch (e) {}
-            }
+            let pomoMode = 'focus', pomoTotalSeconds = POMO_DURATIONS.focus, pomoRemainingSeconds = POMO_DURATIONS.focus, pomoInterval = null, pomoRunning = false, pomoCompletedToday = 0;
 
             function updatePomoUI() {
-                const mins = String(Math.floor(pomoRemainingSeconds / 60)).padStart(2, '0');
-                const secs = String(pomoRemainingSeconds % 60).padStart(2, '0');
-                pomoTimeDisplay.textContent = `${mins}:${secs}`;
+                pomoTimeDisplay.textContent = `${String(Math.floor(pomoRemainingSeconds / 60)).padStart(2, '0')}:${String(pomoRemainingSeconds % 60).padStart(2, '0')}`;
                 pomoModeLabel.textContent = POMO_LABELS[pomoMode];
-
                 const progress = pomoTotalSeconds > 0 ? pomoRemainingSeconds / pomoTotalSeconds : 0;
                 pomoRingProgress.style.strokeDashoffset = (POMO_CIRCUMFERENCE * (1 - progress)).toFixed(2);
                 pomoRingProgress.classList.remove('stroke-rose-500', 'stroke-emerald-500', 'stroke-indigo-500');
                 pomoRingProgress.classList.add(POMO_RING_COLORS[pomoMode]);
-
-                if (pomoRunning) {
-                    pomoStartText.textContent = 'Pause';
-                    pomoPlayIcon.classList.add('hidden');
-                    pomoPauseIcon.classList.remove('hidden');
-                } else {
-                    pomoStartText.textContent = pomoRemainingSeconds < pomoTotalSeconds && pomoRemainingSeconds > 0 ? 'Resume' : 'Start';
-                    pomoPlayIcon.classList.remove('hidden');
-                    pomoPauseIcon.classList.add('hidden');
-                }
+                if (pomoRunning) { pomoStartText.textContent = 'Pause'; pomoPlayIcon.classList.add('hidden'); pomoPauseIcon.classList.remove('hidden'); }
+                else { pomoStartText.textContent = pomoRemainingSeconds < pomoTotalSeconds && pomoRemainingSeconds > 0 ? 'Resume' : 'Start'; pomoPlayIcon.classList.remove('hidden'); pomoPauseIcon.classList.add('hidden'); }
                 pomoSessionsCount.textContent = pomoCompletedToday;
             }
-
-            function stopPomoTimer() {
-                if (pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; }
-                pomoRunning = false;
-                updatePomoUI();
-            }
-
+            function stopPomoTimer() { if (pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; } pomoRunning = false; updatePomoUI(); }
             function switchPomoMode(newMode) {
-                stopPomoTimer();
-                pomoMode = newMode;
-                pomoTotalSeconds = POMO_DURATIONS[newMode];
-                pomoRemainingSeconds = pomoTotalSeconds;
-                pomoModeBtns.forEach((btn) => {
-                    btn.className = btn.dataset.pomoMode === newMode
-                        ? 'pomo-mode-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm'
-                        : 'pomo-mode-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
-                });
+                stopPomoTimer(); pomoMode = newMode; pomoTotalSeconds = POMO_DURATIONS[newMode]; pomoRemainingSeconds = pomoTotalSeconds;
+                pomoModeBtns.forEach((btn) => { btn.className = btn.dataset.pomoMode === newMode ? 'pomo-mode-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm' : 'pomo-mode-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'; });
                 updatePomoUI();
             }
-
             pomoModeBtns.forEach((btn) => btn.addEventListener('click', () => switchPomoMode(btn.dataset.pomoMode)));
             pomoStartBtn.addEventListener('click', () => {
                 if (pomoRunning) { stopPomoTimer(); return; }
                 if (pomoRemainingSeconds <= 0) pomoRemainingSeconds = pomoTotalSeconds;
-                pomoRunning = true;
-                updatePomoUI();
+                pomoRunning = true; updatePomoUI();
                 pomoInterval = setInterval(() => {
-                    pomoRemainingSeconds--;
-                    updatePomoUI();
-                    if (pomoRemainingSeconds <= 0) {
-                        stopPomoTimer();
-                        playTimerChime();
-                        if (pomoMode === 'focus') { pomoCompletedToday++; showToast('Focus session complete! Take a short break.'); }
-                        else showToast('Break over! Ready for the next focus session?');
-                        updatePomoUI();
-                    }
+                    pomoRemainingSeconds--; updatePomoUI();
+                    if (pomoRemainingSeconds <= 0) { stopPomoTimer(); if (pomoMode === 'focus') { pomoCompletedToday++; showToast('Focus session complete!'); } else showToast('Break over!'); updatePomoUI(); }
                 }, 1000);
             });
             pomoResetBtn.addEventListener('click', () => { stopPomoTimer(); pomoRemainingSeconds = pomoTotalSeconds; updatePomoUI(); });
             pomoApplyCustomBtn.addEventListener('click', () => {
-                const focusMin = Math.max(1, Math.min(180, parseInt(pomoInputFocus.value, 10) || 25));
-                const shortMin = Math.max(1, Math.min(60, parseInt(pomoInputShort.value, 10) || 5));
-                const longMin = Math.max(1, Math.min(120, parseInt(pomoInputLong.value, 10) || 15));
-                pomoInputFocus.value = focusMin; pomoInputShort.value = shortMin; pomoInputLong.value = longMin;
-                POMO_DURATIONS.focus = focusMin * 60; POMO_DURATIONS.short = shortMin * 60; POMO_DURATIONS.long = longMin * 60;
-                pomoLabelFocus.textContent = focusMin; pomoLabelShort.textContent = shortMin; pomoLabelLong.textContent = longMin;
-                stopPomoTimer();
-                pomoTotalSeconds = POMO_DURATIONS[pomoMode];
-                pomoRemainingSeconds = pomoTotalSeconds;
-                updatePomoUI();
-                showToast(`Timer updated: ${focusMin}m Focus, ${shortMin}m Short, ${longMin}m Long`);
+                const f = Math.max(1, Math.min(180, parseInt(pomoInputFocus.value, 10) || 25));
+                const s = Math.max(1, Math.min(60, parseInt(pomoInputShort.value, 10) || 5));
+                const l = Math.max(1, Math.min(120, parseInt(pomoInputLong.value, 10) || 15));
+                POMO_DURATIONS.focus = f * 60; POMO_DURATIONS.short = s * 60; POMO_DURATIONS.long = l * 60;
+                pomoLabelFocus.textContent = f; pomoLabelShort.textContent = s; pomoLabelLong.textContent = l;
+                stopPomoTimer(); pomoTotalSeconds = POMO_DURATIONS[pomoMode]; pomoRemainingSeconds = pomoTotalSeconds; updatePomoUI();
+                showToast('Timer durations updated.');
             });
 
-            // ==================== STOPWATCH & TOOL SWITCHER ====================
-            const toolTabPomo = document.getElementById('tool-tab-pomo');
-            const toolTabSw = document.getElementById('tool-tab-sw');
-            const pomoSection = document.getElementById('pomo-section');
-            const swSection = document.getElementById('sw-section');
-
-            const swTimeDisplay = document.getElementById('sw-time-display');
-            const swStartBtn = document.getElementById('sw-start-btn');
-            const swStartText = document.getElementById('sw-start-text');
-            const swPlayIcon = document.getElementById('sw-play-icon');
-            const swPauseIcon = document.getElementById('sw-pause-icon');
-            const swLapBtn = document.getElementById('sw-lap-btn');
-            const swResetBtn = document.getElementById('sw-reset-btn');
-            const swLapsContainer = document.getElementById('sw-laps-container');
-
+            const toolTabPomo = document.getElementById('tool-tab-pomo'), toolTabSw = document.getElementById('tool-tab-sw');
+            const pomoSection = document.getElementById('pomo-section'), swSection = document.getElementById('sw-section');
+            const swTimeDisplay = document.getElementById('sw-time-display'), swStartBtn = document.getElementById('sw-start-btn'), swStartText = document.getElementById('sw-start-text'), swPlayIcon = document.getElementById('sw-play-icon'), swPauseIcon = document.getElementById('sw-pause-icon'), swLapBtn = document.getElementById('sw-lap-btn'), swResetBtn = document.getElementById('sw-reset-btn'), swLapsContainer = document.getElementById('sw-laps-container');
             let swSeconds = 0, swInterval = null, swRunning = false, swLaps = [];
-
-            function formatStopwatchTime(totalSec) {
-                const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
-                const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-                const secs = String(totalSec % 60).padStart(2, '0');
-                return `${hrs}:${mins}:${secs}`;
-            }
-
-            function updateSwUI() {
-                swTimeDisplay.textContent = formatStopwatchTime(swSeconds);
-                if (swRunning) { swStartText.textContent = 'Pause'; swPlayIcon.classList.add('hidden'); swPauseIcon.classList.remove('hidden'); }
-                else { swStartText.textContent = swSeconds > 0 ? 'Resume' : 'Start'; swPlayIcon.classList.remove('hidden'); swPauseIcon.classList.add('hidden'); }
-            }
-
-            function renderSwLaps() {
-                if (swLaps.length === 0) { swLapsContainer.classList.add('hidden'); swLapsContainer.innerHTML = ''; return; }
-                swLapsContainer.classList.remove('hidden');
-                swLapsContainer.innerHTML = swLaps.map((lapTime, i) => `
-                    <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs">
-                        <span class="font-semibold text-slate-500 dark:text-slate-400">Lap ${swLaps.length - i}</span>
-                        <span class="font-bold text-slate-800 dark:text-slate-100 tabular-nums">${lapTime}</span>
-                    </div>
-                `).join('');
-            }
-
-            function switchToolTab(tool) {
-                const inactiveCls = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
-                if (tool === 'pomo') {
-                    pomoSection.classList.remove('hidden'); swSection.classList.add('hidden');
-                    toolTabPomo.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm';
-                    toolTabSw.className = inactiveCls;
-                } else {
-                    pomoSection.classList.add('hidden'); swSection.classList.remove('hidden');
-                    toolTabPomo.className = inactiveCls;
-                    toolTabSw.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm';
-                }
-            }
-
-            toolTabPomo.addEventListener('click', () => switchToolTab('pomo'));
-            toolTabSw.addEventListener('click', () => switchToolTab('sw'));
-
-            swStartBtn.addEventListener('click', () => {
-                if (swRunning) { clearInterval(swInterval); swInterval = null; swRunning = false; }
-                else { swRunning = true; swInterval = setInterval(() => { swSeconds++; swTimeDisplay.textContent = formatStopwatchTime(swSeconds); }, 1000); }
-                updateSwUI();
-            });
-            swLapBtn.addEventListener('click', () => { if (swSeconds === 0) return showToast('Start the stopwatch first!'); swLaps.unshift(formatStopwatchTime(swSeconds)); renderSwLaps(); });
+            const fmtSw = (t) => `${String(Math.floor(t / 3600)).padStart(2, '0')}:${String(Math.floor((t % 3600) / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+            function updateSwUI() { swTimeDisplay.textContent = fmtSw(swSeconds); if (swRunning) { swStartText.textContent = 'Pause'; swPlayIcon.classList.add('hidden'); swPauseIcon.classList.remove('hidden'); } else { swStartText.textContent = swSeconds > 0 ? 'Resume' : 'Start'; swPlayIcon.classList.remove('hidden'); swPauseIcon.classList.add('hidden'); } }
+            function renderSwLaps() { if (!swLaps.length) { swLapsContainer.classList.add('hidden'); swLapsContainer.innerHTML = ''; return; } swLapsContainer.classList.remove('hidden'); swLapsContainer.innerHTML = swLaps.map((l, i) => `<div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs"><span class="font-semibold text-slate-500 dark:text-slate-400">Lap ${swLaps.length - i}</span><span class="font-bold text-slate-800 dark:text-slate-100 tabular-nums">${l}</span></div>`).join(''); }
+            toolTabPomo.addEventListener('click', () => { pomoSection.classList.remove('hidden'); swSection.classList.add('hidden'); toolTabPomo.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm'; toolTabSw.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'; });
+            toolTabSw.addEventListener('click', () => { pomoSection.classList.add('hidden'); swSection.classList.remove('hidden'); toolTabSw.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm'; toolTabPomo.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'; });
+            swStartBtn.addEventListener('click', () => { if (swRunning) { clearInterval(swInterval); swInterval = null; swRunning = false; } else { swRunning = true; swInterval = setInterval(() => { swSeconds++; swTimeDisplay.textContent = fmtSw(swSeconds); }, 1000); } updateSwUI(); });
+            swLapBtn.addEventListener('click', () => { if (!swSeconds) return showToast('Start the stopwatch first!'); swLaps.unshift(fmtSw(swSeconds)); renderSwLaps(); });
             swResetBtn.addEventListener('click', () => { if (swInterval) { clearInterval(swInterval); swInterval = null; } swRunning = false; swSeconds = 0; swLaps = []; updateSwUI(); renderSwLaps(); });
 
-            // Init App
+            // Init
             if (window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme('dark');
             loadAll();
+            updateSyncLabel();
             renderDailyQuote(getDailyQuoteIndex(getLocalToday()));
             refreshAllCategoryDropdowns(categories[0]);
             renderTasks();
