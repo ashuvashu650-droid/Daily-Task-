@@ -68,8 +68,8 @@
 
     <!-- ==================== MAIN CONTAINER ==================== -->
     <main class="max-w-3xl mx-auto px-4 py-4 space-y-4">
-        <!-- 2 TOP TABS: Today's Tasks, Timer -->
-        <nav class="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-200/70 dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+        <!-- 3 TOP TABS: Today's Tasks, Timer, Revision -->
+        <nav class="grid grid-cols-3 gap-1.5 p-1.5 bg-slate-200/70 dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800">
             <button id="tab-daily-btn" type="button"
                 class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -83,6 +83,13 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
                 <span class="truncate">Timer</span>
+            </button>
+            <button id="tab-revision-btn" type="button"
+                class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                </svg>
+                <span class="truncate">Revision</span>
             </button>
         </nav>
 
@@ -357,6 +364,42 @@
                 </div>
             </div>
         </section>
+
+        <!-- ==================== TAB 3: REVISION FLASHCARDS ==================== -->
+        <section id="panel-revision" class="hidden space-y-4">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Revision Flashcards</h2>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Subject &amp; topic wise flashcards with quick notes/link—tap +1 Revision to track count.</p>
+                    </div>
+                    <span id="rev-total-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">0 Cards</span>
+                </div>
+
+                <form id="add-flashcard-form" class="space-y-2.5 pt-1">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input id="rev-subject-input" type="text" required placeholder="Subject (e.g., Polity, Maths, GS)"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <input id="rev-topic-input" type="text" required placeholder="Topic (e.g., Fundamental Rights)"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input id="rev-link-input" type="text" placeholder="Link (optional, e.g., https://...)"
+                            class="sm:col-span-2 w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button type="submit"
+                            class="w-full py-2 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                            + Add Card
+                        </button>
+                    </div>
+                    <textarea id="rev-note-input" rows="2" placeholder="Quick revision points / formula (optional)"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </form>
+
+                <div id="rev-subject-filters" class="flex items-center gap-1.5 flex-wrap pt-1"></div>
+            </div>
+
+            <div id="flashcards-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </section>
     </main>
 
     <!-- ==================== MODAL: ADD NEW CATEGORY ==================== -->
@@ -418,7 +461,7 @@
                 <button id="sync-modal-close" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xl font-bold leading-none px-1">&times;</button>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                Your checklist data is stored per Sync ID in this browser so previews load without external auth errors.
+                Your tasks, order, exam countdowns, and revision flashcards are saved per Sync ID in localStorage so previews open cleanly without auth errors.
             </p>
             <form id="sync-modal-form" class="space-y-3.5">
                 <input id="sync-id-input" type="text" required placeholder="e.g., ashu-study-2026"
@@ -495,6 +538,8 @@
             let tasksByDate = {};
             let dashboardByDate = {};
             let examCountdowns = [];
+            let flashcards = [];
+            let activeRevSubject = 'ALL';
             let activeCategorySelect = null;
             let previousCategoryValue = DEFAULT_CATEGORIES[0];
             let toastTimer = null;
@@ -514,8 +559,10 @@
 
             const tabDailyBtn = document.getElementById('tab-daily-btn');
             const tabTimerBtn = document.getElementById('tab-timer-btn');
+            const tabRevisionBtn = document.getElementById('tab-revision-btn');
             const panelDaily = document.getElementById('panel-daily');
             const panelTimer = document.getElementById('panel-timer');
+            const panelRevision = document.getElementById('panel-revision');
 
             const dailyQuoteText = document.getElementById('daily-quote-text');
             const dailyQuoteAuthor = document.getElementById('daily-quote-author');
@@ -574,6 +621,7 @@
                         tasksByDate,
                         dashboardByDate,
                         examCountdowns,
+                        flashcards,
                         theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
                     };
                     localStorage.setItem(getStorageKey(activeSyncId), JSON.stringify(payload));
@@ -588,6 +636,7 @@
                 tasksByDate = {};
                 dashboardByDate = {};
                 examCountdowns = [];
+                flashcards = [];
                 try {
                     const raw = localStorage.getItem(getStorageKey(activeSyncId));
                     if (!raw) return;
@@ -596,6 +645,7 @@
                     if (data.tasksByDate && typeof data.tasksByDate === 'object') tasksByDate = data.tasksByDate;
                     if (data.dashboardByDate && typeof data.dashboardByDate === 'object') dashboardByDate = data.dashboardByDate;
                     if (Array.isArray(data.examCountdowns)) examCountdowns = data.examCountdowns;
+                    if (Array.isArray(data.flashcards)) flashcards = data.flashcards;
                     if (data.theme === 'dark' || data.theme === 'light') applyTheme(data.theme);
                 } catch (e) {
                     console.error('Load error:', e);
@@ -638,10 +688,22 @@
                 const active = 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm';
                 panelDaily.classList.add('hidden');
                 panelTimer.classList.add('hidden');
+                panelRevision.classList.add('hidden');
                 tabDailyBtn.className = inactive;
                 tabTimerBtn.className = inactive;
-                if (tab === 'daily') { panelDaily.classList.remove('hidden'); tabDailyBtn.className = active; }
-                else { panelTimer.classList.remove('hidden'); tabTimerBtn.className = active; }
+                tabRevisionBtn.className = inactive;
+
+                if (tab === 'daily') {
+                    panelDaily.classList.remove('hidden');
+                    tabDailyBtn.className = active;
+                } else if (tab === 'timer') {
+                    panelTimer.classList.remove('hidden');
+                    tabTimerBtn.className = active;
+                } else {
+                    panelRevision.classList.remove('hidden');
+                    tabRevisionBtn.className = active;
+                    renderFlashcards();
+                }
             }
 
             function renderExamCountdowns() {
@@ -655,8 +717,8 @@
                     const target = new Date(y, m - 1, d);
                     target.setHours(0, 0, 0, 0);
                     const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
-                    let badgeText = diffDays > 0 ? `${diffDays} Day${diffDays === 1 ? '' : 's'} Left` : diffDays === 0 ? 'Today!' : 'Completed';
-                    let badgeClass = diffDays > 0 ? 'bg-gradient-to-r from-rose-500 to-orange-500 text-white' : diffDays === 0 ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
+                    const badgeText = diffDays > 0 ? `${diffDays} Day${diffDays === 1 ? '' : 's'} Left` : diffDays === 0 ? 'Today!' : 'Completed';
+                    const badgeClass = diffDays > 0 ? 'bg-gradient-to-r from-rose-500 to-orange-500 text-white' : diffDays === 0 ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
 
                     const card = document.createElement('div');
                     card.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-rose-50/50 dark:bg-rose-950/25 border border-rose-200/60 dark:border-rose-900/50';
@@ -908,10 +970,148 @@
                 editModal.classList.remove('hidden');
             }
 
+            // Revision Flashcards
+            const addFlashcardForm = document.getElementById('add-flashcard-form');
+            const revSubjectInput = document.getElementById('rev-subject-input');
+            const revTopicInput = document.getElementById('rev-topic-input');
+            const revLinkInput = document.getElementById('rev-link-input');
+            const revNoteInput = document.getElementById('rev-note-input');
+            const revSubjectFilters = document.getElementById('rev-subject-filters');
+            const revTotalCount = document.getElementById('rev-total-count');
+            const flashcardsList = document.getElementById('flashcards-list');
+
+            function normalizeUrl(raw) {
+                const trimmed = (raw || '').trim();
+                if (!trimmed) return '';
+                if (/^https?:\/\//i.test(trimmed)) return trimmed;
+                return 'https://' + trimmed;
+            }
+
+            function renderFlashcards() {
+                if (!flashcardsList || !revSubjectFilters || !revTotalCount) return;
+                const subjects = Array.from(new Set(flashcards.map((c) => c.subject.trim()).filter(Boolean)));
+                if (activeRevSubject !== 'ALL' && !subjects.includes(activeRevSubject)) activeRevSubject = 'ALL';
+                revTotalCount.textContent = `${flashcards.length} Card${flashcards.length === 1 ? '' : 's'}`;
+
+                revSubjectFilters.innerHTML = '';
+                const allBtn = document.createElement('button');
+                allBtn.type = 'button';
+                allBtn.textContent = `All (${flashcards.length})`;
+                allBtn.className = activeRevSubject === 'ALL'
+                    ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition'
+                    : 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+                allBtn.addEventListener('click', () => { activeRevSubject = 'ALL'; renderFlashcards(); });
+                revSubjectFilters.appendChild(allBtn);
+
+                subjects.forEach((subj) => {
+                    const count = flashcards.filter((c) => c.subject === subj).length;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = `${subj} (${count})`;
+                    btn.className = activeRevSubject === subj
+                        ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition'
+                        : 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+                    btn.addEventListener('click', () => { activeRevSubject = subj; renderFlashcards(); });
+                    revSubjectFilters.appendChild(btn);
+                });
+
+                const visible = activeRevSubject === 'ALL' ? flashcards : flashcards.filter((c) => c.subject === activeRevSubject);
+                flashcardsList.innerHTML = '';
+
+                if (visible.length === 0) {
+                    flashcardsList.innerHTML = `<div class="sm:col-span-2 bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-6 text-center"><p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No revision flashcards yet.</p><p class="text-xs text-slate-400 mt-1">Add Subject, Topic, and optional Link above to start revising.</p></div>`;
+                    return;
+                }
+
+                visible.forEach((card) => {
+                    const el = document.createElement('div');
+                    el.className = 'bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3';
+
+                    const top = document.createElement('div');
+                    top.className = 'space-y-1.5';
+                    top.innerHTML = `
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">${card.subject}</span>
+                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800">${card.revisionCount || 0}x Revised</span>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white break-words">${card.topic}</h3>
+                    `;
+                    if (card.note) {
+                        const note = document.createElement('p');
+                        note.className = 'text-xs text-slate-600 dark:text-slate-300 whitespace-pre-line break-words bg-slate-50 dark:bg-slate-800/60 rounded-xl p-2.5 border border-slate-200/60 dark:border-slate-700/60';
+                        note.textContent = card.note;
+                        top.appendChild(note);
+                    }
+
+                    const bottom = document.createElement('div');
+                    bottom.className = 'flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex-wrap';
+
+                    const leftBtns = document.createElement('div');
+                    leftBtns.className = 'flex items-center gap-1.5 flex-wrap';
+
+                    const revBtn = document.createElement('button');
+                    revBtn.type = 'button';
+                    revBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm';
+                    revBtn.textContent = '+1 Revision';
+                    revBtn.addEventListener('click', () => {
+                        flashcards = flashcards.map((c) => c.id === card.id ? { ...c, revisionCount: (c.revisionCount || 0) + 1, lastRevised: getLocalToday() } : c);
+                        renderFlashcards();
+                        saveAll();
+                        showToast(`Revised: ${card.topic}`);
+                    });
+                    leftBtns.appendChild(revBtn);
+
+                    if (card.link) {
+                        const linkEl = document.createElement('a');
+                        linkEl.href = card.link;
+                        linkEl.target = '_blank';
+                        linkEl.rel = 'noopener noreferrer';
+                        linkEl.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition';
+                        linkEl.textContent = 'Open Link ↗';
+                        leftBtns.appendChild(linkEl);
+                    }
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.title = 'Delete Flashcard';
+                    delBtn.className = 'p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition';
+                    delBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>`;
+                    delBtn.addEventListener('click', () => {
+                        flashcards = flashcards.filter((c) => c.id !== card.id);
+                        renderFlashcards();
+                        saveAll();
+                        showToast('Flashcard deleted.');
+                    });
+
+                    bottom.appendChild(leftBtns);
+                    bottom.appendChild(delBtn);
+                    el.appendChild(top);
+                    el.appendChild(bottom);
+                    flashcardsList.appendChild(el);
+                });
+            }
+
+            addFlashcardForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const subject = revSubjectInput.value.trim();
+                const topic = revTopicInput.value.trim();
+                const link = normalizeUrl(revLinkInput.value);
+                const note = revNoteInput.value.trim();
+                if (!subject || !topic) return;
+                flashcards.unshift({ id: 'fc-' + Date.now(), subject, topic, link, note, revisionCount: 0, lastRevised: null });
+                revTopicInput.value = '';
+                revLinkInput.value = '';
+                revNoteInput.value = '';
+                renderFlashcards();
+                saveAll();
+                showToast('Flashcard added!');
+            });
+
             // Event Listeners
             themeToggleBtn.addEventListener('click', () => { document.documentElement.classList.toggle('dark'); saveAll(); });
             tabDailyBtn.addEventListener('click', () => switchTab('daily'));
             tabTimerBtn.addEventListener('click', () => switchTab('timer'));
+            tabRevisionBtn.addEventListener('click', () => switchTab('revision'));
             nextQuoteBtn.addEventListener('click', () => renderDailyQuote(currentQuoteIndex + 1));
             prevDayBtn.addEventListener('click', () => { selectedDate = shiftDate(selectedDate, -1); renderTasks(); });
             nextDayBtn.addEventListener('click', () => { selectedDate = shiftDate(selectedDate, 1); renderTasks(); });
@@ -997,6 +1197,7 @@
                 loadAll();
                 refreshAllCategoryDropdowns(categories[0]);
                 renderTasks();
+                renderFlashcards();
                 showToast(`Switched to Sync ID: ${activeSyncId}`);
             });
 
@@ -1084,6 +1285,7 @@
             renderDailyQuote(getDailyQuoteIndex(getLocalToday()));
             refreshAllCategoryDropdowns(categories[0]);
             renderTasks();
+            renderFlashcards();
             updatePomoUI();
             updateSwUI();
             switchTab('daily');
