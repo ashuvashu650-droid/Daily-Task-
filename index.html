@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Study Checklist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+                }
+            }
+        };
+    </script>
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200">
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate leading-tight">Daily Study Checklist</h1>
+                    <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+                        <span id="header-progress-text" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">0 / 0 completed (0%)</span>
+                        <span id="cloud-status-badge" class="inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                            <span id="cloud-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="cloud-status-text">Connecting...</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <button id="theme-toggle-btn" type="button" title="Toggle Dark/Light Mode"
+                class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center transition shrink-0">
+                <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                </svg>
+                <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="max-w-3xl mx-auto px-4 py-4 space-y-4">
+        <!-- 2 TOP TABS: Today's Tasks, Timer -->
+        <nav class="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-200/70 dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+            <button id="tab-daily-btn" type="button"
+                class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                </svg>
+                <span class="truncate">Today's Tasks</span>
+            </button>
+            <button id="tab-timer-btn" type="button"
+                class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span class="truncate">Timer</span>
+            </button>
+        </nav>
+
+        <!-- ==================== TAB 1: TODAY'S TASKS ==================== -->
+        <section id="panel-daily" class="space-y-4">
+            <!-- Daily Motivational Quote Card (Hindi, Auto-updates daily) -->
+            <div class="relative overflow-hidden bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white rounded-2xl p-4 shadow-sm">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="space-y-1.5 min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/20 backdrop-blur-sm">
+                                ✨ आज का सुविचार
+                            </span>
+                        </div>
+                        <p id="daily-quote-text" class="text-sm sm:text-[15px] font-semibold leading-relaxed"></p>
+                        <p id="daily-quote-author" class="text-[11px] font-medium text-indigo-100"></p>
+                    </div>
+                    <button id="next-quote-btn" type="button" title="Next Quote"
+                        class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Date Navigation & Daily Progress -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                        <button id="prev-day-btn" type="button" title="Previous Day"
+                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+                        </button>
+                        <input id="date-picker" type="date"
+                            class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button id="next-day-btn" type="button" title="Next Day"
+                            class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                    <button id="today-btn" type="button"
+                        class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition">
+                        Today
+                    </button>
+                </div>
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-medium text-slate-500 dark:text-slate-400">Daily Progress</span>
+                        <span id="daily-progress-label" class="font-semibold text-slate-700 dark:text-slate-200">0 / 0 completed (0%)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="daily-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <!-- Dashboard Quick Stats: Aaj ka Target, Daily Study Hours, Pending Tasks -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <div class="p-2.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60">
+                        <label for="daily-target-input" class="block text-[10px] font-bold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">आज का टारगेट (Target)</label>
+                        <input id="daily-target-input" type="text" placeholder="e.g., 4 Chapters + 1 Mock"
+                            class="w-full mt-1 bg-transparent text-xs font-semibold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none">
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/60">
+                        <label for="daily-hours-input" class="block text-[10px] font-bold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">Daily Study Hours</label>
+                        <div class="flex items-center gap-1 mt-1">
+                            <input id="daily-hours-input" type="number" min="0" max="24" step="0.5" placeholder="0"
+                                class="w-16 bg-transparent text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none">
+                            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">hrs today</span>
+                        </div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-900/60 flex items-center justify-between">
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wide text-amber-600 dark:text-amber-400">Pending Tasks</p>
+                            <p id="dashboard-pending-count" class="text-sm font-bold text-slate-800 dark:text-slate-100 mt-0.5">0</p>
+                        </div>
+                        <span class="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </span>
+                    </div>
+                </div>
+                <!-- Multiple Exam Countdowns Widget -->
+                <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                        <div class="flex items-center gap-2 flex-1 min-w-0">
+                            <span class="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200/70 dark:border-rose-800 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            </span>
+                            <div class="flex-1 min-w-0 grid grid-cols-2 gap-1.5">
+                                <input id="exam-name-input" type="text" placeholder="Exam name (e.g., UPPSC RO/ARO)"
+                                    class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                <input id="exam-date-input" type="date"
+                                    class="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                            </div>
+                        </div>
+                        <button id="exam-add-btn" type="button"
+                            class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white text-xs font-bold shadow-sm shrink-0 transition">
+                            + Add Exam
+                        </button>
+                    </div>
+                    <div id="exam-countdown-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Quick Add Task Form -->
+            <form id="add-task-form" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm space-y-2.5">
+                <div class="flex items-center gap-2">
+                    <input id="task-title-input" type="text" required placeholder="What do you want to study today?"
+                        class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <select id="task-category-select"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                    <select id="task-priority-select"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="High">High Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="Low">Low Priority</option>
+                    </select>
+                    <button type="submit"
+                        class="w-full py-2 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center justify-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+                        Add Task
+                    </button>
+                </div>
+            </form>
+
+            <!-- Filter Pills & Copy Pending -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="inline-flex items-center gap-1 p-1 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl shadow-sm">
+                    <button type="button" data-filter="all" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-indigo-600 text-white">All</button>
+                    <button type="button" data-filter="pending" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Pending</button>
+                    <button type="button" data-filter="completed" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Completed</button>
+                </div>
+                <button id="copy-pending-btn" type="button"
+                    class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    Copy Pending to Today
+                </button>
+            </div>
+
+            <!-- Tasks List -->
+            <div id="tasks-list" class="space-y-2.5"></div>
+        </section>
+
+        <!-- ==================== TAB 2: STUDY TIMER & STOPWATCH ==================== -->
+        <section id="panel-timer" class="hidden space-y-4">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-500 to-orange-500 text-white flex items-center justify-center shadow-sm shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Study Timer &amp; Stopwatch</h2>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                                Completed Today: <span id="pomo-sessions-count" class="font-semibold text-rose-600 dark:text-rose-400">0</span> session(s)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pomo-body" class="space-y-3.5 pt-1">
+                    <!-- Main Tool Switcher: Pomodoro vs Stopwatch -->
+                    <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl">
+                        <button id="tool-tab-pomo" type="button"
+                            class="py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm">
+                            Pomodoro Timer
+                        </button>
+                        <button id="tool-tab-sw" type="button"
+                            class="py-1.5 px-2 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                            Stopwatch
+                        </button>
+                    </div>
+
+                    <!-- ===== POMODORO SECTION ===== -->
+                    <div id="pomo-section" class="space-y-3.5">
+                        <!-- Mode Switcher -->
+                        <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl">
+                            <button type="button" data-pomo-mode="focus"
+                                class="pomo-mode-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm">
+                                Focus (<span id="pomo-label-focus">25</span>m)
+                            </button>
+                            <button type="button" data-pomo-mode="short"
+                                class="pomo-mode-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                                Short (<span id="pomo-label-short">5</span>m)
+                            </button>
+                            <button type="button" data-pomo-mode="long"
+                                class="pomo-mode-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                                Long (<span id="pomo-label-long">15</span>m)
+                            </button>
+                        </div>
+
+                        <!-- Custom Duration Settings -->
+                        <div class="flex items-center justify-center gap-2 flex-wrap bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 rounded-xl p-2">
+                            <label class="flex items-center gap-1 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                                Focus
+                                <input id="pomo-input-focus" type="number" min="1" max="180" value="25"
+                                    class="w-12 px-1.5 py-1 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-semibold text-center text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                            </label>
+                            <label class="flex items-center gap-1 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                                Short
+                                <input id="pomo-input-short" type="number" min="1" max="60" value="5"
+                                    class="w-12 px-1.5 py-1 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-semibold text-center text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </label>
+                            <label class="flex items-center gap-1 text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                                Long
+                                <input id="pomo-input-long" type="number" min="1" max="120" value="15"
+                                    class="w-12 px-1.5 py-1 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-semibold text-center text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </label>
+                            <button id="pomo-apply-custom-btn" type="button"
+                                class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 hover:opacity-90 transition">
+                                Set
+                            </button>
+                        </div>
+
+                        <!-- Circular Timer Ring -->
+                        <div class="flex flex-col items-center justify-center py-2">
+                            <div class="relative w-44 h-44 flex items-center justify-center">
+                                <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="52" stroke-width="8" fill="none"
+                                        class="stroke-slate-200 dark:stroke-slate-800"></circle>
+                                    <circle id="pomo-ring-progress" cx="60" cy="60" r="52" stroke-width="8" fill="none"
+                                        stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0"
+                                        class="stroke-rose-500 transition-all duration-500"></circle>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                    <span id="pomo-time-display" class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">25:00</span>
+                                    <span id="pomo-mode-label" class="text-[11px] font-semibold text-rose-500 dark:text-rose-400 mt-0.5 uppercase tracking-wide">Focus Time</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="flex items-center justify-center gap-2.5">
+                            <button id="pomo-start-btn" type="button"
+                                class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white text-sm font-semibold shadow-sm transition flex items-center gap-1.5 min-w-[120px] justify-center">
+                                <svg id="pomo-play-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                                <svg id="pomo-pause-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                                <span id="pomo-start-text">Start</span>
+                            </button>
+                            <button id="pomo-reset-btn" type="button" title="Reset Timer"
+                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold transition flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ===== STOPWATCH SECTION ===== -->
+                    <div id="sw-section" class="hidden space-y-3.5">
+                        <div class="flex flex-col items-center justify-center py-5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 rounded-2xl">
+                            <span id="sw-time-display" class="text-4xl font-bold tracking-tight text-slate-900 dark:text-white tabular-nums">00:00:00</span>
+                            <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 mt-1 uppercase tracking-wide">Elapsed Study Time</span>
+                        </div>
+
+                        <div class="flex items-center justify-center gap-2">
+                            <button id="sw-start-btn" type="button"
+                                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-sm font-semibold shadow-sm transition flex items-center gap-1.5 min-w-[110px] justify-center">
+                                <svg id="sw-play-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                                <svg id="sw-pause-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                                <span id="sw-start-text">Start</span>
+                            </button>
+                            <button id="sw-lap-btn" type="button"
+                                class="px-4 py-2.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-sm font-semibold transition">
+                                Lap
+                            </button>
+                            <button id="sw-reset-btn" type="button" title="Reset Stopwatch"
+                                class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold transition">
+                                Reset
+                            </button>
+                        </div>
+
+                        <div id="sw-laps-container" class="hidden max-h-40 overflow-y-auto space-y-1.5 pt-1"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== MODAL: ADD NEW CATEGORY ==================== -->
+    <div id="category-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Add New Category</h3>
+                <button id="category-modal-close" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xl font-bold leading-none px-1">&times;</button>
+            </div>
+            <form id="category-modal-form" class="space-y-3.5">
+                <input id="new-category-input" type="text" required placeholder="e.g., Polity, Hindi, Maths"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <div class="flex justify-end gap-2">
+                    <button id="category-modal-cancel" type="button"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancel</button>
+                    <button type="submit"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm">Save Category</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: EDIT TASK ==================== -->
+    <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Edit Task</h3>
+                <button id="edit-modal-close" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xl font-bold leading-none px-1">&times;</button>
+            </div>
+            <form id="edit-task-form" class="space-y-3">
+                <input id="edit-task-id" type="hidden">
+                <input id="edit-task-title" type="text" required placeholder="Task title"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <select id="edit-task-category"
+                        class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                    <select id="edit-task-priority"
+                        class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="High">High Priority</option>
+                        <option value="Medium">Medium Priority</option>
+                        <option value="Low">Low Priority</option>
+                    </select>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button id="edit-modal-cancel" type="button"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancel</button>
+                    <button type="submit"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-[90vw]"></div>
+
+    <!-- ==================== FIREBASE COMPAT SDKs ==================== -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <!-- ==================== APP SCRIPT ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            const ADD_NEW_VALUE = '__ADD_NEW__';
+            const DEFAULT_CATEGORIES = ['UPPSC RO/ARO', 'RRB Station Master'];
+
+            const HINDI_QUOTES = [
+                { text: "मेहनत इतनी खामोशी से करो कि कामयाबी शोर मचा दे।", author: "— अज्ञात" },
+                { text: "सफलता का कोई शॉर्टकट नहीं होता, इसके लिए हर रोज़ थोड़ा-थोड़ा प्रयास करना पड़ता है।", author: "— अज्ञात" },
+                { text: "उठो, जागो और तब तक मत रुको जब तक लक्ष्य की प्राप्ति न हो जाए।", author: "— स्वामी विवेकानंद" },
+                { text: "जो अपने कदमों की काबिलियत पर विश्वास रखते हैं, वही अक्सर मंजिल पर पहुँचते हैं।", author: "— अज्ञात" },
+                { text: "सपने वो नहीं जो आप नींद में देखें, सपने वो हैं जो आपको नींद ही न आने दें।", author: "— डॉ. ए. पी. जे. अब्दुल कलाम" },
+                { text: "कल के लिए सबसे अच्छी तैयारी यही है कि आज अच्छा करो।", author: "— एच. जैक्सन ब्राउन" },
+                { text: "मंज़िल उन्हीं को मिलती है जिनके सपनों में जान होती है, पंख से कुछ नहीं होता हौसलों से उड़ान होती है।", author: "— अज्ञात" },
+                { text: "अगर तुम सूरज की तरह चमकना चाहते हो, तो पहले सूरज की तरह जलना सीखो।", author: "— डॉ. ए. पी. जे. अब्दुल कलाम" },
+                { text: "कोशिश करने वालों की कभी हार नहीं होती।", author: "— हरिवंश राय बच्चन" },
+                { text: "समय और शिक्षा का सही उपयोग ही व्यक्ति को सफल बनाता है।", author: "— अज्ञात" },
+                { text: "जिंदगी में रिस्क लेने से कभी डरो मत, या तो जीत मिलेगी या सीख।", author: "— अज्ञात" },
+                { text: "आज की मेहनत ही कल की सफलता की नींव है।", author: "— अज्ञात" },
+                { text: "जीत निश्चित हो तो कायर भी लड़ सकते हैं, बहादुर वो हैं जो हार निश्चित होने पर भी मैदान नहीं छोड़ते।", author: "— अज्ञात" },
+                { text: "पढ़ाई कभी बेकार नहीं जाती, वह एक दिन जरूर आपका भविष्य संवारती है।", author: "— अज्ञात" },
+                { text: "खुद को इतना कमजोर मत होने दो कि तुम्हें किसी के एहसान की जरूरत हो।", author: "— अज्ञात" },
+                { text: "रास्ते कभी खत्म नहीं होते, बस लोग हिम्मत हार जाते हैं।", author: "— अज्ञात" },
+                { text: "हर सुबह एक नया अवसर है, कल जो हुआ उसे भूलकर आज बेहतर करने की कोशिश करो।", author: "— अज्ञात" },
+                { text: "अनुशासन वह पुल है जो लक्ष्यों और उपलब्धियों को जोड़ता है।", author: "— जिम रॉन" },
+                { text: "किताबें सबसे अच्छी दोस्त होती हैं, वे कभी धोखा नहीं देतीं।", author: "— अज्ञात" },
+                { text: "जब तक आप खुद पर विश्वास नहीं करते, तब तक आप भगवान पर विश्वास नहीं कर सकते।", author: "— स्वामी विवेकानंद" },
+                { text: "लक्ष्य को पाने के लिए यदि तन, मन और धन लगा दिया जाए, तो सच कहता हूँ दोस्तों, कुंडली के सितारे भी अपनी जगह बदल देते हैं।", author: "— अज्ञात" },
+                { text: "छोटे-छोटे कदम ही आपको बड़ी मंजिल तक ले जाते हैं।", author: "— अज्ञात" },
+                { text: "आलस्य मनुष्य का सबसे बड़ा शत्रु है, और परिश्रम सबसे बड़ा मित्र।", author: "— चाणक्य" },
+                { text: "कठिन समय हमेशा आपको और मजबूत बनाने के लिए आता है।", author: "— अज्ञात" },
+                { text: "जो लोग अपनी सोच नहीं बदल सकते, वे कुछ नहीं बदल सकते।", author: "— जॉर्ज बर्नार्ड शॉ" },
+                { text: "शिक्षा सबसे शक्तिशाली हथियार है जिससे आप दुनिया को बदल सकते हैं।", author: "— नेल्सन मंडेला" },
+                { text: "हार मान लेना सबसे बड़ी असफलता है, कोशिश करते रहना ही असली जीत है।", author: "— अज्ञात" },
+                { text: "अपने लक्ष्य के प्रति ईमानदार रहो, सफलता खुद चलकर आएगी।", author: "— अज्ञात" },
+                { text: "धैर्य, परिश्रम और लगन — ये तीन चाबियाँ सफलता का हर ताला खोल देती हैं।", author: "— अज्ञात" },
+                { text: "मुश्किलें केवल बेहतरीन लोगों के हिस्से में आती हैं, क्योंकि वही उन्हें बेहतरीन तरीके से अंजाम देने की ताकत रखते हैं।", author: "— अज्ञात" },
+                { text: "आज जो दर्द तुम मेहनत में सह रहे हो, कल वही तुम्हारी ताकत बनेगा।", author: "— अज्ञात" }
+            ];
+
+            const CUSTOM_FIREBASE_CONFIG = {
+                apiKey: "AIzaSyBhPu37argcR7n40KF1k0_OozyXd16IhN8",
+                authDomain: "daily-task-d13b6.firebaseapp.com",
+                projectId: "daily-task-d13b6",
+                storageBucket: "daily-task-d13b6.firebasestorage.app",
+                messagingSenderId: "267829097862",
+                appId: "1:267829097862:web:1826cd2f62f698ebe1e807",
+                measurementId: "G-FQR8XQM53M"
+            };
+
+            const isCustomConfigReady = CUSTOM_FIREBASE_CONFIG.apiKey &&
+                !CUSTOM_FIREBASE_CONFIG.apiKey.startsWith("YAHAN_");
+
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'daily-study-checklist-default';
+            const firebaseConfig = typeof __firebase_config !== 'undefined'
+                ? JSON.parse(__firebase_config)
+                : (isCustomConfigReady ? CUSTOM_FIREBASE_CONFIG : null);
+            let app = null;
+            let db = null;
+            let auth = null;
+            let currentUser = null;
+
+            function getLocalToday() {
+                const now = new Date();
+                return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            }
+
+            function shiftDate(dateStr, deltaDays) {
+                const [y, m, d] = dateStr.split('-').map(Number);
+                const dt = new Date(y, m - 1, d);
+                dt.setDate(dt.getDate() + deltaDays);
+                return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+            }
+
+            function formatReadableDate(dateStr) {
+                const [y, m, d] = dateStr.split('-').map(Number);
+                return new Date(y, m - 1, d).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+            }
+
+            // State
+            let selectedDate = getLocalToday();
+            let activeFilter = 'all';
+            let categories = [...DEFAULT_CATEGORIES];
+            let tasksByDate = {};
+            let dashboardByDate = {};
+            let examCountdowns = [];
+            let activeCategorySelect = null;
+            let previousCategoryValue = DEFAULT_CATEGORIES[0];
+            let toastTimer = null;
+            let currentQuoteIndex = 0;
+
+            // DOM Refs
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const headerProgressText = document.getElementById('header-progress-text');
+            const cloudStatusDot = document.getElementById('cloud-status-dot');
+            const cloudStatusText = document.getElementById('cloud-status-text');
+
+            const tabDailyBtn = document.getElementById('tab-daily-btn');
+            const tabTimerBtn = document.getElementById('tab-timer-btn');
+            const panelDaily = document.getElementById('panel-daily');
+            const panelTimer = document.getElementById('panel-timer');
+            const dailyQuoteText = document.getElementById('daily-quote-text');
+            const dailyQuoteAuthor = document.getElementById('daily-quote-author');
+            const nextQuoteBtn = document.getElementById('next-quote-btn');
+            const prevDayBtn = document.getElementById('prev-day-btn');
+            const nextDayBtn = document.getElementById('next-day-btn');
+            const datePicker = document.getElementById('date-picker');
+            const todayBtn = document.getElementById('today-btn');
+
+            const dailyProgressLabel = document.getElementById('daily-progress-label');
+            const dailyProgressBar = document.getElementById('daily-progress-bar');
+            const dailyTargetInput = document.getElementById('daily-target-input');
+            const dailyHoursInput = document.getElementById('daily-hours-input');
+            const dashboardPendingCount = document.getElementById('dashboard-pending-count');
+            const examNameInput = document.getElementById('exam-name-input');
+            const examDateInput = document.getElementById('exam-date-input');
+            const examAddBtn = document.getElementById('exam-add-btn');
+            const examCountdownList = document.getElementById('exam-countdown-list');
+
+            const addTaskForm = document.getElementById('add-task-form');
+            const taskTitleInput = document.getElementById('task-title-input');
+            const taskCategorySelect = document.getElementById('task-category-select');
+            const taskPrioritySelect = document.getElementById('task-priority-select');
+
+            const filterPills = document.querySelectorAll('.filter-pill');
+            const copyPendingBtn = document.getElementById('copy-pending-btn');
+            const tasksList = document.getElementById('tasks-list');
+
+            // Modals Refs
+            const categoryModal = document.getElementById('category-modal');
+            const categoryModalForm = document.getElementById('category-modal-form');
+            const newCategoryInput = document.getElementById('new-category-input');
+            const categoryModalClose = document.getElementById('category-modal-close');
+            const categoryModalCancel = document.getElementById('category-modal-cancel');
+
+            const editModal = document.getElementById('edit-modal');
+            const editTaskForm = document.getElementById('edit-task-form');
+            const editTaskId = document.getElementById('edit-task-id');
+            const editTaskTitle = document.getElementById('edit-task-title');
+            const editTaskCategory = document.getElementById('edit-task-category');
+            const editTaskPriority = document.getElementById('edit-task-priority');
+            const editModalClose = document.getElementById('edit-modal-close');
+            const editModalCancel = document.getElementById('edit-modal-cancel');
+            const toastEl = document.getElementById('toast');
+
+            function getDailyQuoteIndex(dateStr) {
+                const [y, m, d] = dateStr.split('-').map(Number);
+                const start = new Date(y, 0, 0);
+                const current = new Date(y, m - 1, d);
+                const diff = current - start;
+                const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
+                return Math.abs(dayOfYear) % HINDI_QUOTES.length;
+            }
+
+            function renderDailyQuote(index) {
+                if (!dailyQuoteText || !dailyQuoteAuthor) return;
+                const safeIndex = ((index % HINDI_QUOTES.length) + HINDI_QUOTES.length) % HINDI_QUOTES.length;
+                currentQuoteIndex = safeIndex;
+                dailyQuoteText.textContent = `"${HINDI_QUOTES[safeIndex].text}"`;
+                dailyQuoteAuthor.textContent = HINDI_QUOTES[safeIndex].author;
+            }
+
+            if (nextQuoteBtn) {
+                nextQuoteBtn.addEventListener('click', () => {
+                    renderDailyQuote(currentQuoteIndex + 1);
+                });
+            }
+
+            renderDailyQuote(getDailyQuoteIndex(getLocalToday()));
+
+            function setCloudStatus(state, text) {
+                if (!cloudStatusText || !cloudStatusDot) return;
+                cloudStatusText.textContent = text;
+                cloudStatusDot.classList.remove('bg-amber-400', 'bg-emerald-500', 'bg-rose-500', 'animate-pulse');
+                if (state === 'saved') {
+                    cloudStatusDot.classList.add('bg-emerald-500');
+                } else if (state === 'error') {
+                    cloudStatusDot.classList.add('bg-rose-500');
+                } else {
+                    cloudStatusDot.classList.add('bg-amber-400', 'animate-pulse');
+                }
+            }
+
+            function switchTab(tab) {
+                const inactive = 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+                const active = 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm';
+
+                panelDaily.classList.add('hidden');
+                panelTimer.classList.add('hidden');
+                tabDailyBtn.className = inactive;
+                tabTimerBtn.className = inactive;
+
+                if (tab === 'daily') {
+                    panelDaily.classList.remove('hidden');
+                    tabDailyBtn.className = active;
+                } else {
+                    panelTimer.classList.remove('hidden');
+                    tabTimerBtn.className = active;
+                }
+            }
+
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.classList.remove('opacity-0');
+                toastEl.classList.add('opacity-100');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.remove('opacity-100');
+                    toastEl.classList.add('opacity-0');
+                }, 2600);
+            }
+
+            function getUserDocRef(docName) {
+                if (!db || !currentUser) return null;
+                return db.collection('artifacts').doc(appId).collection('users').doc(currentUser.uid).collection('studyData').doc(docName);
+            }
+
+            async function saveStateToCloud(docName, payload) {
+                if (!db || !currentUser) return false;
+                setCloudStatus('saving', 'Saving...');
+                try {
+                    await getUserDocRef(docName).set(payload, { merge: true });
+                    setCloudStatus('saved', 'Saved to Cloud');
+                    return true;
+                } catch (e) {
+                    console.error('Cloud save error:', e);
+                    setCloudStatus('error', 'Sync error');
+                    showToast('Could not save to cloud. Check connection.');
+                    return false;
+                }
+            }
+
+            function saveTasks() {
+                return saveStateToCloud('tasks', { byDate: tasksByDate, updatedAt: Date.now() });
+            }
+
+            function saveCategories() {
+                return saveStateToCloud('meta', { categories, updatedAt: Date.now() });
+            }
+
+            function saveTheme(theme) {
+                return saveStateToCloud('meta', { theme, updatedAt: Date.now() });
+            }
+
+            function applyTheme(theme) {
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            }
+
+            function saveDashboard() {
+                return saveStateToCloud('dashboard', { byDate: dashboardByDate, examCountdowns, updatedAt: Date.now() });
+            }
+
+            function renderExamCountdowns() {
+                if (!examCountdownList) return;
+                examCountdownList.innerHTML = '';
+
+                if (!Array.isArray(examCountdowns) || examCountdowns.length === 0) {
+                    return;
+                }
+
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                const sorted = [...examCountdowns].sort((a, b) => a.date.localeCompare(b.date));
+
+                sorted.forEach((exam) => {
+                    const [y, m, d] = exam.date.split('-').map(Number);
+                    const target = new Date(y, m - 1, d);
+                    target.setHours(0, 0, 0, 0);
+                    const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+
+                    let badgeText = '';
+                    let badgeClass = 'bg-gradient-to-r from-rose-500 to-orange-500 text-white';
+                    if (diffDays > 0) {
+                        badgeText = `${diffDays} Day${diffDays === 1 ? '' : 's'} Left`;
+                    } else if (diffDays === 0) {
+                        badgeText = 'Today!';
+                        badgeClass = 'bg-emerald-600 text-white';
+                    } else {
+                        badgeText = 'Completed';
+                        badgeClass = 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
+                    }
+
+                    const card = document.createElement('div');
+                    card.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-rose-50/50 dark:bg-rose-950/25 border border-rose-200/60 dark:border-rose-900/50';
+
+                    const info = document.createElement('div');
+                    info.className = 'min-w-0 flex-1';
+                    const nameEl = document.createElement('p');
+                    nameEl.className = 'text-xs font-bold text-slate-800 dark:text-slate-100 truncate';
+                    nameEl.textContent = exam.name;
+                    const dateEl = document.createElement('p');
+                    dateEl.className = 'text-[10px] font-medium text-slate-500 dark:text-slate-400';
+                    dateEl.textContent = formatReadableDate(exam.date);
+                    info.appendChild(nameEl);
+                    info.appendChild(dateEl);
+
+                    const right = document.createElement('div');
+                    right.className = 'flex items-center gap-1.5 shrink-0';
+                    const badge = document.createElement('span');
+                    badge.className = `px-2.5 py-1 rounded-lg text-[10px] font-bold shadow-sm ${badgeClass}`;
+                    badge.textContent = badgeText;
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.title = 'Remove Exam';
+                    delBtn.className = 'w-6 h-6 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 flex items-center justify-center text-sm font-bold leading-none transition';
+                    delBtn.innerHTML = '&times;';
+                    delBtn.addEventListener('click', () => {
+                        examCountdowns = examCountdowns.filter((e) => e.id !== exam.id);
+                        renderExamCountdowns();
+                        saveDashboard();
+                        showToast('Exam removed.');
+                    });
+
+                    right.appendChild(badge);
+                    right.appendChild(delBtn);
+                    card.appendChild(info);
+                    card.appendChild(right);
+                    examCountdownList.appendChild(card);
+                });
+            }
+
+            function addExamCountdown() {
+                const name = examNameInput.value.trim();
+                const date = examDateInput.value;
+                if (!name || !date) {
+                    showToast('Please enter both Exam name and date.');
+                    return;
+                }
+                examCountdowns.push({
+                    id: 'ex-' + Date.now(),
+                    name,
+                    date
+                });
+                examNameInput.value = '';
+                examDateInput.value = '';
+                renderExamCountdowns();
+                saveDashboard();
+                showToast(`Added countdown for ${name}!`);
+            }
+
+            function toggleTheme() {
+                const isDark = document.documentElement.classList.toggle('dark');
+                saveTheme(isDark ? 'dark' : 'light');
+            }
+
+            function populateCategoryDropdown(selectEl, selectedVal) {
+                selectEl.innerHTML = '';
+                categories.forEach((cat) => {
+                    const opt = document.createElement('option');
+                    opt.value = cat;
+                    opt.textContent = cat;
+                    selectEl.appendChild(opt);
+                });
+                const addOpt = document.createElement('option');
+                addOpt.value = ADD_NEW_VALUE;
+                addOpt.textContent = '+ Add New Category...';
+                selectEl.appendChild(addOpt);
+
+                selectEl.value = (selectedVal && categories.includes(selectedVal)) ? selectedVal : categories[0];
+            }
+
+            function refreshAllCategoryDropdowns(selectNewVal) {
+                populateCategoryDropdown(taskCategorySelect, selectNewVal || taskCategorySelect.value);
+                populateCategoryDropdown(editTaskCategory, selectNewVal || editTaskCategory.value);
+            }
+
+            function getTasksForDate(dateStr) {
+                return Array.isArray(tasksByDate[dateStr]) ? tasksByDate[dateStr] : [];
+            }
+
+            function renderProgress() {
+                const list = getTasksForDate(selectedDate);
+                const total = list.length;
+                const done = list.filter((t) => t.completed).length;
+                const pending = total - done;
+                const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+                const summary = `${done} / ${total} completed (${pct}%)`;
+                headerProgressText.textContent = summary;
+                dailyProgressLabel.textContent = summary;
+                dailyProgressBar.style.width = `${pct}%`;
+                if (dashboardPendingCount) dashboardPendingCount.textContent = pending;
+
+                const dData = dashboardByDate[selectedDate] || {};
+                if (dailyTargetInput) dailyTargetInput.value = dData.target || '';
+                if (dailyHoursInput) dailyHoursInput.value = dData.hours !== undefined ? dData.hours : '';
+                renderExamCountdowns();
+            }
+
+            function getPriorityBadgeClasses(priority) {
+                if (priority === 'High') return 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800';
+                if (priority === 'Low') return 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
+                return 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800';
+            }
+
+            function copyPendingFromDate(sourceDate) {
+                const today = getLocalToday();
+                const pastPending = getTasksForDate(sourceDate).filter((t) => !t.completed);
+                if (pastPending.length === 0) {
+                    showToast('No pending tasks to copy.');
+                    return;
+                }
+                if (!tasksByDate[today]) tasksByDate[today] = [];
+                const existing = new Set(tasksByDate[today].map((t) => t.title.trim().toLowerCase()));
+                let copied = 0;
+                pastPending.forEach((t) => {
+                    if (!existing.has(t.title.trim().toLowerCase())) {
+                        tasksByDate[today].unshift({ ...t, id: 't-' + Date.now() + '-' + copied, completed: false });
+                        existing.add(t.title.trim().toLowerCase());
+                        copied++;
+                    }
+                });
+                if (copied > 0) {
+                    saveTasks();
+                    selectedDate = today;
+                    switchTab('daily');
+                    renderTasks();
+                    showToast(`Copied ${copied} pending task${copied === 1 ? '' : 's'} to Today!`);
+                } else {
+                    showToast('All pending tasks already exist in Today.');
+                }
+            }
+
+            function renderTasks() {
+                datePicker.value = selectedDate;
+                renderProgress();
+
+                const today = getLocalToday();
+                const allTasks = getTasksForDate(selectedDate);
+                const pendingCount = allTasks.filter((t) => !t.completed).length;
+
+                if (selectedDate < today && pendingCount > 0) {
+                    copyPendingBtn.classList.remove('hidden');
+                    copyPendingBtn.classList.add('inline-flex');
+                } else {
+                    copyPendingBtn.classList.add('hidden');
+                    copyPendingBtn.classList.remove('inline-flex');
+                }
+
+                const filtered = allTasks.filter((t) => {
+                    if (activeFilter === 'pending') return !t.completed;
+                    if (activeFilter === 'completed') return t.completed;
+                    return true;
+                });
+
+                tasksList.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    tasksList.innerHTML = `
+                        <div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-6 text-center">
+                            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No tasks found for this filter.</p>
+                            <p class="text-xs text-slate-400 mt-1">Use the form above to add a study task.</p>
+                        </div>`;
+                    return;
+                }
+
+                filtered.forEach((task) => {
+                    const card = document.createElement('div');
+                    card.className = `bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm flex items-start justify-between gap-3 transition ${task.completed ? 'opacity-70' : ''}`;
+
+                    const left = document.createElement('div');
+                    left.className = 'flex items-start gap-3 min-w-0 flex-1';
+
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.checked = task.completed;
+                    checkbox.className = 'mt-0.5 w-5 h-5 rounded-md accent-emerald-600 cursor-pointer shrink-0';
+                    checkbox.addEventListener('change', () => {
+                        tasksByDate[selectedDate] = getTasksForDate(selectedDate).map((t) =>
+                            t.id === task.id ? { ...t, completed: !t.completed } : t
+                        );
+                        renderTasks();
+                        saveTasks();
+                    });
+
+                    const body = document.createElement('div');
+                    body.className = 'min-w-0 flex-1';
+
+                    const title = document.createElement('p');
+                    title.textContent = task.title;
+                    title.className = `text-sm font-medium break-words ${task.completed ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}`;
+
+                    const badges = document.createElement('div');
+                    badges.className = 'flex flex-wrap items-center gap-1.5 mt-1.5';
+                    badges.innerHTML = `
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">${task.category}</span>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-semibold border ${getPriorityBadgeClasses(task.priority)}">${task.priority}</span>
+                    `;
+
+                    body.appendChild(title);
+                    body.appendChild(badges);
+                    left.appendChild(checkbox);
+                    left.appendChild(body);
+
+                    const actions = document.createElement('div');
+                    actions.className = 'flex items-center gap-1 shrink-0';
+
+                    const editBtn = document.createElement('button');
+                    editBtn.type = 'button';
+                    editBtn.title = 'Edit Task';
+                    editBtn.className = 'p-2 rounded-xl text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition';
+                    editBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>`;
+                    editBtn.addEventListener('click', () => openEditModal(task.id));
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.title = 'Delete Task';
+                    delBtn.className = 'p-2 rounded-xl text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition';
+                    delBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>`;
+                    delBtn.addEventListener('click', () => {
+                        tasksByDate[selectedDate] = getTasksForDate(selectedDate).filter((t) => t.id !== task.id);
+                        renderTasks();
+                        saveTasks();
+                        showToast('Task deleted.');
+                    });
+
+                    actions.appendChild(editBtn);
+                    actions.appendChild(delBtn);
+
+                    card.appendChild(left);
+                    card.appendChild(actions);
+                    tasksList.appendChild(card);
+                });
+            }
+
+            function openCategoryModal() {
+                newCategoryInput.value = '';
+                categoryModal.classList.remove('hidden');
+                setTimeout(() => newCategoryInput.focus(), 50);
+            }
+
+            function closeCategoryModal(cancelled = true) {
+                categoryModal.classList.add('hidden');
+                if (cancelled && activeCategorySelect) {
+                    activeCategorySelect.value = categories.includes(previousCategoryValue) ? previousCategoryValue : categories[0];
+                }
+                activeCategorySelect = null;
+            }
+
+            function openEditModal(id) {
+                const task = getTasksForDate(selectedDate).find((t) => t.id === id);
+                if (!task) return;
+                editTaskId.value = task.id;
+                editTaskTitle.value = task.title;
+                if (!categories.includes(task.category)) {
+                    categories.push(task.category);
+                    saveCategories();
+                    refreshAllCategoryDropdowns();
+                }
+                populateCategoryDropdown(editTaskCategory, task.category);
+                editTaskPriority.value = task.priority;
+                previousCategoryValue = task.category;
+                editModal.classList.remove('hidden');
+            }
+
+            // Event Listeners
+            themeToggleBtn.addEventListener('click', toggleTheme);
+            tabDailyBtn.addEventListener('click', () => switchTab('daily'));
+            tabTimerBtn.addEventListener('click', () => switchTab('timer'));
+            prevDayBtn.addEventListener('click', () => { selectedDate = shiftDate(selectedDate, -1); renderTasks(); });
+            nextDayBtn.addEventListener('click', () => { selectedDate = shiftDate(selectedDate, 1); renderTasks(); });
+            datePicker.addEventListener('change', (e) => { if (e.target.value) { selectedDate = e.target.value; renderTasks(); } });
+            todayBtn.addEventListener('click', () => { selectedDate = getLocalToday(); renderTasks(); });
+
+            dailyTargetInput.addEventListener('change', () => {
+                if (!dashboardByDate[selectedDate]) dashboardByDate[selectedDate] = {};
+                dashboardByDate[selectedDate].target = dailyTargetInput.value.trim();
+                saveDashboard();
+            });
+            dailyHoursInput.addEventListener('change', () => {
+                if (!dashboardByDate[selectedDate]) dashboardByDate[selectedDate] = {};
+                dashboardByDate[selectedDate].hours = parseFloat(dailyHoursInput.value) || 0;
+                saveDashboard();
+            });
+            examAddBtn.addEventListener('click', addExamCountdown);
+            examNameInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addExamCountdown();
+                }
+            });
+
+            taskCategorySelect.addEventListener('focus', () => { if (taskCategorySelect.value !== ADD_NEW_VALUE) previousCategoryValue = taskCategorySelect.value; });
+            taskCategorySelect.addEventListener('change', () => {
+                if (taskCategorySelect.value === ADD_NEW_VALUE) { activeCategorySelect = taskCategorySelect; openCategoryModal(); }
+                else previousCategoryValue = taskCategorySelect.value;
+            });
+
+            editTaskCategory.addEventListener('focus', () => { if (editTaskCategory.value !== ADD_NEW_VALUE) previousCategoryValue = editTaskCategory.value; });
+            editTaskCategory.addEventListener('change', () => {
+                if (editTaskCategory.value === ADD_NEW_VALUE) { activeCategorySelect = editTaskCategory; openCategoryModal(); }
+                else previousCategoryValue = editTaskCategory.value;
+            });
+
+            categoryModalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = newCategoryInput.value.trim();
+                if (!name) return;
+                if (!categories.some((c) => c.toLowerCase() === name.toLowerCase())) {
+                    categories.push(name);
+                    saveCategories();
+                }
+                const target = activeCategorySelect;
+                refreshAllCategoryDropdowns(name);
+                if (target) target.value = name;
+                previousCategoryValue = name;
+                closeCategoryModal(false);
+                showToast(`Category "${name}" added!`);
+            });
+            categoryModalClose.addEventListener('click', () => closeCategoryModal(true));
+            categoryModalCancel.addEventListener('click', () => closeCategoryModal(true));
+
+            addTaskForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const title = taskTitleInput.value.trim();
+                if (!title) return;
+                const cat = taskCategorySelect.value === ADD_NEW_VALUE ? categories[0] : taskCategorySelect.value;
+                if (!tasksByDate[selectedDate]) tasksByDate[selectedDate] = [];
+                tasksByDate[selectedDate].unshift({
+                    id: 't-' + Date.now(),
+                    title,
+                    category: cat,
+                    priority: taskPrioritySelect.value,
+                    completed: false
+                });
+                taskTitleInput.value = '';
+                renderTasks();
+                saveTasks();
+                showToast('Task added!');
+            });
+
+            filterPills.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    activeFilter = btn.dataset.filter;
+                    filterPills.forEach((b) => {
+                        b.className = b.dataset.filter === activeFilter
+                            ? 'filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-indigo-600 text-white'
+                            : 'filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+                    });
+                    renderTasks();
+                });
+            });
+
+            copyPendingBtn.addEventListener('click', () => copyPendingFromDate(selectedDate));
+
+            editTaskForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = editTaskId.value;
+                const title = editTaskTitle.value.trim();
+                if (!title) return;
+                const cat = editTaskCategory.value === ADD_NEW_VALUE ? categories[0] : editTaskCategory.value;
+                tasksByDate[selectedDate] = getTasksForDate(selectedDate).map((t) =>
+                    t.id === id ? { ...t, title, category: cat, priority: editTaskPriority.value } : t
+                );
+                editModal.classList.add('hidden');
+                renderTasks();
+                saveTasks();
+                showToast('Task updated!');
+            });
+            editModalClose.addEventListener('click', () => editModal.classList.add('hidden'));
+            editModalCancel.addEventListener('click', () => editModal.classList.add('hidden'));
+
+            // ==================== POMODORO TIMER ====================
+            const POMO_DURATIONS = { focus: 25 * 60, short: 5 * 60, long: 15 * 60 };
+            const POMO_LABELS = { focus: 'Focus Time', short: 'Short Break', long: 'Long Break' };
+            const POMO_RING_COLORS = {
+                focus: 'stroke-rose-500',
+                short: 'stroke-emerald-500',
+                long: 'stroke-indigo-500'
+            };
+            const POMO_CIRCUMFERENCE = 2 * Math.PI * 52;
+
+            const pomoModeBtns = document.querySelectorAll('.pomo-mode-btn');
+            const pomoRingProgress = document.getElementById('pomo-ring-progress');
+            const pomoTimeDisplay = document.getElementById('pomo-time-display');
+            const pomoModeLabel = document.getElementById('pomo-mode-label');
+            const pomoStartBtn = document.getElementById('pomo-start-btn');
+            const pomoStartText = document.getElementById('pomo-start-text');
+            const pomoPlayIcon = document.getElementById('pomo-play-icon');
+            const pomoPauseIcon = document.getElementById('pomo-pause-icon');
+            const pomoResetBtn = document.getElementById('pomo-reset-btn');
+            const pomoSessionsCount = document.getElementById('pomo-sessions-count');
+            const pomoInputFocus = document.getElementById('pomo-input-focus');
+            const pomoInputShort = document.getElementById('pomo-input-short');
+            const pomoInputLong = document.getElementById('pomo-input-long');
+            const pomoLabelFocus = document.getElementById('pomo-label-focus');
+            const pomoLabelShort = document.getElementById('pomo-label-short');
+            const pomoLabelLong = document.getElementById('pomo-label-long');
+            const pomoApplyCustomBtn = document.getElementById('pomo-apply-custom-btn');
+
+            let pomoMode = 'focus';
+            let pomoTotalSeconds = POMO_DURATIONS.focus;
+            let pomoRemainingSeconds = POMO_DURATIONS.focus;
+            let pomoInterval = null;
+            let pomoRunning = false;
+            let pomoCompletedToday = 0;
+
+            function playTimerChime() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    const ctx = new AudioCtx();
+                    [523.25, 659.25, 783.99].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.value = freq;
+                        gain.gain.setValueAtTime(0.12, ctx.currentTime + idx * 0.18);
+                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.18 + 0.45);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(ctx.currentTime + idx * 0.18);
+                        osc.stop(ctx.currentTime + idx * 0.18 + 0.45);
+                    });
+                } catch (e) {}
+            }
+
+            function updatePomoUI() {
+                const mins = String(Math.floor(pomoRemainingSeconds / 60)).padStart(2, '0');
+                const secs = String(pomoRemainingSeconds % 60).padStart(2, '0');
+                pomoTimeDisplay.textContent = `${mins}:${secs}`;
+                pomoModeLabel.textContent = POMO_LABELS[pomoMode];
+
+                const progress = pomoTotalSeconds > 0 ? pomoRemainingSeconds / pomoTotalSeconds : 0;
+                const offset = POMO_CIRCUMFERENCE * (1 - progress);
+                pomoRingProgress.style.strokeDashoffset = offset.toFixed(2);
+
+                pomoRingProgress.classList.remove('stroke-rose-500', 'stroke-emerald-500', 'stroke-indigo-500');
+                pomoRingProgress.classList.add(POMO_RING_COLORS[pomoMode]);
+
+                if (pomoRunning) {
+                    pomoStartText.textContent = 'Pause';
+                    pomoPlayIcon.classList.add('hidden');
+                    pomoPauseIcon.classList.remove('hidden');
+                } else {
+                    pomoStartText.textContent = pomoRemainingSeconds < pomoTotalSeconds && pomoRemainingSeconds > 0 ? 'Resume' : 'Start';
+                    pomoPlayIcon.classList.remove('hidden');
+                    pomoPauseIcon.classList.add('hidden');
+                }
+                pomoSessionsCount.textContent = pomoCompletedToday;
+            }
+
+            function stopPomoTimer() {
+                if (pomoInterval) {
+                    clearInterval(pomoInterval);
+                    pomoInterval = null;
+                }
+                pomoRunning = false;
+                updatePomoUI();
+            }
+
+            function switchPomoMode(newMode) {
+                stopPomoTimer();
+                pomoMode = newMode;
+                pomoTotalSeconds = POMO_DURATIONS[newMode];
+                pomoRemainingSeconds = pomoTotalSeconds;
+
+                pomoModeBtns.forEach((btn) => {
+                    const isActive = btn.dataset.pomoMode === newMode;
+                    btn.className = isActive
+                        ? 'pomo-mode-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm'
+                        : 'pomo-mode-btn py-1.5 px-2 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+                });
+                updatePomoUI();
+            }
+
+            pomoModeBtns.forEach((btn) => {
+                btn.addEventListener('click', () => switchPomoMode(btn.dataset.pomoMode));
+            });
+
+            pomoStartBtn.addEventListener('click', () => {
+                if (pomoRunning) {
+                    stopPomoTimer();
+                    return;
+                }
+                if (pomoRemainingSeconds <= 0) {
+                    pomoRemainingSeconds = pomoTotalSeconds;
+                }
+                pomoRunning = true;
+                updatePomoUI();
+                pomoInterval = setInterval(() => {
+                    pomoRemainingSeconds--;
+                    updatePomoUI();
+                    if (pomoRemainingSeconds <= 0) {
+                        stopPomoTimer();
+                        playTimerChime();
+                        if (pomoMode === 'focus') {
+                            pomoCompletedToday++;
+                            showToast('Focus session complete! Take a short break.');
+                        } else {
+                            showToast('Break over! Ready for the next focus session?');
+                        }
+                        updatePomoUI();
+                    }
+                }, 1000);
+            });
+
+            pomoResetBtn.addEventListener('click', () => {
+                stopPomoTimer();
+                pomoRemainingSeconds = pomoTotalSeconds;
+                updatePomoUI();
+            });
+
+            pomoApplyCustomBtn.addEventListener('click', () => {
+                const focusMin = Math.max(1, Math.min(180, parseInt(pomoInputFocus.value, 10) || 25));
+                const shortMin = Math.max(1, Math.min(60, parseInt(pomoInputShort.value, 10) || 5));
+                const longMin = Math.max(1, Math.min(120, parseInt(pomoInputLong.value, 10) || 15));
+
+                pomoInputFocus.value = focusMin;
+                pomoInputShort.value = shortMin;
+                pomoInputLong.value = longMin;
+
+                POMO_DURATIONS.focus = focusMin * 60;
+                POMO_DURATIONS.short = shortMin * 60;
+                POMO_DURATIONS.long = longMin * 60;
+
+                pomoLabelFocus.textContent = focusMin;
+                pomoLabelShort.textContent = shortMin;
+                pomoLabelLong.textContent = longMin;
+
+                stopPomoTimer();
+                pomoTotalSeconds = POMO_DURATIONS[pomoMode];
+                pomoRemainingSeconds = pomoTotalSeconds;
+                updatePomoUI();
+                showToast(`Timer updated: ${focusMin}m Focus, ${shortMin}m Short, ${longMin}m Long`);
+            });
+
+            updatePomoUI();
+
+            // ==================== STOPWATCH & TOOL SWITCHER ====================
+            const toolTabPomo = document.getElementById('tool-tab-pomo');
+            const toolTabSw = document.getElementById('tool-tab-sw');
+            const pomoSection = document.getElementById('pomo-section');
+            const swSection = document.getElementById('sw-section');
+
+            const swTimeDisplay = document.getElementById('sw-time-display');
+            const swStartBtn = document.getElementById('sw-start-btn');
+            const swStartText = document.getElementById('sw-start-text');
+            const swPlayIcon = document.getElementById('sw-play-icon');
+            const swPauseIcon = document.getElementById('sw-pause-icon');
+            const swLapBtn = document.getElementById('sw-lap-btn');
+            const swResetBtn = document.getElementById('sw-reset-btn');
+            const swLapsContainer = document.getElementById('sw-laps-container');
+
+            let swSeconds = 0;
+            let swInterval = null;
+            let swRunning = false;
+            let swLaps = [];
+
+            function formatStopwatchTime(totalSec) {
+                const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+                const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+                const secs = String(totalSec % 60).padStart(2, '0');
+                return `${hrs}:${mins}:${secs}`;
+            }
+
+            function updateSwUI() {
+                swTimeDisplay.textContent = formatStopwatchTime(swSeconds);
+                if (swRunning) {
+                    swStartText.textContent = 'Pause';
+                    swPlayIcon.classList.add('hidden');
+                    swPauseIcon.classList.remove('hidden');
+                } else {
+                    swStartText.textContent = swSeconds > 0 ? 'Resume' : 'Start';
+                    swPlayIcon.classList.remove('hidden');
+                    swPauseIcon.classList.add('hidden');
+                }
+            }
+
+            function renderSwLaps() {
+                if (swLaps.length === 0) {
+                    swLapsContainer.classList.add('hidden');
+                    swLapsContainer.innerHTML = '';
+                    return;
+                }
+                swLapsContainer.classList.remove('hidden');
+                swLapsContainer.innerHTML = swLaps.map((lapTime, i) => `
+                    <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs">
+                        <span class="font-semibold text-slate-500 dark:text-slate-400">Lap ${swLaps.length - i}</span>
+                        <span class="font-bold text-slate-800 dark:text-slate-100 tabular-nums">${lapTime}</span>
+                    </div>
+                `).join('');
+            }
+
+            function switchToolTab(tool) {
+                const activeCls = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-sm';
+                const inactiveCls = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+                if (tool === 'pomo') {
+                    pomoSection.classList.remove('hidden');
+                    swSection.classList.add('hidden');
+                    toolTabPomo.className = activeCls;
+                    toolTabSw.className = inactiveCls;
+                } else {
+                    pomoSection.classList.add('hidden');
+                    swSection.classList.remove('hidden');
+                    toolTabPomo.className = inactiveCls;
+                    toolTabSw.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm';
+                }
+            }
+
+            toolTabPomo.addEventListener('click', () => switchToolTab('pomo'));
+            toolTabSw.addEventListener('click', () => switchToolTab('sw'));
+
+            swStartBtn.addEventListener('click', () => {
+                if (swRunning) {
+                    clearInterval(swInterval);
+                    swInterval = null;
+                    swRunning = false;
+                } else {
+                    swRunning = true;
+                    swInterval = setInterval(() => {
+                        swSeconds++;
+                        swTimeDisplay.textContent = formatStopwatchTime(swSeconds);
+                    }, 1000);
+                }
+                updateSwUI();
+            });
+
+            swLapBtn.addEventListener('click', () => {
+                if (swSeconds === 0) return showToast('Start the stopwatch first!');
+                swLaps.unshift(formatStopwatchTime(swSeconds));
+                renderSwLaps();
+            });
+
+            swResetBtn.addEventListener('click', () => {
+                if (swInterval) {
+                    clearInterval(swInterval);
+                    swInterval = null;
+                }
+                swRunning = false;
+                swSeconds = 0;
+                swLaps = [];
+                updateSwUI();
+                renderSwLaps();
+            });
+
+            // ==================== CLOUD BOOTSTRAP ====================
+            async function bootstrapApp() {
+                if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    applyTheme('dark');
+                }
+                refreshAllCategoryDropdowns(categories[0]);
+                tasksList.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 text-center">
+                        <div class="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Loading your study checklist from cloud...</p>
+                    </div>`;
+
+                if (!firebaseConfig || typeof firebase === 'undefined') {
+                    setCloudStatus('error', 'Offline');
+                    tasksByDate = {};
+                    renderTasks();
+                    switchTab('daily');
+                    return;
+                }
+
+                try {
+                    app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+                    db = firebase.firestore(app);
+                    auth = firebase.auth(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        const cred = await auth.signInWithCustomToken(__initial_auth_token);
+                        currentUser = cred.user;
+                    } else {
+                        const cred = await auth.signInAnonymously();
+                        currentUser = cred.user;
+                    }
+
+                    const [metaSnap, tasksSnap, dashSnap] = await Promise.all([
+                        getUserDocRef('meta').get(),
+                        getUserDocRef('tasks').get(),
+                        getUserDocRef('dashboard').get()
+                    ]);
+
+                    if (dashSnap.exists) {
+                        const dashData = dashSnap.data();
+                        if (dashData.byDate && typeof dashData.byDate === 'object') {
+                            dashboardByDate = dashData.byDate;
+                        }
+                        if (Array.isArray(dashData.examCountdowns)) {
+                            examCountdowns = dashData.examCountdowns;
+                        } else if (dashData.examCountdown && dashData.examCountdown.date) {
+                            examCountdowns = [{
+                                id: 'ex-legacy',
+                                name: dashData.examCountdown.name || 'Exam',
+                                date: dashData.examCountdown.date
+                            }];
+                        }
+                    }
+
+                    if (metaSnap.exists) {
+                        const meta = metaSnap.data();
+                        if (Array.isArray(meta.categories) && meta.categories.length > 0) {
+                            categories = meta.categories;
+                        }
+                        if (meta.theme === 'dark' || meta.theme === 'light') {
+                            applyTheme(meta.theme);
+                        }
+                    } else {
+                        await saveStateToCloud('meta', {
+                            categories: [...DEFAULT_CATEGORIES],
+                            theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+                            updatedAt: Date.now()
+                        });
+                    }
+
+                    if (tasksSnap.exists && tasksSnap.data().byDate && typeof tasksSnap.data().byDate === 'object') {
+                        tasksByDate = tasksSnap.data().byDate;
+                    } else {
+                        tasksByDate = {};
+                        await saveTasks();
+                    }
+
+                    setCloudStatus('saved', 'Saved to Cloud');
+                } catch (err) {
+                    console.error('Bootstrap error:', err);
+                    const errCode = err?.code || err?.message || 'unknown-error';
+                    setCloudStatus('error', 'Sync error');
+                    showToast(`Cloud error: ${errCode}`);
+                }
+
+                refreshAllCategoryDropdowns(categories[0]);
+                renderTasks();
+                switchTab('daily');
+            }
+
+            bootstrapApp();
+        })();
+    </script>
+</body>
+</html>
