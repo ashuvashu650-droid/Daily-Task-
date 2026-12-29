@@ -68,8 +68,8 @@
 
     <!-- ==================== MAIN CONTAINER ==================== -->
     <main class="max-w-3xl mx-auto px-4 py-4 space-y-4">
-        <!-- 3 TOP TABS: Today's Tasks, Timer, Revision -->
-        <nav class="grid grid-cols-3 gap-1.5 p-1.5 bg-slate-200/70 dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+        <!-- 4 TOP TABS: Today's Tasks, Timer, Revision, Time Table -->
+        <nav class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-slate-200/70 dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800">
             <button id="tab-daily-btn" type="button"
                 class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -90,6 +90,13 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
                 </svg>
                 <span class="truncate">Revision</span>
+            </button>
+            <button id="tab-timetable-btn" type="button"
+                class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <span class="truncate">Time Table</span>
             </button>
         </nav>
 
@@ -401,6 +408,51 @@
 
             <div id="flashcards-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </section>
+
+        <!-- ==================== TAB 4: TIME TABLE ==================== -->
+        <section id="panel-timetable" class="hidden space-y-4">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Study Time Table</h2>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Plan your daily study schedule slot by slot and stay consistent.</p>
+                    </div>
+                    <span id="tt-total-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">0 Slots</span>
+                </div>
+
+                <form id="add-timetable-form" class="space-y-2.5 pt-1">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input id="tt-start-input" type="time" required
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <input id="tt-end-input" type="time" required
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <select id="tt-day-input"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="Daily">Daily (Every Day)</option>
+                            <option value="Mon">Monday</option>
+                            <option value="Tue">Tuesday</option>
+                            <option value="Wed">Wednesday</option>
+                            <option value="Thu">Thursday</option>
+                            <option value="Fri">Friday</option>
+                            <option value="Sat">Saturday</option>
+                            <option value="Sun">Sunday</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input id="tt-subject-input" type="text" required placeholder="Subject / Slot (e.g., Polity, Revision, Mock Test)"
+                            class="sm:col-span-2 w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button type="submit"
+                            class="w-full py-2 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                            + Add Slot
+                        </button>
+                    </div>
+                </form>
+
+                <div id="tt-day-filters" class="flex items-center gap-1.5 flex-wrap pt-1"></div>
+            </div>
+
+            <div id="timetable-list" class="space-y-2.5"></div>
+        </section>
     </main>
 
     <!-- ==================== MODAL: ADD NEW CATEGORY ==================== -->
@@ -567,6 +619,8 @@
             let examCountdowns = [];
             let flashcards = [];
             let activeRevSubject = 'ALL';
+            let timetableSlots = [];
+            let activeTtDay = 'ALL';
             let activeCategorySelect = null;
             let previousCategoryValue = DEFAULT_CATEGORIES[0];
             let toastTimer = null;
@@ -588,9 +642,11 @@
             const tabDailyBtn = document.getElementById('tab-daily-btn');
             const tabTimerBtn = document.getElementById('tab-timer-btn');
             const tabRevisionBtn = document.getElementById('tab-revision-btn');
+            const tabTimetableBtn = document.getElementById('tab-timetable-btn');
             const panelDaily = document.getElementById('panel-daily');
             const panelTimer = document.getElementById('panel-timer');
             const panelRevision = document.getElementById('panel-revision');
+            const panelTimetable = document.getElementById('panel-timetable');
 
             const dailyQuoteText = document.getElementById('daily-quote-text');
             const dailyQuoteAuthor = document.getElementById('daily-quote-author');
@@ -658,6 +714,7 @@
                         dashboardByDate,
                         examCountdowns,
                         flashcards,
+                        timetableSlots,
                         theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
                     }));
                 } catch (e) {}
@@ -669,6 +726,7 @@
                 dashboardByDate = {};
                 examCountdowns = [];
                 flashcards = [];
+                timetableSlots = [];
                 try {
                     const raw = localStorage.getItem(getStorageKey(activeSyncId));
                     if (!raw) return;
@@ -678,6 +736,7 @@
                     if (data.dashboardByDate && typeof data.dashboardByDate === 'object') dashboardByDate = data.dashboardByDate;
                     if (Array.isArray(data.examCountdowns)) examCountdowns = data.examCountdowns;
                     if (Array.isArray(data.flashcards)) flashcards = data.flashcards;
+                    if (Array.isArray(data.timetableSlots)) timetableSlots = data.timetableSlots;
                     if (data.theme === 'dark' || data.theme === 'light') applyTheme(data.theme);
                 } catch (e) {}
             }
@@ -715,6 +774,7 @@
             function saveTheme(theme) { return saveStateToCloud('meta', { theme, updatedAt: Date.now() }); }
             function saveDashboard() { return saveStateToCloud('dashboard', { byDate: dashboardByDate, examCountdowns, updatedAt: Date.now() }); }
             function saveFlashcards() { return saveStateToCloud('flashcards', { items: flashcards, updatedAt: Date.now() }); }
+            function saveTimetable() { return saveStateToCloud('timetable', { slots: timetableSlots, updatedAt: Date.now() }); }
 
             function updateSyncLabel() {
                 if (syncIdLabel) syncIdLabel.textContent = activeSyncId;
@@ -751,9 +811,11 @@
                 panelDaily.classList.add('hidden');
                 panelTimer.classList.add('hidden');
                 panelRevision.classList.add('hidden');
+                panelTimetable.classList.add('hidden');
                 tabDailyBtn.className = inactive;
                 tabTimerBtn.className = inactive;
                 tabRevisionBtn.className = inactive;
+                tabTimetableBtn.className = inactive;
 
                 if (tab === 'daily') {
                     panelDaily.classList.remove('hidden');
@@ -761,10 +823,14 @@
                 } else if (tab === 'timer') {
                     panelTimer.classList.remove('hidden');
                     tabTimerBtn.className = active;
-                } else {
+                } else if (tab === 'revision') {
                     panelRevision.classList.remove('hidden');
                     tabRevisionBtn.className = active;
                     renderFlashcards();
+                } else {
+                    panelTimetable.classList.remove('hidden');
+                    tabTimetableBtn.className = active;
+                    renderTimetable();
                 }
             }
 
@@ -1167,6 +1233,125 @@
                 showToast('Flashcard added!');
             });
 
+            // ==================== TIME TABLE ====================
+            const addTimetableForm = document.getElementById('add-timetable-form');
+            const ttStartInput = document.getElementById('tt-start-input');
+            const ttEndInput = document.getElementById('tt-end-input');
+            const ttDayInput = document.getElementById('tt-day-input');
+            const ttSubjectInput = document.getElementById('tt-subject-input');
+            const ttDayFilters = document.getElementById('tt-day-filters');
+            const ttTotalCount = document.getElementById('tt-total-count');
+            const timetableList = document.getElementById('timetable-list');
+
+            function formatTime12h(timeStr) {
+                if (!timeStr) return '';
+                const [hStr, mStr] = timeStr.split(':');
+                let h = parseInt(hStr, 10);
+                const ampm = h >= 12 ? 'PM' : 'AM';
+                h = h % 12 || 12;
+                return `${h}:${mStr} ${ampm}`;
+            }
+
+            function renderTimetable() {
+                if (!timetableList || !ttDayFilters || !ttTotalCount) return;
+
+                const dayOptions = ['ALL', 'Daily', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+                ttTotalCount.textContent = `${timetableSlots.length} Slot${timetableSlots.length === 1 ? '' : 's'}`;
+
+                ttDayFilters.innerHTML = '';
+                dayOptions.forEach((day) => {
+                    const count = day === 'ALL' ? timetableSlots.length : timetableSlots.filter((s) => s.day === day).length;
+                    if (day !== 'ALL' && day !== 'Daily' && count === 0 && activeTtDay !== day) return;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = day === 'ALL' ? `All (${count})` : `${day} (${count})`;
+                    btn.className = activeTtDay === day
+                        ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition'
+                        : 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+                    btn.addEventListener('click', () => { activeTtDay = day; renderTimetable(); });
+                    ttDayFilters.appendChild(btn);
+                });
+
+                const visible = (activeTtDay === 'ALL' ? [...timetableSlots] : timetableSlots.filter((s) => s.day === activeTtDay))
+                    .sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
+
+                timetableList.innerHTML = '';
+                if (visible.length === 0) {
+                    timetableList.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-6 text-center"><p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No time table slots yet.</p><p class="text-xs text-slate-400 mt-1">Add your start time, end time, day, and subject above.</p></div>`;
+                    return;
+                }
+
+                visible.forEach((slot) => {
+                    const card = document.createElement('div');
+                    card.className = `bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-3 transition ${slot.done ? 'opacity-70' : ''}`;
+
+                    const left = document.createElement('div');
+                    left.className = 'flex items-center gap-3 min-w-0 flex-1';
+
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.checked = Boolean(slot.done);
+                    checkbox.className = 'w-5 h-5 rounded-md accent-emerald-600 cursor-pointer shrink-0';
+                    checkbox.addEventListener('change', () => {
+                        timetableSlots = timetableSlots.map((s) => s.id === slot.id ? { ...s, done: !s.done } : s);
+                        renderTimetable();
+                        saveTimetable();
+                    });
+
+                    const info = document.createElement('div');
+                    info.className = 'min-w-0 flex-1';
+                    info.innerHTML = `
+                        <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                            <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800 tabular-nums">${formatTime12h(slot.startTime)} – ${formatTime12h(slot.endTime)}</span>
+                            <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800">${slot.day}</span>
+                        </div>
+                        <p class="text-sm font-semibold break-words ${slot.done ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}">${slot.subject}</p>
+                    `;
+
+                    left.appendChild(checkbox);
+                    left.appendChild(info);
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.title = 'Delete Slot';
+                    delBtn.className = 'p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition shrink-0';
+                    delBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>`;
+                    delBtn.addEventListener('click', () => {
+                        timetableSlots = timetableSlots.filter((s) => s.id !== slot.id);
+                        renderTimetable();
+                        saveTimetable();
+                        showToast('Time slot removed.');
+                    });
+
+                    card.appendChild(left);
+                    card.appendChild(delBtn);
+                    timetableList.appendChild(card);
+                });
+            }
+
+            addTimetableForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const startTime = ttStartInput.value;
+                const endTime = ttEndInput.value;
+                const day = ttDayInput.value;
+                const subject = ttSubjectInput.value.trim();
+                if (!startTime || !endTime || !subject) return;
+
+                timetableSlots.push({
+                    id: 'tt-' + Date.now(),
+                    startTime,
+                    endTime,
+                    day,
+                    subject,
+                    done: false
+                });
+
+                ttSubjectInput.value = '';
+                renderTimetable();
+                saveTimetable();
+                showToast('Time slot added!');
+            });
+
             // Event Listeners
             themeToggleBtn.addEventListener('click', () => {
                 const isDark = document.documentElement.classList.toggle('dark');
@@ -1175,6 +1360,7 @@
             tabDailyBtn.addEventListener('click', () => switchTab('daily'));
             tabTimerBtn.addEventListener('click', () => switchTab('timer'));
             tabRevisionBtn.addEventListener('click', () => switchTab('revision'));
+            tabTimetableBtn.addEventListener('click', () => switchTab('timetable'));
             nextQuoteBtn.addEventListener('click', () => renderDailyQuote(currentQuoteIndex + 1));
             prevDayBtn.addEventListener('click', () => { selectedDate = shiftDate(selectedDate, -1); renderTasks(); });
             nextDayBtn.addEventListener('click', () => { selectedDate = shiftDate(selectedDate, 1); renderTasks(); });
@@ -1365,6 +1551,7 @@
                 refreshAllCategoryDropdowns(categories[0]);
                 renderTasks();
                 renderFlashcards();
+                renderTimetable();
                 updatePomoUI();
                 updateSwUI();
 
@@ -1387,14 +1574,16 @@
                         currentUser = cred.user;
                     }
 
-                    const [metaSnap, tasksSnap, dashSnap, revSnap] = await Promise.all([
+                    const [metaSnap, tasksSnap, dashSnap, revSnap, ttSnap] = await Promise.all([
                         getUserDocRef('meta').get(),
                         getUserDocRef('tasks').get(),
                         getUserDocRef('dashboard').get(),
-                        getUserDocRef('flashcards').get()
+                        getUserDocRef('flashcards').get(),
+                        getUserDocRef('timetable').get()
                     ]);
 
                     if (revSnap.exists && Array.isArray(revSnap.data().items)) flashcards = revSnap.data().items;
+                    if (ttSnap.exists && Array.isArray(ttSnap.data().slots)) timetableSlots = ttSnap.data().slots;
                     if (dashSnap.exists) {
                         const d = dashSnap.data();
                         if (d.byDate && typeof d.byDate === 'object') dashboardByDate = d.byDate;
@@ -1422,6 +1611,7 @@
                 refreshAllCategoryDropdowns(categories[0]);
                 renderTasks();
                 renderFlashcards();
+                renderTimetable();
                 switchTab('daily');
             }
 
