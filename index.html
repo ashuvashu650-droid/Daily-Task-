@@ -84,12 +84,12 @@
                 </svg>
                 <span class="truncate">Timer</span>
             </button>
-            <button id="tab-revision-btn" type="button"
+            <button id="tab-progress-btn" type="button"
                 class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                 </svg>
-                <span class="truncate">Revision</span>
+                <span class="truncate">Progress</span>
             </button>
             <button id="tab-timetable-btn" type="button"
                 class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
@@ -377,36 +377,83 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 3: REVISION FLASHCARDS ==================== -->
-        <section id="panel-revision" class="hidden space-y-4">
+        <!-- ==================== TAB 3: PROGRESS TRACKER ==================== -->
+        <section id="panel-progress" class="hidden space-y-4">
+            <!-- Header & Hierarchy Controls (Exam -> Subject -> Chapter) -->
             <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3.5">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                     <div>
-                        <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Revision Flashcards</h2>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Subject &amp; topic wise flashcards with quick notes—tap +1 Revision or -1 to track count.</p>
+                        <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Progress Tracker</h2>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Exam → Subject → Chapter wise customizable checklist &amp; Testbook tracker.</p>
                     </div>
-                    <span id="rev-total-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">0 Cards</span>
+                    <span id="pt-overall-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">0% Complete</span>
                 </div>
 
-                <form id="add-flashcard-form" class="space-y-2.5 pt-1">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input id="rev-subject-input" type="text" required placeholder="Subject (e.g., Polity, Maths, GS)"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <input id="rev-topic-input" type="text" required placeholder="Topic (e.g., Fundamental Rights)"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <!-- Exam Selector & Add/Edit/Delete -->
+                <div class="space-y-2 pt-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <label for="pt-exam-select" class="text-xs font-bold text-slate-700 dark:text-slate-200 w-14 shrink-0">Exam:</label>
+                        <select id="pt-exam-select"
+                            class="flex-1 min-w-[160px] px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                        <button id="pt-add-exam-btn" type="button" title="Add Exam"
+                            class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">+ Exam</button>
+                        <button id="pt-edit-exam-btn" type="button" title="Rename Exam"
+                            class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        </button>
+                        <button id="pt-del-exam-btn" type="button" title="Delete Exam"
+                            class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
                     </div>
-                    <textarea id="rev-note-input" rows="2" placeholder="Quick revision points / formula (optional)"
-                        class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+
+                    <!-- Subject Selector & Add/Edit/Delete -->
+                    <div class="flex items-center gap-2 flex-wrap pl-0 sm:pl-4">
+                        <label for="pt-subject-select" class="text-xs font-bold text-slate-700 dark:text-slate-200 w-14 shrink-0">↳ Subject:</label>
+                        <select id="pt-subject-select"
+                            class="flex-1 min-w-[160px] px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                        <button id="pt-add-subject-btn" type="button" title="Add Subject"
+                            class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-violet-600 hover:bg-violet-700 text-white transition">+ Subject</button>
+                        <button id="pt-edit-subject-btn" type="button" title="Rename Subject"
+                            class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        </button>
+                        <button id="pt-del-subject-btn" type="button" title="Delete Subject"
+                            class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Add Chapter Form -->
+                <form id="pt-add-chapter-form" class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <input id="pt-chapter-input" type="text" required placeholder="Add new chapter name (e.g., Fundamental Rights)"
+                        class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     <button type="submit"
-                        class="w-full py-2 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
-                        + Add Card
+                        class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs sm:text-sm font-semibold shadow-sm shrink-0 transition">
+                        + Chapter
                     </button>
                 </form>
 
-                <div id="rev-subject-filters" class="flex items-center gap-1.5 flex-wrap pt-1"></div>
+                <!-- Subject Progress Bar -->
+                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="pt-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                </div>
             </div>
 
-            <div id="flashcards-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <!-- Customizable Progress Table (Matches Template) -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table id="pt-table" class="w-full text-left border-collapse min-w-[640px]">
+                        <thead id="pt-table-head" class="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200"></thead>
+                        <tbody id="pt-table-body" class="divide-y divide-slate-200/70 dark:divide-slate-800"></tbody>
+                    </table>
+                </div>
+                <div id="pt-empty-state" class="hidden p-6 text-center">
+                    <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No chapters added yet.</p>
+                    <p class="text-xs text-slate-400 mt-1">Select an Exam &amp; Subject and add chapters above to start tracking.</p>
+                </div>
+            </div>
         </section>
 
         <!-- ==================== TAB 4: TIME TABLE ==================== -->
@@ -573,6 +620,26 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL: PROGRESS TRACKER INPUT (Add/Rename) ==================== -->
+    <div id="pt-prompt-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="pt-prompt-title" class="text-base font-bold text-slate-900 dark:text-white">Add Item</h3>
+                <button id="pt-prompt-close" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xl font-bold leading-none px-1">&times;</button>
+            </div>
+            <form id="pt-prompt-form" class="space-y-3.5">
+                <input id="pt-prompt-input" type="text" required placeholder="Enter name"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <div class="flex justify-end gap-2">
+                    <button id="pt-prompt-cancel" type="button"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancel</button>
+                    <button type="submit"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-[90vw]"></div>
 
@@ -661,8 +728,24 @@
             let tasksByDate = {};
             let dashboardByDate = {};
             let examCountdowns = [];
-            let flashcards = [];
-            let activeRevSubject = 'ALL';
+            let progressTracker = {
+                exams: [
+                    {
+                        id: 'ex-default',
+                        name: 'UPPSC RO/ARO',
+                        subjects: [
+                            { id: 'sub-default', name: 'Polity', chapters: [] }
+                        ]
+                    }
+                ],
+                testbookCols: [
+                    { id: 'tb-chapter', label: 'Chapter wise' },
+                    { id: 'tb-sectional', label: 'Sectional Test' },
+                    { id: 'tb-full', label: 'Full Test' }
+                ],
+                selectedExamId: 'ex-default',
+                selectedSubjectId: 'sub-default'
+            };
             let timetableSlots = [];
             let activeTtDay = 'ALL';
             let activeCategorySelect = null;
@@ -685,11 +768,11 @@
 
             const tabDailyBtn = document.getElementById('tab-daily-btn');
             const tabTimerBtn = document.getElementById('tab-timer-btn');
-            const tabRevisionBtn = document.getElementById('tab-revision-btn');
+            const tabProgressBtn = document.getElementById('tab-progress-btn');
             const tabTimetableBtn = document.getElementById('tab-timetable-btn');
             const panelDaily = document.getElementById('panel-daily');
             const panelTimer = document.getElementById('panel-timer');
-            const panelRevision = document.getElementById('panel-revision');
+            const panelProgress = document.getElementById('panel-progress');
             const panelTimetable = document.getElementById('panel-timetable');
 
             const dailyQuoteText = document.getElementById('daily-quote-text');
@@ -757,7 +840,7 @@
                         tasksByDate,
                         dashboardByDate,
                         examCountdowns,
-                        flashcards,
+                        progressTracker,
                         timetableSlots,
                         theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
                     }));
@@ -769,7 +852,6 @@
                 tasksByDate = {};
                 dashboardByDate = {};
                 examCountdowns = [];
-                flashcards = [];
                 timetableSlots = [];
                 try {
                     const raw = localStorage.getItem(getStorageKey(activeSyncId));
@@ -779,7 +861,7 @@
                     if (data.tasksByDate && typeof data.tasksByDate === 'object') tasksByDate = data.tasksByDate;
                     if (data.dashboardByDate && typeof data.dashboardByDate === 'object') dashboardByDate = data.dashboardByDate;
                     if (Array.isArray(data.examCountdowns)) examCountdowns = data.examCountdowns;
-                    if (Array.isArray(data.flashcards)) flashcards = data.flashcards;
+                    if (data.progressTracker && Array.isArray(data.progressTracker.exams)) progressTracker = data.progressTracker;
                     if (Array.isArray(data.timetableSlots)) timetableSlots = data.timetableSlots;
                     if (data.theme === 'dark' || data.theme === 'light') applyTheme(data.theme);
                 } catch (e) {}
@@ -817,7 +899,7 @@
             function saveCategories() { return saveStateToCloud('meta', { categories, updatedAt: Date.now() }); }
             function saveTheme(theme) { return saveStateToCloud('meta', { theme, updatedAt: Date.now() }); }
             function saveDashboard() { return saveStateToCloud('dashboard', { byDate: dashboardByDate, examCountdowns, updatedAt: Date.now() }); }
-            function saveFlashcards() { return saveStateToCloud('flashcards', { items: flashcards, updatedAt: Date.now() }); }
+            function saveProgressTracker() { return saveStateToCloud('progressTracker', { data: progressTracker, updatedAt: Date.now() }); }
             function saveTimetable() { return saveStateToCloud('timetable', { slots: timetableSlots, updatedAt: Date.now() }); }
 
             function updateSyncLabel() {
@@ -854,11 +936,11 @@
                 const active = 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm';
                 panelDaily.classList.add('hidden');
                 panelTimer.classList.add('hidden');
-                panelRevision.classList.add('hidden');
+                panelProgress.classList.add('hidden');
                 panelTimetable.classList.add('hidden');
                 tabDailyBtn.className = inactive;
                 tabTimerBtn.className = inactive;
-                tabRevisionBtn.className = inactive;
+                tabProgressBtn.className = inactive;
                 tabTimetableBtn.className = inactive;
 
                 if (tab === 'daily') {
@@ -867,10 +949,10 @@
                 } else if (tab === 'timer') {
                     panelTimer.classList.remove('hidden');
                     tabTimerBtn.className = active;
-                } else if (tab === 'revision') {
-                    panelRevision.classList.remove('hidden');
-                    tabRevisionBtn.className = active;
-                    renderFlashcards();
+                } else if (tab === 'progress') {
+                    panelProgress.classList.remove('hidden');
+                    tabProgressBtn.className = active;
+                    renderProgressTracker();
                 } else {
                     panelTimetable.classList.remove('hidden');
                     tabTimetableBtn.className = active;
@@ -1142,139 +1224,370 @@
                 editModal.classList.remove('hidden');
             }
 
-            // Revision Flashcards
-            const addFlashcardForm = document.getElementById('add-flashcard-form');
-            const revSubjectInput = document.getElementById('rev-subject-input');
-            const revTopicInput = document.getElementById('rev-topic-input');
-            const revNoteInput = document.getElementById('rev-note-input');
-            const revSubjectFilters = document.getElementById('rev-subject-filters');
-            const revTotalCount = document.getElementById('rev-total-count');
-            const flashcardsList = document.getElementById('flashcards-list');
+            // ==================== PROGRESS TRACKER ====================
+            const ptExamSelect = document.getElementById('pt-exam-select');
+            const ptAddExamBtn = document.getElementById('pt-add-exam-btn');
+            const ptEditExamBtn = document.getElementById('pt-edit-exam-btn');
+            const ptDelExamBtn = document.getElementById('pt-del-exam-btn');
 
-            function renderFlashcards() {
-                if (!flashcardsList || !revSubjectFilters || !revTotalCount) return;
-                const subjects = Array.from(new Set(flashcards.map((c) => c.subject.trim()).filter(Boolean)));
-                if (activeRevSubject !== 'ALL' && !subjects.includes(activeRevSubject)) activeRevSubject = 'ALL';
-                revTotalCount.textContent = `${flashcards.length} Card${flashcards.length === 1 ? '' : 's'}`;
+            const ptSubjectSelect = document.getElementById('pt-subject-select');
+            const ptAddSubjectBtn = document.getElementById('pt-add-subject-btn');
+            const ptEditSubjectBtn = document.getElementById('pt-edit-subject-btn');
+            const ptDelSubjectBtn = document.getElementById('pt-del-subject-btn');
 
-                revSubjectFilters.innerHTML = '';
-                const allBtn = document.createElement('button');
-                allBtn.type = 'button';
-                allBtn.textContent = `All (${flashcards.length})`;
-                allBtn.className = activeRevSubject === 'ALL'
-                    ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition'
-                    : 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
-                allBtn.addEventListener('click', () => { activeRevSubject = 'ALL'; renderFlashcards(); });
-                revSubjectFilters.appendChild(allBtn);
+            const ptAddChapterForm = document.getElementById('pt-add-chapter-form');
+            const ptChapterInput = document.getElementById('pt-chapter-input');
+            const ptOverallBadge = document.getElementById('pt-overall-badge');
+            const ptProgressBar = document.getElementById('pt-progress-bar');
+            const ptTableHead = document.getElementById('pt-table-head');
+            const ptTableBody = document.getElementById('pt-table-body');
+            const ptEmptyState = document.getElementById('pt-empty-state');
 
-                subjects.forEach((subj) => {
-                    const count = flashcards.filter((c) => c.subject === subj).length;
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.textContent = `${subj} (${count})`;
-                    btn.className = activeRevSubject === subj
-                        ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition'
-                        : 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
-                    btn.addEventListener('click', () => { activeRevSubject = subj; renderFlashcards(); });
-                    revSubjectFilters.appendChild(btn);
-                });
+            const ptPromptModal = document.getElementById('pt-prompt-modal');
+            const ptPromptTitle = document.getElementById('pt-prompt-title');
+            const ptPromptForm = document.getElementById('pt-prompt-form');
+            const ptPromptInput = document.getElementById('pt-prompt-input');
+            const ptPromptClose = document.getElementById('pt-prompt-close');
+            const ptPromptCancel = document.getElementById('pt-prompt-cancel');
 
-                const visible = activeRevSubject === 'ALL' ? flashcards : flashcards.filter((c) => c.subject === activeRevSubject);
-                flashcardsList.innerHTML = '';
+            let ptPromptCallback = null;
 
-                if (visible.length === 0) {
-                    flashcardsList.innerHTML = `<div class="sm:col-span-2 bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-6 text-center"><p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No revision flashcards yet.</p><p class="text-xs text-slate-400 mt-1">Add Subject, Topic, and optional notes above to start revising.</p></div>`;
-                    return;
-                }
-
-                visible.forEach((card) => {
-                    const el = document.createElement('div');
-                    el.className = 'bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3';
-
-                    const revCount = Math.max(0, Number(card.revisionCount) || 0);
-                    const top = document.createElement('div');
-                    top.className = 'space-y-1.5';
-                    top.innerHTML = `
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">${card.subject}</span>
-                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800">${revCount}x Revised</span>
-                        </div>
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-white break-words">${card.topic}</h3>
-                    `;
-                    if (card.note) {
-                        const note = document.createElement('p');
-                        note.className = 'text-xs text-slate-600 dark:text-slate-300 whitespace-pre-line break-words bg-slate-50 dark:bg-slate-800/60 rounded-xl p-2.5 border border-slate-200/60 dark:border-slate-700/60';
-                        note.textContent = card.note;
-                        top.appendChild(note);
-                    }
-
-                    const bottom = document.createElement('div');
-                    bottom.className = 'flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex-wrap';
-
-                    const leftBtns = document.createElement('div');
-                    leftBtns.className = 'flex items-center gap-1.5 flex-wrap';
-
-                    const minusBtn = document.createElement('button');
-                    minusBtn.type = 'button';
-                    minusBtn.disabled = revCount <= 0;
-                    minusBtn.title = 'Decrease revision count by 1';
-                    minusBtn.className = revCount <= 0
-                        ? 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed transition'
-                        : 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white transition shadow-sm';
-                    minusBtn.textContent = '-1';
-                    minusBtn.addEventListener('click', () => {
-                        flashcards = flashcards.map((c) => c.id === card.id ? { ...c, revisionCount: Math.max(0, (Number(c.revisionCount) || 0) - 1) } : c);
-                        renderFlashcards();
-                        saveFlashcards();
-                        showToast(`Revision updated: ${card.topic}`);
-                    });
-
-                    const revBtn = document.createElement('button');
-                    revBtn.type = 'button';
-                    revBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm';
-                    revBtn.textContent = '+1 Revision';
-                    revBtn.addEventListener('click', () => {
-                        flashcards = flashcards.map((c) => c.id === card.id ? { ...c, revisionCount: (Number(c.revisionCount) || 0) + 1, lastRevised: getLocalToday() } : c);
-                        renderFlashcards();
-                        saveFlashcards();
-                        showToast(`Revised: ${card.topic}`);
-                    });
-
-                    leftBtns.appendChild(minusBtn);
-                    leftBtns.appendChild(revBtn);
-
-                    const delBtn = document.createElement('button');
-                    delBtn.type = 'button';
-                    delBtn.title = 'Delete Flashcard';
-                    delBtn.className = 'p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition';
-                    delBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>`;
-                    delBtn.addEventListener('click', () => {
-                        flashcards = flashcards.filter((c) => c.id !== card.id);
-                        renderFlashcards();
-                        saveFlashcards();
-                        showToast('Flashcard deleted.');
-                    });
-
-                    bottom.appendChild(leftBtns);
-                    bottom.appendChild(delBtn);
-                    el.appendChild(top);
-                    el.appendChild(bottom);
-                    flashcardsList.appendChild(el);
-                });
+            function openPtPrompt(title, defaultValue, placeholder, onSave) {
+                ptPromptTitle.textContent = title;
+                ptPromptInput.value = defaultValue || '';
+                ptPromptInput.placeholder = placeholder || 'Enter name';
+                ptPromptCallback = onSave;
+                ptPromptModal.classList.remove('hidden');
+                setTimeout(() => ptPromptInput.focus(), 40);
             }
 
-            addFlashcardForm.addEventListener('submit', (e) => {
+            function closePtPrompt() {
+                ptPromptModal.classList.add('hidden');
+                ptPromptCallback = null;
+            }
+
+            ptPromptClose.addEventListener('click', closePtPrompt);
+            ptPromptCancel.addEventListener('click', closePtPrompt);
+            ptPromptForm.addEventListener('submit', (e) => {
                 e.preventDefault();
-                const subject = revSubjectInput.value.trim();
-                const topic = revTopicInput.value.trim();
-                const note = revNoteInput.value.trim();
-                if (!subject || !topic) return;
-                flashcards.unshift({ id: 'fc-' + Date.now(), subject, topic, note, revisionCount: 0, lastRevised: null });
-                revTopicInput.value = '';
-                revNoteInput.value = '';
-                renderFlashcards();
-                saveFlashcards();
-                showToast('Flashcard added!');
+                const val = ptPromptInput.value.trim();
+                if (!val) return;
+                if (ptPromptCallback) ptPromptCallback(val);
+                closePtPrompt();
+            });
+
+            function ensurePtDefaults() {
+                if (!progressTracker || !Array.isArray(progressTracker.exams)) {
+                    progressTracker = { exams: [], testbookCols: [], selectedExamId: null, selectedSubjectId: null };
+                }
+                if (!Array.isArray(progressTracker.testbookCols) || progressTracker.testbookCols.length === 0) {
+                    progressTracker.testbookCols = [
+                        { id: 'tb-chapter', label: 'Chapter wise' },
+                        { id: 'tb-sectional', label: 'Sectional Test' },
+                        { id: 'tb-full', label: 'Full Test' }
+                    ];
+                }
+                if (progressTracker.exams.length === 0) {
+                    progressTracker.exams.push({ id: 'ex-' + Date.now(), name: 'Default Exam', subjects: [] });
+                }
+                let exam = progressTracker.exams.find((e) => e.id === progressTracker.selectedExamId) || progressTracker.exams[0];
+                progressTracker.selectedExamId = exam.id;
+                if (!Array.isArray(exam.subjects)) exam.subjects = [];
+                let subject = exam.subjects.find((s) => s.id === progressTracker.selectedSubjectId) || exam.subjects[0] || null;
+                progressTracker.selectedSubjectId = subject ? subject.id : null;
+                return { exam, subject };
+            }
+
+            function renderProgressTracker() {
+                const { exam, subject } = ensurePtDefaults();
+                const tbCols = progressTracker.testbookCols;
+
+                // Populate Exam dropdown
+                ptExamSelect.innerHTML = '';
+                progressTracker.exams.forEach((e) => {
+                    const opt = document.createElement('option');
+                    opt.value = e.id;
+                    opt.textContent = e.name;
+                    ptExamSelect.appendChild(opt);
+                });
+                ptExamSelect.value = exam.id;
+
+                // Populate Subject dropdown
+                ptSubjectSelect.innerHTML = '';
+                if (exam.subjects.length === 0) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'No subjects yet';
+                    ptSubjectSelect.appendChild(opt);
+                } else {
+                    exam.subjects.forEach((s) => {
+                        const opt = document.createElement('option');
+                        opt.value = s.id;
+                        opt.textContent = s.name;
+                        ptSubjectSelect.appendChild(opt);
+                    });
+                    ptSubjectSelect.value = subject.id;
+                }
+
+                // Build Table Header
+                ptTableHead.innerHTML = `
+                    <tr class="text-[11px] font-bold uppercase tracking-wide border-b border-slate-200 dark:border-slate-700">
+                        <th rowspan="2" class="px-3 py-2.5 border-r border-slate-200/80 dark:border-slate-700 min-w-[170px]">Chapter</th>
+                        <th rowspan="2" class="px-2 py-2.5 text-center border-r border-slate-200/80 dark:border-slate-700">Theory</th>
+                        <th rowspan="2" class="px-2 py-2.5 text-center border-r border-slate-200/80 dark:border-slate-700">Flashcard</th>
+                        <th rowspan="2" class="px-2 py-2.5 text-center border-r border-slate-200/80 dark:border-slate-700">MCQ Practice</th>
+                        <th colspan="${tbCols.length}" class="px-2 py-1.5 text-center border-b border-slate-200/80 dark:border-slate-700">
+                            <div class="inline-flex items-center justify-center gap-1.5">
+                                <span>Testbook</span>
+                                <button id="pt-add-tb-col-btn" type="button" title="Add Testbook Column"
+                                    class="w-5 h-5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold leading-none flex items-center justify-center transition">+</button>
+                            </div>
+                        </th>
+                    </tr>
+                    <tr class="text-[10px] font-bold text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                        ${tbCols.map((col) => `
+                            <th class="px-2 py-1.5 text-center border-r last:border-r-0 border-slate-200/60 dark:border-slate-700 min-w-[88px]">
+                                <div class="flex items-center justify-center gap-1">
+                                    <button type="button" data-tb-rename="${col.id}" title="Click to rename" class="hover:text-indigo-600 dark:hover:text-indigo-400 truncate max-w-[70px]">${col.label}</button>
+                                    ${tbCols.length > 1 ? `<button type="button" data-tb-del="${col.id}" title="Remove column" class="text-slate-400 hover:text-rose-600 leading-none">&times;</button>` : ''}
+                                </div>
+                            </th>
+                        `).join('')}
+                    </tr>
+                `;
+
+                // Bind Testbook column header actions
+                const addTbBtn = document.getElementById('pt-add-tb-col-btn');
+                if (addTbBtn) {
+                    addTbBtn.addEventListener('click', () => {
+                        openPtPrompt('Add Testbook Column', '', 'e.g., Live Test / PYQ', (label) => {
+                            progressTracker.testbookCols.push({ id: 'tb-' + Date.now(), label });
+                            renderProgressTracker();
+                            saveProgressTracker();
+                            showToast(`Column "${label}" added!`);
+                        });
+                    });
+                }
+                ptTableHead.querySelectorAll('[data-tb-rename]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const col = progressTracker.testbookCols.find((c) => c.id === btn.dataset.tbRename);
+                        if (!col) return;
+                        openPtPrompt('Rename Testbook Column', col.label, 'Column name', (label) => {
+                            col.label = label;
+                            renderProgressTracker();
+                            saveProgressTracker();
+                        });
+                    });
+                });
+                ptTableHead.querySelectorAll('[data-tb-del]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        if (progressTracker.testbookCols.length <= 1) return;
+                        progressTracker.testbookCols = progressTracker.testbookCols.filter((c) => c.id !== btn.dataset.tbDel);
+                        renderProgressTracker();
+                        saveProgressTracker();
+                        showToast('Column removed.');
+                    });
+                });
+
+                // Build Table Body
+                ptTableBody.innerHTML = '';
+                const chapters = subject && Array.isArray(subject.chapters) ? subject.chapters : [];
+
+                if (!subject || chapters.length === 0) {
+                    ptEmptyState.classList.remove('hidden');
+                    ptOverallBadge.textContent = '0% Complete';
+                    ptProgressBar.style.width = '0%';
+                    return;
+                }
+                ptEmptyState.classList.add('hidden');
+
+                let totalBoxes = 0;
+                let checkedBoxes = 0;
+
+                chapters.forEach((ch, idx) => {
+                    if (!ch.testbook || typeof ch.testbook !== 'object') ch.testbook = {};
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition';
+
+                    // Chapter cell
+                    const tdName = document.createElement('td');
+                    tdName.className = 'px-3 py-2.5 border-r border-slate-200/70 dark:border-slate-800';
+                    tdName.innerHTML = `
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 break-words"><span class="text-slate-400 mr-1">${idx + 1}.)</span>${ch.name}</span>
+                            <div class="flex items-center gap-0.5 shrink-0">
+                                <button type="button" data-ch-edit="${ch.id}" title="Rename Chapter" class="p-1 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                </button>
+                                <button type="button" data-ch-del="${ch.id}" title="Delete Chapter" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    tr.appendChild(tdName);
+
+                    // Core columns: Theory, Flashcard, MCQ Practice
+                    ['theory', 'flashcard', 'mcq'].forEach((key) => {
+                        totalBoxes++;
+                        if (ch[key]) checkedBoxes++;
+                        const td = document.createElement('td');
+                        td.className = 'px-2 py-2.5 text-center border-r border-slate-200/70 dark:border-slate-800';
+                        const cb = document.createElement('input');
+                        cb.type = 'checkbox';
+                        cb.checked = Boolean(ch[key]);
+                        cb.className = 'w-5 h-5 rounded-md accent-emerald-600 cursor-pointer';
+                        cb.addEventListener('change', () => {
+                            ch[key] = cb.checked;
+                            renderProgressTracker();
+                            saveProgressTracker();
+                        });
+                        td.appendChild(cb);
+                        tr.appendChild(td);
+                    });
+
+                    // Dynamic Testbook columns
+                    tbCols.forEach((col) => {
+                        totalBoxes++;
+                        if (ch.testbook[col.id]) checkedBoxes++;
+                        const td = document.createElement('td');
+                        td.className = 'px-2 py-2.5 text-center border-r last:border-r-0 border-slate-200/60 dark:border-slate-800';
+                        const cb = document.createElement('input');
+                        cb.type = 'checkbox';
+                        cb.checked = Boolean(ch.testbook[col.id]);
+                        cb.className = 'w-5 h-5 rounded-md accent-indigo-600 cursor-pointer';
+                        cb.addEventListener('change', () => {
+                            ch.testbook[col.id] = cb.checked;
+                            renderProgressTracker();
+                            saveProgressTracker();
+                        });
+                        td.appendChild(cb);
+                        tr.appendChild(td);
+                    });
+
+                    ptTableBody.appendChild(tr);
+                });
+
+                // Chapter edit/delete handlers
+                ptTableBody.querySelectorAll('[data-ch-edit]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const ch = subject.chapters.find((c) => c.id === btn.dataset.chEdit);
+                        if (!ch) return;
+                        openPtPrompt('Rename Chapter', ch.name, 'Chapter name', (name) => {
+                            ch.name = name;
+                            renderProgressTracker();
+                            saveProgressTracker();
+                        });
+                    });
+                });
+                ptTableBody.querySelectorAll('[data-ch-del]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        subject.chapters = subject.chapters.filter((c) => c.id !== btn.dataset.chDel);
+                        renderProgressTracker();
+                        saveProgressTracker();
+                        showToast('Chapter deleted.');
+                    });
+                });
+
+                const pct = totalBoxes === 0 ? 0 : Math.round((checkedBoxes / totalBoxes) * 100);
+                ptOverallBadge.textContent = `${pct}% Complete (${checkedBoxes}/${totalBoxes})`;
+                ptProgressBar.style.width = `${pct}%`;
+            }
+
+            // Exam / Subject / Chapter Event Listeners
+            ptExamSelect.addEventListener('change', () => {
+                progressTracker.selectedExamId = ptExamSelect.value;
+                const exam = progressTracker.exams.find((e) => e.id === ptExamSelect.value);
+                progressTracker.selectedSubjectId = exam && exam.subjects[0] ? exam.subjects[0].id : null;
+                renderProgressTracker();
+                saveProgressTracker();
+            });
+            ptAddExamBtn.addEventListener('click', () => {
+                openPtPrompt('Add New Exam', '', 'e.g., UPPSC RO/ARO, RRB NTPC', (name) => {
+                    const newExam = { id: 'ex-' + Date.now(), name, subjects: [] };
+                    progressTracker.exams.push(newExam);
+                    progressTracker.selectedExamId = newExam.id;
+                    progressTracker.selectedSubjectId = null;
+                    renderProgressTracker();
+                    saveProgressTracker();
+                    showToast(`Exam "${name}" added!`);
+                });
+            });
+            ptEditExamBtn.addEventListener('click', () => {
+                const { exam } = ensurePtDefaults();
+                openPtPrompt('Rename Exam', exam.name, 'Exam name', (name) => {
+                    exam.name = name;
+                    renderProgressTracker();
+                    saveProgressTracker();
+                });
+            });
+            ptDelExamBtn.addEventListener('click', () => {
+                if (progressTracker.exams.length <= 1) { showToast('At least one Exam is required.'); return; }
+                progressTracker.exams = progressTracker.exams.filter((e) => e.id !== progressTracker.selectedExamId);
+                progressTracker.selectedExamId = progressTracker.exams[0].id;
+                progressTracker.selectedSubjectId = progressTracker.exams[0].subjects[0]?.id || null;
+                renderProgressTracker();
+                saveProgressTracker();
+                showToast('Exam deleted.');
+            });
+
+            ptSubjectSelect.addEventListener('change', () => {
+                progressTracker.selectedSubjectId = ptSubjectSelect.value;
+                renderProgressTracker();
+                saveProgressTracker();
+            });
+            ptAddSubjectBtn.addEventListener('click', () => {
+                const { exam } = ensurePtDefaults();
+                openPtPrompt('Add New Subject', '', 'e.g., Polity, History, Maths', (name) => {
+                    const newSub = { id: 'sub-' + Date.now(), name, chapters: [] };
+                    exam.subjects.push(newSub);
+                    progressTracker.selectedSubjectId = newSub.id;
+                    renderProgressTracker();
+                    saveProgressTracker();
+                    showToast(`Subject "${name}" added!`);
+                });
+            });
+            ptEditSubjectBtn.addEventListener('click', () => {
+                const { subject } = ensurePtDefaults();
+                if (!subject) return;
+                openPtPrompt('Rename Subject', subject.name, 'Subject name', (name) => {
+                    subject.name = name;
+                    renderProgressTracker();
+                    saveProgressTracker();
+                });
+            });
+            ptDelSubjectBtn.addEventListener('click', () => {
+                const { exam, subject } = ensurePtDefaults();
+                if (!subject) return;
+                exam.subjects = exam.subjects.filter((s) => s.id !== subject.id);
+                progressTracker.selectedSubjectId = exam.subjects[0]?.id || null;
+                renderProgressTracker();
+                saveProgressTracker();
+                showToast('Subject deleted.');
+            });
+
+            ptAddChapterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = ptChapterInput.value.trim();
+                if (!name) return;
+                const { exam, subject } = ensurePtDefaults();
+                if (!subject) {
+                    showToast('Please add a Subject first!');
+                    return;
+                }
+                if (!Array.isArray(subject.chapters)) subject.chapters = [];
+                subject.chapters.push({
+                    id: 'ch-' + Date.now(),
+                    name,
+                    theory: false,
+                    flashcard: false,
+                    mcq: false,
+                    testbook: {}
+                });
+                ptChapterInput.value = '';
+                renderProgressTracker();
+                saveProgressTracker();
+                showToast('Chapter added!');
             });
 
             // ==================== TIME TABLE ====================
@@ -1459,7 +1772,7 @@
             });
             tabDailyBtn.addEventListener('click', () => switchTab('daily'));
             tabTimerBtn.addEventListener('click', () => switchTab('timer'));
-            tabRevisionBtn.addEventListener('click', () => switchTab('revision'));
+            tabProgressBtn.addEventListener('click', () => switchTab('progress'));
             tabTimetableBtn.addEventListener('click', () => switchTab('timetable'));
             nextQuoteBtn.addEventListener('click', () => renderDailyQuote(currentQuoteIndex + 1));
             prevDayBtn.addEventListener('click', () => { selectedDate = shiftDate(selectedDate, -1); renderTasks(); });
@@ -1650,7 +1963,7 @@
                 updateSyncLabel();
                 refreshAllCategoryDropdowns(categories[0]);
                 renderTasks();
-                renderFlashcards();
+                renderProgressTracker();
                 renderTimetable();
                 updatePomoUI();
                 updateSwUI();
@@ -1674,15 +1987,15 @@
                         currentUser = cred.user;
                     }
 
-                    const [metaSnap, tasksSnap, dashSnap, revSnap, ttSnap] = await Promise.all([
+                    const [metaSnap, tasksSnap, dashSnap, ptSnap, ttSnap] = await Promise.all([
                         getUserDocRef('meta').get(),
                         getUserDocRef('tasks').get(),
                         getUserDocRef('dashboard').get(),
-                        getUserDocRef('flashcards').get(),
+                        getUserDocRef('progressTracker').get(),
                         getUserDocRef('timetable').get()
                     ]);
 
-                    if (revSnap.exists && Array.isArray(revSnap.data().items)) flashcards = revSnap.data().items;
+                    if (ptSnap.exists && ptSnap.data().data && Array.isArray(ptSnap.data().data.exams)) progressTracker = ptSnap.data().data;
                     if (ttSnap.exists && Array.isArray(ttSnap.data().slots)) timetableSlots = ttSnap.data().slots;
                     if (dashSnap.exists) {
                         const d = dashSnap.data();
@@ -1710,7 +2023,7 @@
 
                 refreshAllCategoryDropdowns(categories[0]);
                 renderTasks();
-                renderFlashcards();
+                renderProgressTracker();
                 renderTimetable();
                 switchTab('daily');
             }
