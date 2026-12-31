@@ -68,7 +68,7 @@
 
     <!-- ==================== MAIN CONTAINER ==================== -->
     <main class="max-w-3xl mx-auto px-4 py-4 space-y-4">
-        <!-- 4 TOP TABS: Today's Tasks, Timer, Revision, Time Table -->
+        <!-- 4 TOP TABS: Today's Tasks, Timer, Progress, Time Table -->
         <nav class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-slate-200/70 dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800">
             <button id="tab-daily-btn" type="button"
                 class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm">
@@ -209,12 +209,8 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <select id="task-category-select"
                         class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
-                    <select id="task-priority-select"
-                        class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <option value="High">High Priority</option>
-                        <option value="Medium" selected>Medium Priority</option>
-                        <option value="Low">Low Priority</option>
-                    </select>
+                    <select id="task-subject-select"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
                     <button type="submit"
                         class="w-full py-2 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center justify-center gap-1.5">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
@@ -536,12 +532,8 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <select id="edit-task-category"
                         class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
-                    <select id="edit-task-priority"
-                        class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <option value="High">High Priority</option>
-                        <option value="Medium">Medium Priority</option>
-                        <option value="Low">Low Priority</option>
-                    </select>
+                    <select id="edit-task-subject"
+                        class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button id="edit-modal-cancel" type="button"
@@ -640,6 +632,27 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL: MANAGE SUBJECTS (Add & Delete) ==================== -->
+    <div id="manage-subjects-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Manage Subjects</h3>
+                <button id="manage-subjects-close" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xl font-bold leading-none px-1">&times;</button>
+            </div>
+            <form id="manage-subjects-form" class="flex items-center gap-2">
+                <input id="manage-subject-input" type="text" required placeholder="New subject name..."
+                    class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <button type="submit"
+                    class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition shadow-sm shrink-0">+ Add</button>
+            </form>
+            <div id="manage-subjects-list" class="max-h-60 overflow-y-auto space-y-1.5 pr-1"></div>
+            <div class="flex justify-end pt-1">
+                <button id="manage-subjects-done" type="button"
+                    class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Done</button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-[90vw]"></div>
 
@@ -657,7 +670,7 @@
             const DEFAULT_SYNC_ID = 'ashu-study-2026';
             const ADD_NEW_VALUE = '__ADD_NEW__';
             const DEFAULT_CATEGORIES = ['UPPSC RO/ARO', 'RRB Station Master'];
-
+            const DEFAULT_SUBJECTS = ['Polity', 'History', 'Geography', 'Hindi', 'Maths', 'Reasoning', 'GS'];
             const HINDI_QUOTES = [
                 { text: "मेहनत इतनी खामोशी से करो कि कामयाबी शोर मचा दे।", author: "— अज्ञात" },
                 { text: "सफलता का कोई शॉर्टकट नहीं होता, इसके लिए हर रोज़ थोड़ा-थोड़ा प्रयास करना पड़ता है।", author: "— अज्ञात" },
@@ -725,6 +738,7 @@
             let selectedDate = getLocalToday();
             let activeFilter = 'all';
             let categories = [...DEFAULT_CATEGORIES];
+            let taskSubjects = [...DEFAULT_SUBJECTS];
             let tasksByDate = {};
             let dashboardByDate = {};
             let examCountdowns = [];
@@ -750,6 +764,8 @@
             let activeTtDay = 'ALL';
             let activeCategorySelect = null;
             let previousCategoryValue = DEFAULT_CATEGORIES[0];
+            let activeSubjectSelect = null;
+            let previousSubjectValue = DEFAULT_SUBJECTS[0];
             let toastTimer = null;
             let currentQuoteIndex = 0;
 
@@ -798,7 +814,7 @@
             const addTaskForm = document.getElementById('add-task-form');
             const taskTitleInput = document.getElementById('task-title-input');
             const taskCategorySelect = document.getElementById('task-category-select');
-            const taskPrioritySelect = document.getElementById('task-priority-select');
+            const taskSubjectSelect = document.getElementById('task-subject-select');
 
             const filterPills = document.querySelectorAll('.filter-pill');
             const copyPendingBtn = document.getElementById('copy-pending-btn');
@@ -815,7 +831,7 @@
             const editTaskId = document.getElementById('edit-task-id');
             const editTaskTitle = document.getElementById('edit-task-title');
             const editTaskCategory = document.getElementById('edit-task-category');
-            const editTaskPriority = document.getElementById('edit-task-priority');
+            const editTaskSubject = document.getElementById('edit-task-subject');
             const editModalClose = document.getElementById('edit-modal-close');
             const editModalCancel = document.getElementById('edit-modal-cancel');
             const toastEl = document.getElementById('toast');
@@ -837,6 +853,7 @@
                 try {
                     localStorage.setItem(getStorageKey(activeSyncId), JSON.stringify({
                         categories,
+                        taskSubjects,
                         tasksByDate,
                         dashboardByDate,
                         examCountdowns,
@@ -849,6 +866,7 @@
 
             function loadLocalSnapshot() {
                 categories = [...DEFAULT_CATEGORIES];
+                taskSubjects = [...DEFAULT_SUBJECTS];
                 tasksByDate = {};
                 dashboardByDate = {};
                 examCountdowns = [];
@@ -858,6 +876,7 @@
                     if (!raw) return;
                     const data = JSON.parse(raw);
                     if (Array.isArray(data.categories) && data.categories.length > 0) categories = data.categories;
+                    if (Array.isArray(data.taskSubjects) && data.taskSubjects.length > 0) taskSubjects = data.taskSubjects;
                     if (data.tasksByDate && typeof data.tasksByDate === 'object') tasksByDate = data.tasksByDate;
                     if (data.dashboardByDate && typeof data.dashboardByDate === 'object') dashboardByDate = data.dashboardByDate;
                     if (Array.isArray(data.examCountdowns)) examCountdowns = data.examCountdowns;
@@ -897,6 +916,7 @@
 
             function saveTasks() { return saveStateToCloud('tasks', { byDate: tasksByDate, updatedAt: Date.now() }); }
             function saveCategories() { return saveStateToCloud('meta', { categories, updatedAt: Date.now() }); }
+            function saveTaskSubjects() { return saveStateToCloud('meta', { taskSubjects, updatedAt: Date.now() }); }
             function saveTheme(theme) { return saveStateToCloud('meta', { theme, updatedAt: Date.now() }); }
             function saveDashboard() { return saveStateToCloud('dashboard', { byDate: dashboardByDate, examCountdowns, updatedAt: Date.now() }); }
             function saveProgressTracker() { return saveStateToCloud('progressTracker', { data: progressTracker, updatedAt: Date.now() }); }
@@ -1037,6 +1057,26 @@
                 populateCategoryDropdown(editTaskCategory, selectNewVal || editTaskCategory.value);
             }
 
+            function populateSubjectDropdown(selectEl, selectedVal) {
+                selectEl.innerHTML = '';
+                taskSubjects.forEach((subj) => {
+                    const opt = document.createElement('option');
+                    opt.value = subj;
+                    opt.textContent = subj;
+                    selectEl.appendChild(opt);
+                });
+                const addOpt = document.createElement('option');
+                addOpt.value = ADD_NEW_VALUE;
+                addOpt.textContent = '⚙ Manage Subjects (Add / Delete)...';
+                selectEl.appendChild(addOpt);
+                selectEl.value = (selectedVal && taskSubjects.includes(selectedVal)) ? selectedVal : taskSubjects[0];
+            }
+
+            function refreshAllSubjectDropdowns(selectNewVal) {
+                populateSubjectDropdown(taskSubjectSelect, selectNewVal || taskSubjectSelect.value);
+                populateSubjectDropdown(editTaskSubject, selectNewVal || editTaskSubject.value);
+            }
+
             function getTasksForDate(dateStr) {
                 return Array.isArray(tasksByDate[dateStr]) ? tasksByDate[dateStr] : [];
             }
@@ -1073,12 +1113,6 @@
                 renderExamCountdowns();
             }
 
-            function getPriorityBadgeClasses(priority) {
-                if (priority === 'High') return 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800';
-                if (priority === 'Low') return 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
-                return 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800';
-            }
-
             function copyPendingFromDate(sourceDate) {
                 const today = getLocalToday();
                 const pastPending = getTasksForDate(sourceDate).filter((t) => !t.completed);
@@ -1103,6 +1137,82 @@
                     showToast('All pending tasks already exist in Today.');
                 }
             }
+
+            // Manage Subjects Modal (Add & Delete)
+            const manageSubjectsModal = document.getElementById('manage-subjects-modal');
+            const manageSubjectsClose = document.getElementById('manage-subjects-close');
+            const manageSubjectsDone = document.getElementById('manage-subjects-done');
+            const manageSubjectsForm = document.getElementById('manage-subjects-form');
+            const manageSubjectInput = document.getElementById('manage-subject-input');
+            const manageSubjectsList = document.getElementById('manage-subjects-list');
+
+            function renderManageSubjectsList() {
+                manageSubjectsList.innerHTML = '';
+                taskSubjects.forEach((subj) => {
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70';
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'text-sm font-medium text-slate-800 dark:text-slate-100 truncate';
+                    nameSpan.textContent = subj;
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.title = `Delete ${subj}`;
+                    delBtn.className = taskSubjects.length <= 1
+                        ? 'px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-300 dark:text-slate-600 cursor-not-allowed'
+                        : 'px-2 py-1 rounded-lg text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition';
+                    delBtn.textContent = 'Delete';
+                    delBtn.disabled = taskSubjects.length <= 1;
+                    delBtn.addEventListener('click', () => {
+                        if (taskSubjects.length <= 1) return;
+                        taskSubjects = taskSubjects.filter((s) => s !== subj);
+                        saveTaskSubjects();
+                        refreshAllSubjectDropdowns(taskSubjects[0]);
+                        renderManageSubjectsList();
+                        showToast(`Subject "${subj}" deleted.`);
+                    });
+
+                    row.appendChild(nameSpan);
+                    row.appendChild(delBtn);
+                    manageSubjectsList.appendChild(row);
+                });
+            }
+
+            function openManageSubjectsModal(sourceSelect) {
+                activeSubjectSelect = sourceSelect || taskSubjectSelect;
+                manageSubjectInput.value = '';
+                renderManageSubjectsList();
+                manageSubjectsModal.classList.remove('hidden');
+                setTimeout(() => manageSubjectInput.focus(), 50);
+            }
+
+            function closeManageSubjectsModal() {
+                manageSubjectsModal.classList.add('hidden');
+                if (activeSubjectSelect && activeSubjectSelect.value === ADD_NEW_VALUE) {
+                    activeSubjectSelect.value = taskSubjects.includes(previousSubjectValue) ? previousSubjectValue : taskSubjects[0];
+                }
+                activeSubjectSelect = null;
+            }
+
+            manageSubjectsClose.addEventListener('click', closeManageSubjectsModal);
+            manageSubjectsDone.addEventListener('click', closeManageSubjectsModal);
+            manageSubjectsForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = manageSubjectInput.value.trim();
+                if (!name) return;
+                if (taskSubjects.some((s) => s.toLowerCase() === name.toLowerCase())) {
+                    showToast('Subject already exists.');
+                    return;
+                }
+                taskSubjects.push(name);
+                saveTaskSubjects();
+                refreshAllSubjectDropdowns(name);
+                if (activeSubjectSelect) activeSubjectSelect.value = name;
+                previousSubjectValue = name;
+                manageSubjectInput.value = '';
+                renderManageSubjectsList();
+                showToast(`Subject "${name}" added!`);
+            });
 
             function renderTasks() {
                 datePicker.value = selectedDate;
@@ -1149,7 +1259,8 @@
 
                     const body = document.createElement('div');
                     body.className = 'min-w-0 flex-1';
-                    body.innerHTML = `<p class="text-sm font-medium break-words ${task.completed ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}">${task.title}</p><div class="flex flex-wrap items-center gap-1.5 mt-1.5"><span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">${task.category}</span><span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-semibold border ${getPriorityBadgeClasses(task.priority)}">${task.priority}</span></div>`;
+                    const secondBadge = task.subject || task.priority || '';
+                    body.innerHTML = `<p class="text-sm font-medium break-words ${task.completed ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}">${task.title}</p><div class="flex flex-wrap items-center gap-1.5 mt-1.5"><span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">${task.category}</span>${secondBadge ? `<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-semibold border bg-violet-50 dark:bg-violet-950/50 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800">${secondBadge}</span>` : ''}</div>`;
 
                     left.appendChild(checkbox);
                     left.appendChild(body);
@@ -1219,8 +1330,11 @@
                 editTaskTitle.value = task.title;
                 if (!categories.includes(task.category)) { categories.push(task.category); saveCategories(); refreshAllCategoryDropdowns(); }
                 populateCategoryDropdown(editTaskCategory, task.category);
-                editTaskPriority.value = task.priority;
+                const currentSubj = task.subject || taskSubjects[0];
+                if (task.subject && !taskSubjects.includes(task.subject)) { taskSubjects.push(task.subject); saveTaskSubjects(); refreshAllSubjectDropdowns(); }
+                populateSubjectDropdown(editTaskSubject, currentSubj);
                 previousCategoryValue = task.category;
+                previousSubjectValue = currentSubj;
                 editModal.classList.remove('hidden');
             }
 
@@ -1790,6 +1904,24 @@
             editTaskCategory.addEventListener('focus', () => { if (editTaskCategory.value !== ADD_NEW_VALUE) previousCategoryValue = editTaskCategory.value; });
             editTaskCategory.addEventListener('change', () => { if (editTaskCategory.value === ADD_NEW_VALUE) { activeCategorySelect = editTaskCategory; openCategoryModal(); } else previousCategoryValue = editTaskCategory.value; });
 
+            taskSubjectSelect.addEventListener('focus', () => { if (taskSubjectSelect.value !== ADD_NEW_VALUE) previousSubjectValue = taskSubjectSelect.value; });
+            taskSubjectSelect.addEventListener('change', () => {
+                if (taskSubjectSelect.value === ADD_NEW_VALUE) {
+                    openManageSubjectsModal(taskSubjectSelect);
+                } else {
+                    previousSubjectValue = taskSubjectSelect.value;
+                }
+            });
+
+            editTaskSubject.addEventListener('focus', () => { if (editTaskSubject.value !== ADD_NEW_VALUE) previousSubjectValue = editTaskSubject.value; });
+            editTaskSubject.addEventListener('change', () => {
+                if (editTaskSubject.value === ADD_NEW_VALUE) {
+                    openManageSubjectsModal(editTaskSubject);
+                } else {
+                    previousSubjectValue = editTaskSubject.value;
+                }
+            });
+
             categoryModalForm.addEventListener('submit', (e) => {
                 e.preventDefault();
                 const name = newCategoryInput.value.trim();
@@ -1810,8 +1942,9 @@
                 const title = taskTitleInput.value.trim();
                 if (!title) return;
                 const cat = taskCategorySelect.value === ADD_NEW_VALUE ? categories[0] : taskCategorySelect.value;
+                const subj = taskSubjectSelect.value === ADD_NEW_VALUE ? taskSubjects[0] : taskSubjectSelect.value;
                 if (!tasksByDate[selectedDate]) tasksByDate[selectedDate] = [];
-                tasksByDate[selectedDate].unshift({ id: 't-' + Date.now(), title, category: cat, priority: taskPrioritySelect.value, completed: false });
+                tasksByDate[selectedDate].unshift({ id: 't-' + Date.now(), title, category: cat, subject: subj, completed: false });
                 taskTitleInput.value = '';
                 renderTasks();
                 saveTasks();
@@ -1838,7 +1971,8 @@
                 const title = editTaskTitle.value.trim();
                 if (!title) return;
                 const cat = editTaskCategory.value === ADD_NEW_VALUE ? categories[0] : editTaskCategory.value;
-                tasksByDate[selectedDate] = getTasksForDate(selectedDate).map((t) => t.id === id ? { ...t, title, category: cat, priority: editTaskPriority.value } : t);
+                const subj = editTaskSubject.value === ADD_NEW_VALUE ? taskSubjects[0] : editTaskSubject.value;
+                tasksByDate[selectedDate] = getTasksForDate(selectedDate).map((t) => t.id === id ? { ...t, title, category: cat, subject: subj } : t);
                 editModal.classList.add('hidden');
                 renderTasks();
                 saveTasks();
@@ -1962,66 +2096,7 @@
                 loadLocalSnapshot();
                 updateSyncLabel();
                 refreshAllCategoryDropdowns(categories[0]);
-                renderTasks();
-                renderProgressTracker();
-                renderTimetable();
-                updatePomoUI();
-                updateSwUI();
-
-                if (!firebaseConfig || typeof firebase === 'undefined') {
-                    setCloudStatus('saved', `Local (${activeSyncId})`);
-                    switchTab('daily');
-                    return;
-                }
-
-                try {
-                    app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
-                    db = firebase.firestore(app);
-                    auth = firebase.auth(app);
-
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        const cred = await auth.signInWithCustomToken(__initial_auth_token);
-                        currentUser = cred.user;
-                    } else {
-                        const cred = await auth.signInAnonymously();
-                        currentUser = cred.user;
-                    }
-
-                    const [metaSnap, tasksSnap, dashSnap, ptSnap, ttSnap] = await Promise.all([
-                        getUserDocRef('meta').get(),
-                        getUserDocRef('tasks').get(),
-                        getUserDocRef('dashboard').get(),
-                        getUserDocRef('progressTracker').get(),
-                        getUserDocRef('timetable').get()
-                    ]);
-
-                    if (ptSnap.exists && ptSnap.data().data && Array.isArray(ptSnap.data().data.exams)) progressTracker = ptSnap.data().data;
-                    if (ttSnap.exists && Array.isArray(ttSnap.data().slots)) timetableSlots = ttSnap.data().slots;
-                    if (dashSnap.exists) {
-                        const d = dashSnap.data();
-                        if (d.byDate && typeof d.byDate === 'object') dashboardByDate = d.byDate;
-                        if (Array.isArray(d.examCountdowns)) examCountdowns = d.examCountdowns;
-                    }
-                    if (metaSnap.exists) {
-                        const m = metaSnap.data();
-                        if (Array.isArray(m.categories) && m.categories.length > 0) categories = m.categories;
-                        if (m.theme === 'dark' || m.theme === 'light') applyTheme(m.theme);
-                    }
-                    if (tasksSnap.exists && tasksSnap.data().byDate && typeof tasksSnap.data().byDate === 'object') {
-                        tasksByDate = tasksSnap.data().byDate;
-                    }
-
-                    saveLocalSnapshot();
-                    setCloudStatus('saved', 'Saved to Cloud');
-                } catch (err) {
-                    if (err && (err.code === 'permission-denied' || String(err.message || '').includes('Missing or insufficient permissions'))) {
-                        window.__firestorePermissionDenied = true;
-                    }
-                    console.warn('Firestore fallback to local storage:', err?.code || err?.message || err);
-                    setCloudStatus('saved', `Local (${activeSyncId})`);
-                }
-
-                refreshAllCategoryDropdowns(categories[0]);
+                refreshAllSubjectDropdowns(taskSubjects[0]);
                 renderTasks();
                 renderProgressTracker();
                 renderTimetable();
